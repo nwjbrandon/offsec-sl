@@ -1,0 +1,251 @@
+{
+ "TopItems": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MenuButton": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Wrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MobileWrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Overview": [
+  {
+   "details": {
+    "modules": [
+     {
+      "body": "Gain hands-on experience with industry-standard tools used by web application penetration testers",
+      "heading": "Tools for the Web Assessor"
+     },
+     {
+      "body": "Learn how attackers inject malicious code into web pages to hijack user sessions, steal sensitive data, or deface websites ",
+      "heading": "Cross-Site Scripting (XSS) Introduction, Discovery, Exploitation and Case Study"
+     },
+     {
+      "body": "Discover how attackers trick authenticated users in web applications and learn how you can identify and exploit CSRF vulnerabilities",
+      "heading": "Cross-Site Request Forgery (CSRF)"
+     },
+     {
+      "body": "Understand how to identify and fix CORS misconfigurations to keep your web applications safe",
+      "heading": "Exploiting CORS Misconfigurations"
+     },
+     {
+      "body": "Discover the techniques that attackers use to steal sensitive information related to a web application’s database structure and how to stop them",
+      "heading": "Database Enumeration"
+     },
+     {
+      "body": "Exploit vulnerabilities in web applications through SQL injections and learn techniques to prevent and mitigate SQL injection attacks",
+      "heading": "SQL Injection (SQLi)"
+     },
+     {
+      "body": "Learn how to identify and exploit directory traversal vulnerabilities and how you can prevent attackers from accessing restricted areas in your web servers",
+      "heading": "Directory Traversal"
+     },
+     {
+      "body": "Learn how attackers user manipulate XML processors to exploit input vulnerabilities, how to secure your XML parsers, and to prevent XXE vulnerabilities in your web applications",
+      "heading": "XML External Entities"
+     },
+     {
+      "body": "Learn how to identify and exploit SSTI vulnerabilities and how you can protect your web applications from server-side template injections",
+      "heading": "Server-Side Template Injection (SSTI)"
+     },
+     {
+      "body": "Understand different SSRF attack vectors and how to implement countermeasures against them",
+      "heading": "Server-Side Request Forgery (SSRF)"
+     },
+     {
+      "body": "Learn how attackers take advantage of command injection vulnerabilities and the potential impact on your system’s integrity. Practice identifying, exploiting, and mitigating command injection vulnerabilities",
+      "heading": "Command Injection"
+     },
+     {
+      "body": "Learn how to handle object references in a secure manner to prevent attackers from accessing private data or performing unauthorized actions",
+      "heading": "Insecure Direct Object Referencing"
+     },
+     {
+      "body": "Combine and expand different web application attack and assessment techniques you’ve learned throughout the course",
+      "heading": "Assembling the Pieces: Web Application Assessment Breakdown"
+     }
+    ],
+    "objectives": [
+     "Understand and discover various types of Cross-Site Scripting (XSS) vulnerabilities",
+     "Exploit XSS vulnerabilities by injecting and executing malicious scripts",
+     "Comprehend and identify SQL Injection points and exploit them to manipulate database queries",
+     "Utilize fuzzing tools to discover SQL Injection vulnerabilities",
+     "Learn the Same-Origin Policy and how it interacts with cross-origin requests",
+     "Test and exploit Cross-Origin Resource Sharing (CORS) vulnerabilities",
+     "Identify and exploit Cross-Site Request Forgery (CSRF) vulnerabilities",
+     "Use tools like Burp Suite, Nmap, and Gobuster for web application testing",
+     "Perform file, directory, and parameter discovery using tools like Wfuzz and Hakrawler",
+     "Apply offensive JavaScript techniques for web application exploitation"
+    ],
+    "objectivesSummary": "The following learning objectives highlight the key skills and knowledge areas students will develop as they progress through the WEB-200 course",
+    "overviewContent": [
+     {
+      "_key": "956835d8f396",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "f93344d2afdc",
+        "_type": "span",
+        "marks": [],
+        "text": "The WEB-200 course provides a comprehensive overview of web application vulnerabilities and their exploitation using tools available in Kali Linux. The purpose of this course is to explore the fundamental concepts needed to begin a much longer journey within Information Security, Penetration Testing, or Application Security. Web applications often represent the largest attack surface for an organization - anyone with a browser and internet access can discover and interact with a public-facing web application. By mastering the skills and techniques within this course, you will be prepared to identify and exploit vulnerabilities in web applications."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "07e08722c3b6",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "549133c37877",
+        "_type": "span",
+        "marks": [],
+        "text": "WEB-200 has topics and examples covering a large number of web application skills, including:"
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "aa3a4014c600",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "7ca2d1613411",
+        "_type": "span",
+        "marks": [],
+        "text": "Leveraging various types of Cross-Site Scripting (XSS) vulnerabilities using our Kali Linux environment"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "590a1d3e34bf",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "55d83b7d9c1f",
+        "_type": "span",
+        "marks": [],
+        "text": "Performing web application reconnaissance, enumerating web applications, and sourcing or generating wordlists"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "47d9476e2e13",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "0ff652e04006",
+        "_type": "span",
+        "marks": [],
+        "text": "Using fuzzing tools for SQL Injection vulnerabilities and sqlmap for automated site crawls, but also when a manual approach is preferred"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "427402025a6c",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "7360764f62aa",
+        "_type": "span",
+        "marks": [],
+        "text": "Mastering Burp Suite tools: Repeater, Comparer, Intruder, and Decoder, to be effective web assessors"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "dbc36153bed0",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "d65c5be15a20",
+        "_type": "span",
+        "marks": [],
+        "text": "Understanding the impact of Server-side Request Forgery (SSRF) including how the vulnerability occurs, and how it interacts with the vulnerable server through a case study with two SSRF vulnerabilities found in a real-world application."
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "058e1839b90b",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "8babe77fa08c",
+        "_type": "span",
+        "marks": [],
+        "text": "WEB-200 is organized into 16 modules, each with detailed explanations, specific case studies, and hands-on activities to emphasize the discovery, testing, and exploitation of these vulnerabilities to enhance offensive security skills. After the completion of the modules, learners will be able to test their knowledge on any one of 9 Challenge labs. Once prepared, the learner can sit for the OffSec Web Assessor (OSWA) certification, earning the right to share this accomplishment with employers."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "41cef9c02965",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "a76caa189717",
+        "_type": "span",
+        "marks": [],
+        "text": "WEB-200 is designed for learners who want to build foundational skills in professional web application assessments. The course material will help clarify the attacks and techniques used by malicious actors against web applications. Note that basic Linux, networking, and scripting skills will help significantly with this course."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     }
+    ],
+    "overviewSummary": "WEB-200 teaches web application vulnerability exploitation using Kali Linux tools. It covers essential techniques for identifying and exploiting XSS, SQL Injection, SSRF, and more, preparing learners for professional web application assessments and the OSWA certification",
+    "syllabus": {
+     "name": "WEB-200_FEB-2026.pdf",
+     "url": "https://cdn.sanity.io/files/t7y0tkf4/production/ab2f5e736fa44d010f0697f8db8fad149a9255e5.pdf"
+    },
+    "syllabusSummary": "The WEB-200 syllabus provides a comprehensive curriculum on web application security, covering key vulnerabilities such as XSS, SQL Injection, SSRF, and more. The course includes hands-on labs focused on using tools like Burp Suite for web application enumeration, testing, and exploitation, preparing learners for professional assessments"
+   },
+   "class": "astro-hmwiulc6"
+  }
+ ],
+ "Form": [
+  {
+   "portalId": "51524431",
+   "formId": "037676ac-6c7f-47aa-aed7-db98d9addfbd",
+   "submitText": [
+    0
+   ],
+   "region": "na1",
+   "triggerZoomInfo": false
+  }
+ ]
+}

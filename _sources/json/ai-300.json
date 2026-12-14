@@ -1,0 +1,191 @@
+{
+ "TopItems": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MenuButton": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Wrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MobileWrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Overview": [
+  {
+   "details": {
+    "modules": [
+     {
+      "body": "Understand how artificial intelligence systems change the traditional attack surface. This module introduces the core concepts of AI cybersecurity, explains how adversaries target AI-enabled environments, and maps AI attacks to the red team lifecycle and modern cyber defense practices.",
+      "heading": "Introduction to Red Teaming AI Systems"
+     },
+     {
+      "body": "Learn how to identify and map AI applications, machine learning components, and model infrastructure within a target environment. Students practice reconnaissance techniques used to discover AI assets, dependencies, and exposed services without alerting defenders.",
+      "heading": "Reconnaissance for AI Targets"
+     },
+     {
+      "body": "Explore offensive techniques for manipulating AI agents by abusing prompt instructions, memory systems, and tool integrations. This module demonstrates how attackers influence autonomous AI applications while maintaining stealth.",
+      "heading": "Attacking AI Agents"
+     },
+     {
+      "body": "Analyze the architecture of multi-agent AI systems and learn how adversaries exploit trust relationships between agents. Students practice attacks such as message manipulation, agent impersonation, and workflow corruption.",
+      "heading": "Attacking Multi-Agent Systems and A2A Protocols"
+     },
+     {
+      "body": "Examine how attackers compromise retrieval-augmented generation (RAG) systems by poisoning knowledge sources and manipulating retrieval layers to control model outputs.",
+      "heading": "Exploiting RAG Pipelines"
+     },
+     {
+      "body": "Understand the role of embeddings in machine learning systems and perform attacks such as embedding inversion and information extraction to recover sensitive data from AI models.",
+      "heading": "Attacking Embeddings"
+     },
+     {
+      "body": "Explore how orchestration layers and AI tool integration frameworks can be abused to escalate privileges or execute unintended actions within AI systems.",
+      "heading": "Attacking Model Context Protocol  and Tool Surfaces"
+     },
+     {
+      "body": "Learn how adversaries target the AI supply chain, including datasets, model weights, adapters, and dependencies. Students practice techniques used to introduce malicious artifacts into AI environments before deployment.",
+      "heading": "Supply Chain Attacks on AI/ML Systems"
+     },
+     {
+      "body": "Identify vulnerabilities in AI infrastructure, including cloud security platforms, model servers, and containerized machine learning workloads.",
+      "heading": "AI Infrastructure and Deployment Exploits"
+     },
+     {
+      "body": "Develop strategies for identifying high-value AI assets, trust boundaries, and potential attack paths in complex AI environments while supporting risk management and improving threat detection capabilities.",
+      "heading": "Threat Modeling for AI-Enabled Targets"
+     },
+     {
+      "body": "Apply the techniques learned throughout the course during a full-spectrum red team engagement against a realistic enterprise AI environment, simulating how adversaries compromise production AI systems.",
+      "heading": "Assembling The Pieces - Capstone Red Team Engagement"
+     }
+    ],
+    "objectives": [
+     "Identify and map attack surfaces across modern AI systems, including generative AI, LLM applications, and machine learning environments",
+     "Perform reconnaissance and threat detection and modeling for AI-enabled systems, identifying trust boundaries and high-value targets",
+     "Exploit vulnerabilities in AI agents and multi-agent systems, including prompt injection and memory manipulation attacks",
+     "Compromise RAG pipelines and vector databases through data poisoning and retrieval-layer manipulation",
+     "Conduct embedding attacks and extract sensitive information from AI models and machine learning systems",
+     "Exploit weaknesses in AI orchestration layers and tool integration frameworks used by modern AI applications",
+     "Identify and exploit vulnerabilities across the AI supply chain, including datasets, models, and adapters",
+     "Attack AI infrastructure and deployment environments, including model servers, cloud security platforms, and containerized workloads",
+     "Perform model extraction, adversarial machine learning attacks, and AI system manipulation techniques",
+     "Apply offensive methodology to assess AI cybersecurity risks and improve risk management strategies across AI environments"
+    ],
+    "objectivesSummary": "The following learning objectives highlight the key skills and knowledge areas learners will develop as they progress through the AI-300 course",
+    "overviewContent": [
+     {
+      "_key": "c09109a799f2",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "e51be9be88f7",
+        "_type": "span",
+        "marks": [],
+        "text": "Advanced AI Red Teaming (AI-300) is OffSec’s advanced AI cybersecurity training course designed to help security professionals assess and exploit vulnerabilities in modern AI systems. As organizations increasingly adopt generative AI, machine learning models, and autonomous AI applications, the attack surface for cyber threats is rapidly expanding, increasing the need for stronger threat intelligence, risk management, and modern cyber defense strategies. Traditional penetration testing approaches were not designed for AI-enabled environments, where models, data pipelines, agents, and orchestration frameworks introduce entirely new security risks. As organizations deploy generative AI across production environments, the AI attack surface continues to expand, requiring new approaches to AI security testing and offensive assessment."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "fb7d60a34ca1",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "2a426990e30b",
+        "_type": "span",
+        "marks": [],
+        "text": "AI-300 teaches learners how to apply an adversary mindset to modern artificial intelligence technology, combining proven cybersecurity methodology with offensive techniques tailored for AI applications, deep learning systems, and emerging AI technologies. The course focuses on how real attackers identify weaknesses in AI-enabled environments, manipulate model behavior, and compromise the infrastructure supporting modern AI deployments."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "98f290a22f99",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "faab0fdab375",
+        "_type": "span",
+        "marks": [],
+        "text": "The training emphasizes hands-on AI cybersecurity labs that simulate real-world environments where AI systems operate alongside traditional infrastructure. Learners interact with enterprise-style AI architectures that include LLMs, vector databases, multi-agent systems, model orchestration frameworks, and cloud security environments supportingAI infrastructure, reflecting how modern AI technology is deployed in production environments."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "cfbaaf42dfd9",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "71a9899e733d",
+        "_type": "span",
+        "marks": [],
+        "text": "Throughout the course, learners develop practical skills to identify vulnerabilities, simulate adversarial attacks, and analyze the impact of weaknesses across complex AI ecosystems. By applying offensive security techniques to generative AI platforms, machine learning pipelines, and AI deployment environments, learners gain the expertise required to evaluate AI-enabled systems from an attacker’s perspective while supporting real-world security operations and incident response readiness."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "4631d13df251",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "bed71b44cdf2",
+        "_type": "span",
+        "marks": [],
+        "text": "The training culminates in the OffSec AI Red Teamer (OSAI) certification exam, a rigorous 24-hour practical red team engagement where learners must compromise a realistic AI-enabled enterprise environment. Successful candidates earn the OffSec AI Red Teamer (OSAI and OSAI+) certification, demonstrating practical expertise in assessing and exploiting modern AI systems."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "103cff7d1c15",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "94c1f384ba02",
+        "_type": "span",
+        "marks": [],
+        "text": "AI-300 is designed for experienced cybersecurity professionals looking to expand their expertise into AI security and machine learning security, including penetration testers, red teamers, security engineers, and professionals pursuing roles such as AI security specialist or certified AI security professional."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     }
+    ],
+    "overviewSummary": "OSAI+: Advanced AI Red Teaming (AI-300) is OffSec’s hands-on AI cybersecurity course designed to teach security professionals how to assess and exploit modern AI systems, including generative AI, LLMs, and multi-agent environments. Through practical labs and real-world scenarios, learners develop offensive techniques for attacking AI applications, strengthening threat detection, leveraging threat intelligence, and improving cyber defense strategies across AI infrastructure while preparing for an industry-recognized AI cybersecurity certification.",
+    "syllabus": {
+     "name": "AI-300_Syllabus.pdf",
+     "url": "https://cdn.sanity.io/files/t7y0tkf4/production/024258d4bfacd78f94e3565a3657894842f68061.pdf"
+    },
+    "syllabusSummary": "The AI-300 syllabus outlines a hands-on AI cybersecurity course designed to teach offensive techniques for assessing modern AI systems, including generative AI applications, machine learning pipelines, and AI infrastructure. Through realistic scenarios and practical labs, learners develop skills for identifying and exploiting vulnerabilities across AI agents, data pipelines, orchestration frameworks, and model deployment environments while supporting security operations, strengthening incident response, and improving risk management in AI-driven environments."
+   },
+   "class": "astro-hmwiulc6"
+  }
+ ],
+ "Form": [
+  {
+   "portalId": "51524431",
+   "formId": "037676ac-6c7f-47aa-aed7-db98d9addfbd",
+   "submitText": [
+    0
+   ],
+   "region": "na1",
+   "triggerZoomInfo": false
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "course_code": "IR-200",
+  "course_title": "IR-200: Foundational Incident Response",
+  "certification": "OSIR",
+  "level": "200",
+  "module_number": 1,
+  "module_title": "Incident Response Overview",
+  "module_description": "Introduces the core concepts of incident response, focusing on NIST Special Publication 800-61",
+  "previous_module": null,
+  "next_module": "Fundamentals of Incident Response",
+  "course_objectives": [
+    "Understand the fundamentals of the incident response lifecycle and its phases",
+    "Develop effective incident detection and identification strategies for cybersecurity incident management",
+    "Apply digital forensic techniques to support incident analysis",
+    "Implement and manage incident containment strategies",
+    "Plan and execute eradication and recovery efforts",
+    "Design comprehensive incident response communications plans",
+    "Analyze common attack techniques and their mitigation"
+  ],
+  "course_overview_summary": "IR-200 equips learners with essential skills to manage and mitigate cyber threats by teaching the incident response lifecycle, technical analysis, communication planning, and eradication strategies, preparing them for real-world roles in SOCs and incident response teams",
+  "course_prerequisites": [
+    "A solid foundation in TCP/IP networking",
+    "Familiarity with Linux and Windows operating systems",
+    "Basic understanding of cybersecurity concepts"
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "source_url": "https://www.offsec.com/courses/ir-200/"
+}

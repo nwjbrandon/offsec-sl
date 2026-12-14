@@ -1,0 +1,124 @@
+{
+  "code": "PEN-103",
+  "url": "https://www.offsec.com/courses/pen-103/",
+  "certification": "KLCP",
+  "level": "100",
+  "content_hours": "181h of content",
+  "title": "PEN-103: Kali Linux Revealed",
+  "tagline": "Master the Kali Linux operating system by learning topics ranging from basic Linux usage and Debian package management to advanced Kali configuration, security, and usage within the enterprise",
+  "overview_summary": "PEN-103 is a free, beginner-level course that introduces learners to Kali Linux through hands-on labs and real-world scenarios, serving as a comprehensive study guide for the KLCP certification exam",
+  "overview_md": "The PEN-103 course provides a comprehensive introduction to the Kali Linux distribution, the industry-standard toolkit for penetration testing. Learners will gain hands-on experience in a lab environment, performing real-world penetration testing scenarios.\n\nPEN-103 a beginner-level course that serves as a roadmap, technical reference, and study guide for the KLCP exam and is available for free for anyone who signs up to access our Learning Library. Learners completing the online training course and passing the accompanying exam earn the Kali Linux Certified Professional (KLCP) certification.\n\nThis certification validates an individual’s mastery of the Kali Linux operating system, including advanced configuration, security, and tool usage. KLCP holders demonstrate expertise that can be applied across various security roles, particularly those involving system administration, network security, and penetration testing preparation.\n",
+  "objectives_summary": "The following learning objectives highlight the key skills and knowledge areas that students will develop as they progress through the PEN-103 course",
+  "objectives": [
+    "Linux fundamentals and command-line proficiency",
+    "Kali Linux installation, configuration, and customization",
+    "Troubleshooting and problem-solving in Kali Linux",
+    "Secure usage and hardening of Kali Linux systems",
+    "Debian package management for efficient software installation and updates",
+    "Advanced command-line techniques and scripting",
+    "Ethical and legal considerations for using Kali Linux",
+    "Introductory penetration testing methodology and tools"
+  ],
+  "syllabus_summary": "The PEN-103 syllabus covers everything from Linux fundamentals and Kali Linux installation to basic Debian Linux skills including package management, network and systems administration, and real-world applications in professional security assessments",
+  "syllabus_pdf_url": "https://cdn.sanity.io/files/t7y0tkf4/production/a66880542507ceb6109662f5913012887348a89f.pdf",
+  "modules": [
+    {
+      "title": "Introduction",
+      "description": "Read an overview of Linux, its history, and its role in cybersecurity",
+      "number": 1,
+      "dir": "01-introduction"
+    },
+    {
+      "title": "About Kali Linux",
+      "description": "Introduction to the Kali Linux distribution, its purpose, and its features",
+      "number": 2,
+      "dir": "02-about-kali-linux"
+    },
+    {
+      "title": "Getting Started with Kali Linux",
+      "description": "Basic navigation, command-line interface (CLI) usage, and essential Linux commands",
+      "number": 3,
+      "dir": "03-getting-started-with-kali-linux"
+    },
+    {
+      "title": "Installing Kali Linux",
+      "description": "Different installation methods (virtual machine, bare metal, etc.) and troubleshooting tips",
+      "number": 4,
+      "dir": "04-installing-kali-linux"
+    },
+    {
+      "title": "Configuring Kali Linux",
+      "description": "Customizing your Kali environment, network settings, and updating tools",
+      "number": 5,
+      "dir": "05-configuring-kali-linux"
+    },
+    {
+      "title": "Helping Yourself and Getting Help",
+      "description": "Learning how to troubleshoot issues, find resources, and utilize the Kali community",
+      "number": 6,
+      "dir": "06-helping-yourself-and-getting-help"
+    },
+    {
+      "title": "Securing and Monitoring Kali Linux",
+      "description": "Best practices for securing your Kali system and monitoring for unauthorized access",
+      "number": 7,
+      "dir": "07-securing-and-monitoring-kali-linux"
+    },
+    {
+      "title": "Debian Package Management",
+      "description": "Understanding the package management system, installing, updating, and removing software",
+      "number": 8,
+      "dir": "08-debian-package-management"
+    },
+    {
+      "title": "Advanced Usage",
+      "description": "Advanced command-line techniques, scripting, and customization for efficient Kali usage",
+      "number": 9,
+      "dir": "09-advanced-usage"
+    },
+    {
+      "title": "Kali Linux in the Enterprise",
+      "description": "Utilizing Kali Linux in professional settings, ethical considerations, and legal frameworks",
+      "number": 10,
+      "dir": "10-kali-linux-in-the-enterprise"
+    },
+    {
+      "title": "Introduction to Security Assessments",
+      "description": "Learn how Kali Linux is used in assessments, the types of assessments, and their formalization as well as the types of attacks to assess",
+      "number": 11,
+      "dir": "11-introduction-to-security-assessments"
+    }
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "faq": [
+    {
+      "q": "Who is the PEN-103 course for?",
+      "a": "The PEN-103 course is ideal for:\n\n- Aspiring and seasoned cybersecurity professionals, system administrators, and penetration testers who want to master Kali Linux\n- Individuals with a foundation in networking and basic familiarity with the Linux command line"
+    },
+    {
+      "q": "What are the prerequisites for PEN-103?",
+      "a": "While there are no formal prerequisites, it is recommended for you to have a basic understanding of Linux and networking concepts. The course is designed to be comprehensive, starting with Linux fundamentals and gradually progressing to advanced topics."
+    },
+    {
+      "q": "Does the KLCP certification expire?",
+      "a": "Unlike the [OSCP+](https://www.offsec.com/courses/pen-200/), [OSIR](https://www.offsec.com/courses/ir-200/), and [OSTH](https://www.offsec.com/courses/th-200/), the Kali Linux Certified Professional (KLCP) certification does not expire."
+    }
+  ],
+  "exam": [
+    "90-Minute Proctored",
+    "All exams are proctored by an OffSec employee in a private VPN",
+    "Multiple Choice",
+    "80 multiple choice questions in a closed-book exam",
+    "ClassMarker",
+    "The exam is taken in a 3rd party browser-based platform",
+    "Immediate Results",
+    "Results are available within ClassMarker immediately after you answer the final question of your KLCP exam",
+    "KLCP certification",
+    "About the KLCP Exam",
+    "The Kali Linux Certified Professional (KLCP) certification validates the mastery of Kali Linux operating system, including advanced configuration, security, and tool usage"
+  ],
+  "prerequisites": [
+    "While there are no formal prerequisites, it is recommended for you to have a basic understanding of Linux and networking concepts. The course is designed to be comprehensive, starting with Linux fundamentals and gradually progressing to advanced topics."
+  ],
+  "prerequisites_md": "While there are no formal prerequisites, it is recommended for you to have a basic understanding of Linux and networking concepts. The course is designed to be comprehensive, starting with Linux fundamentals and gradually progressing to advanced topics."
+}

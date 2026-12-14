@@ -1,0 +1,31 @@
+{
+  "course_code": "SJD-100",
+  "course_title": "SJD-100: Secure Java Development Essentials",
+  "certification": "OSCC-SJD",
+  "level": "100",
+  "module_number": 3,
+  "module_title": "Input Validation with Java",
+  "module_description": "Master techniques to validate user inputs, safeguarding your applications against malicious data",
+  "previous_module": "Error Handling and Logging with Java",
+  "next_module": "Output Encoding with Java",
+  "course_objectives": [
+    "Understand the importance of secure coding principles in Java development",
+    "Implement proper input validation to prevent common security risks",
+    "Apply output encoding techniques to safeguard against XSS attacks",
+    "Securely handle HTTP cookies and manage web sessions",
+    "Develop effective logging and error-handling mechanisms",
+    "Identify and mitigate security misconfigurations in Java applications",
+    "Ensure secure interaction with databases through best practices",
+    "Recognize and address common Java security vulnerabilities",
+    "Integrate secure coding practices into the software development lifecycle",
+    "Assess and improve the security posture of Java applications"
+  ],
+  "course_overview_summary": "SJD-100 teaches Java developers how to apply secure coding practices to mitigate common vulnerabilities, such as injection attacks and misconfigurations, enabling them to build resilient, enterprise-grade applications with strong security foundations",
+  "course_prerequisites": [
+    "Basic knowledge of HTML, JavaScript, CSS, and SQL",
+    "Basic knowledge of HTTP, web services, and web application architectures",
+    "Working knowledge of Java"
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "source_url": "https://www.offsec.com/courses/sjd-100/"
+}

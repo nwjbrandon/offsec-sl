@@ -1,0 +1,31 @@
+{
+  "course_code": "AI-300",
+  "course_title": "AI-300: Advanced AI Red Teaming",
+  "certification": "OSAI",
+  "level": "300",
+  "module_number": 7,
+  "module_title": "Attacking Model Context Protocol and Tool Surfaces",
+  "module_description": "Explore how orchestration layers and AI tool integration frameworks can be abused to escalate privileges or execute unintended actions within AI systems.",
+  "previous_module": "Attacking Embeddings",
+  "next_module": "Supply Chain Attacks on AI/ML Systems",
+  "course_objectives": [
+    "Identify and map attack surfaces across modern AI systems, including generative AI, LLM applications, and machine learning environments",
+    "Perform reconnaissance and threat detection and modeling for AI-enabled systems, identifying trust boundaries and high-value targets",
+    "Exploit vulnerabilities in AI agents and multi-agent systems, including prompt injection and memory manipulation attacks",
+    "Compromise RAG pipelines and vector databases through data poisoning and retrieval-layer manipulation",
+    "Conduct embedding attacks and extract sensitive information from AI models and machine learning systems",
+    "Exploit weaknesses in AI orchestration layers and tool integration frameworks used by modern AI applications",
+    "Identify and exploit vulnerabilities across the AI supply chain, including datasets, models, and adapters",
+    "Attack AI infrastructure and deployment environments, including model servers, cloud security platforms, and containerized workloads",
+    "Perform model extraction, adversarial machine learning attacks, and AI system manipulation techniques",
+    "Apply offensive methodology to assess AI cybersecurity risks and improve risk management strategies across AI environments"
+  ],
+  "course_overview_summary": "OSAI+: Advanced AI Red Teaming (AI-300) is OffSec’s hands-on AI cybersecurity course designed to teach security professionals how to assess and exploit modern AI systems, including generative AI, LLMs, and multi-agent environments. Through practical labs and real-world scenarios, learners develop offensive techniques for attacking AI applications, strengthening threat detection, leveraging threat intelligence, and improving cyber defense strategies across AI infrastructure while preparing for an industry-recognized AI cybersecurity certification.",
+  "course_prerequisites": [
+    "AI-300 is an advanced AI cybersecurity course designed for learners with a strong foundation in cybersecurity. Students should have experience with penetration testing concepts, networking, Linux and Windows systems, and basic scripting.",
+    "A basic familiarity with AI systems or machine learning concepts, such as LLMs or generative AI applications, is helpful but not required. The course focuses on offensive security techniques for assessing AI-enabled systems, and learners without prior AI experience can still succeed.",
+    "OSCP or equivalent hands-on experience is recommended."
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "source_url": "https://www.offsec.com/courses/ai-300/"
+}

@@ -1,0 +1,234 @@
+{
+ "TopItems": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MenuButton": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Wrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MobileWrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Overview": [
+  {
+   "details": {
+    "modules": [
+     {
+      "body": "Learn about the different stages and types of threat hunts that enterprises use through an overview of basic objectives, concepts, and practices",
+      "heading": "Threat Hunting Concepts and Practices"
+     },
+     {
+      "body": "Get an overview of various threat actors, with a focus on ransomware groups and Advanced Persistent Threats (APTs), and review in-depth discussions of several well-known actors",
+      "heading": "Threat Actor Landscape Overview"
+     },
+     {
+      "body": "Discover how threat hunters use the Traffic Light Protocol to receive and use threat intelligence to create reports",
+      "heading": "Communication and Reporting for Threat Hunters"
+     },
+     {
+      "body": "Use Network Indicators of Compromise (IoCs) with IDS/IPS tools like Suricata to monitor for suspicious activity, identify network compromises, and build practical threat-detection skills",
+      "heading": "Hunting with Network Data"
+     },
+     {
+      "body": "Hunt for threats with Endpoint IoCs and use intelligence- and hypothesis-based approaches to make your hunts more effective",
+      "heading": "Hunting on Endpoints"
+     },
+     {
+      "body": "Hunt for threats without relying on known IoCs and focus on behavioral analysis and data correlation to detect advanced threats with tools like CrowdStrike Falcon",
+      "heading": "Threat Hunting with IoCs"
+     }
+    ],
+    "objectives": [
+     "Understand foundational concepts and practices of threat hunting",
+     "Analyze the threat actor landscape to identify potential risks",
+     "Learn to hunt for threats using network data and traffic analysis",
+     "Conduct endpoint-based threat hunting to detect malicious activity",
+     "Explore advanced hunting techniques without relying on indicators of compromise (IoCs)",
+     "Gain hands-on experience with CrowdStrike Falcon and Splunk tools",
+     "Create structured threat hunting strategies for enterprise environments"
+    ],
+    "objectivesSummary": "The following learning objectives highlight the key skills and knowledge areas that students will develop as they progress through the TH-200 course",
+    "overviewContent": [
+     {
+      "_key": "f23cb5d36525",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "1dd72f9a2f78",
+        "_type": "span",
+        "marks": [],
+        "text": "TH-200: Foundational Threat Hunting equips learners with the essential skills and mindset to operate on the defensive side of cybersecurity. In today’s threat landscape, defenders must go beyond reactive security measures. Threat hunting is a proactive practice where security professionals seek out and identify threats before they can cause harm."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "c8bdbc87b6b6",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "912a5ec2a131",
+        "_type": "span",
+        "marks": [],
+        "text": "This course introduces the core concepts, tools, and methodologies used by enterprise defenders to detect, track, and respond to adversaries within networks and endpoints."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "fa9dec7c46dc",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "4eec7e284c3f",
+        "_type": "span",
+        "marks": [],
+        "text": "Learners will develop key capabilities, including:"
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "9be02aca3e25",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "6ceae4517100",
+        "_type": "span",
+        "marks": [],
+        "text": "Understanding the threat actor landscape, with a focus on ransomware and Advanced Persistent Threats (APTs)"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "5b0634d8fd08",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "e7b5fadb20c2",
+        "_type": "span",
+        "marks": [],
+        "text": "Utilizing both network and endpoint Indicators of Compromise (IoCs) for proactive threat detection"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "637b15f2159d",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "9512428bf584",
+        "_type": "span",
+        "marks": [],
+        "text": "Highlighting the role of Intrusion Detection Systems (IDS) and Intrusion Prevention Systems (IPS), like Suricata, in monitoring for suspicious activities"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "a4422a3190e5",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "173278b6e7ef",
+        "_type": "span",
+        "marks": [],
+        "text": "Explorations of various ransomware groups, including LockBit, CLOP, and BlackCat/ALPHV, with examples of how they exploit specific vulnerabilities"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "9131405764c5",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "f0773af9769f",
+        "_type": "span",
+        "marks": [],
+        "text": "Recognizing custom threat hunting, focusing on behavioral analysis and data correlation to detect advanced threats, using tools like CrowdStrike Falcon"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "bd1d53a9f0f6",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "bfbda0474f60",
+        "_type": "span",
+        "marks": [],
+        "text": "TH-200 is organized into 7 modules with associated hands-on lab experiences and assessment questions. After completion of the content modules and labs, learners can work on a comprehensive Challenge Lab, which brings all of the skills they have learned in the course together and prepares them for the OSTH exam."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "d6750a23df65",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "1c8e06058cc6",
+        "_type": "span",
+        "marks": [],
+        "text": "TH-200 is for anyone looking to build a strong foundation in threat hunting, including SOC analysts, IT security specialists, and those aiming to transition into specialized cybersecurity roles. While there are no course prerequisites, it is encouraged that learners have some experience in cybersecurity, a solid foundation in TCP/IP networking, and a familiarity with Linux and Windows operating systems."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     }
+    ],
+    "overviewSummary": "TH-200 equips learners with essential skills to proactively detect and investigate cyber threats through behavioral analysis, threat actor profiling, and the use of network and endpoint indicators",
+    "syllabus": {
+     "name": "TH-200_FEB-2026.pdf",
+     "url": "https://cdn.sanity.io/files/t7y0tkf4/production/cca1ac99a3f8fdc7823ac03115c7f958c1ed6967.pdf"
+    },
+    "syllabusSummary": "The TH-200 syllabus covers essential threat hunting concepts, analysis of the threat actor landscape, advanced techniques without relying on IoCs, threat hunting in Azure environments, and hands-on Challenge Labs to apply skills in practical scenarios"
+   },
+   "class": "astro-hmwiulc6"
+  }
+ ],
+ "Form": [
+  {
+   "portalId": "51524431",
+   "formId": "037676ac-6c7f-47aa-aed7-db98d9addfbd",
+   "submitText": [
+    0
+   ],
+   "region": "na1",
+   "triggerZoomInfo": false
+  }
+ ]
+}

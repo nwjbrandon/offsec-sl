@@ -1,0 +1,165 @@
+SEC-100                                                                                                    OSCC-SEC
+Cybersecurity Essentials
+
+SEC-100 is the fundamental course for cybersecurity. Providing learners with the basic understanding of the world of
+cybersecurity, from an understanding of the terminology and programming skills required, to a broad overview of the
+offensive, defensive, build, and personal capabilities that an individual should have to launch a career in this growing industry.
+It creates a foundation for those who know they want a role in cybersecurity but aren't sure where to start.
+
+
+
+ Anatomy of Cybersecurity                Understand the fundamental principles of cybersecurity, including common
+                                         threats, vulnerabilities, and the importance of proactive defense
+
+
+ Cybersecurity Frameworks and            Learn about industry-recognized frameworks like NIST and ISO 27001, which
+ Standards                               provide guidance for implementing effective security practices
+
+
+ Cybersecurity Roles                     Discover diverse career paths in cybersecurity, from penetration testers and
+                                         information security analysts to incident responders and security architects
+
+
+ Introduction to General                 Explore the general skills that apply to roles throughout the cybersecurity industry
+ Cybersecurity Skills
+
+ Linux Basics                            Master the fundamentals of the Linux operating system, a critical skill for
+                                         cybersecurity professionals due to its prevalence in server environments
+
+
+ Windows Basics                          Gain familiarity with the Windows operating system, its security features, and
+                                         common vulnerabilities exploited by attackers
+
+
+ Data Transformation                     Learn how to manipulate and transform data using various techniques, a valuable
+ Fundamentals                            skill for analyzing security logs and identifying patterns
+
+
+ Python Scripting Fundamentals           Master the basics of Python, a versatile programming language used for
+                                         automation, scripting security tools, and developing exploits
+
+
+ PowerShell Scripting                    Learn the essentials of PowerShell, a powerful scripting language used for
+ Fundamentals                            automating tasks in Windows environments
+
+
+ Networking Fundamentals                 Understand the basics of networking, including protocols, topologies, and how
+                                         data flows across networks, crucial for understanding how attacks propagate
+
+
+ Enterprise Network                      Learn to identify potential vulnerabilities and the ways that breaches can occur
+ Fundamentals
+
+ Introduction to Network                 Explore the basics of firewalls, a key component of every network on the internet
+ Firewalls
+
+
+
+
+SEC-100 Syllabus                                                                                                             1 of 3
+ Cloud Computing                Learn about the essential characteristics of cloud computing and the models for
+ Fundamentals                   deploying and providing cloud resources
+
+
+ Background to Contemporary     Explore AI’s potential for malicious use, its defensive applications, and how it’s
+ Generative AI                  becoming an increasingly critical attack surface
+
+
+ Cryptography Fundamentals      Dive into the key concepts of cryptography and encryption, and learn about the
+                                crucial role they play in modern technology
+
+
+ Introduction to Offensive      Introduction to the most foundational skills needed for a career in cybersecurity
+ Cybersecurity Skills
+
+ Penetration Testing Process    Learn what a penetration test is, how it's performed, and what it’s for
+
+
+ Information Gathering and      Use Kali Linux for passive and active information gathering
+ Enumeration
+
+ Understanding Web Attacks      Discover how web applications and servers work, and how to assess and
+                                defend them
+
+
+ Attacking Endpoints            Outline the most common ways attackers can compromise endpoint systems,
+                                elevate privileges, and gather sensitive information from their targets
+
+
+ Defense Evasion                Review the fundamentals of network security and antivirus software
+
+
+ Offensive Cloud Fundamentals   Apply the penetration testing process to cloud environments
+
+
+ Introduction to Defensive      Explore defensive skills for offensive and defensive security practitioners
+ Cybersecurity Skills
+
+ SOC Management Processes       Learn about enterprise Security Operations Centers, how they’re organized,
+                                and what they do
+
+
+ Defensive Security Processes   Learn about the application of threat hunting and incident response processes
+
+
+ Vulnerability Management       Learn about the lifecycle of software vulnerabilities, how to communicate about
+                                vulnerabilities, and how to manage them
+
+
+ Malware Analysis               Learn how to investigate suspected and confirmed malware samples
+
+
+ Social Engineering and         Explore the different types of social engineering, how to detect it, and why it works
+ Phishing
+
+
+
+
+SEC-100 Syllabus                                                                                                     2 of 3
+ Ransomware, DDoS, and             Learn what ransomware and DDoS attacks are and how to defend against them
+ Availability
+
+ WiFi Security                     An introduction to wireless terminology and configurations, and how to troubleshoot
+                                   and defend wireless networks
+
+
+ Security of Embedded              Gain a strong understanding of the basic elements in different kinds of embedded
+ Systems                           systems
+
+
+ Industrial Control Systems        Learn about Industrial Control Systems, Operational Technology, ICS/OT Security,
+ and OT                            and the ways they tend to intertwine
+
+
+ Risk Management in                Understand, analyze, and mitigate risks in cybersecurity
+ Cybersecurity
+
+ Introduction to Building Skills   Highlight the importance of the security mindset in software development and
+ for Cybersecurity                 system administration roles
+
+
+ Software Engineering Security     Discover the importance of security in software development and how to
+                                   incorporate it throughout development
+
+
+ Foundational Input Validation     Learn how to safely handle user input to avoid errors and prevent vulnerabilities
+ Concepts                          in web applications
+
+
+ Cloud Architecture                Learn foundational cloud computing and cloud-native application architecture
+ Fundamentals                      concepts and apply them in an AWS lab environment
+
+
+ Introduction to Assurance         Learn assurance testing techniques to mitigate risks in IT systems and how to
+ Testing                           demonstrate compliance with security standards
+
+
+ Starting and Developing a         Get prepared to start the search for your first role in cybersecurity. Learn how to find
+ Career in Cybersecurity           roles that fit your experience, build a strong resume, and prepare for different styles
+                                   of interviews
+
+
+
+
+SEC-100 Syllabus                                                                                                       3 of 3
+

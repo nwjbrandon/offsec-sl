@@ -1,0 +1,139 @@
+{
+  "code": "IR-200",
+  "url": "https://www.offsec.com/courses/ir-200/",
+  "certification": "OSIR",
+  "level": "200",
+  "content_hours": "34h of content",
+  "title": "IR-200: Foundational Incident Response",
+  "tagline": "Understand the incident response lifecycle, including develop detection and identification strategies, apply digital forensics techniques essential for incident handling in real-world scenarios, and analyze attack techniques with mitigation strategies",
+  "overview_summary": "IR-200 equips learners with essential skills to manage and mitigate cyber threats by teaching the incident response lifecycle, technical analysis, communication planning, and eradication strategies, preparing them for real-world roles in SOCs and incident response teams",
+  "overview_md": "IR-200 (Foundational Incident Response) focuses on core incident response concepts and explores how organizations manage and mitigate cyber threats in real-world situations. Upon completion of this course, learners will understand the incident response lifecycle, develop comprehensive incident response plans, and utilize tools and techniques for efficient detection and analysis of security incidents. Learners will gain expertise in foundational incident response practices, positioning them as a valuable asset to incident response teams, Security Operations Centers (SOCs), and organizations committed to strengthening their cybersecurity defenses.\n\nIR-200 is a foundational program for defensive professionals who will learn skills including:\n\n- Applying the ITIL (Information Technology Infrastructure Library) standard in the approach to enterprise cyber incident response\n- Developing a comprehensive incident response communications plan for before, during, and after a crisis\n- Conducting technical analysis to ensure the proper handling of digital evidence to mitigate legal or compliance complications, as well as incomplete investigations\n- Mastering eradication techniques and strategies to handle cybersecurity incidents with precision\n\nIR-200 is divided into 13 modules, many of which hands-on learning exercises and labs to ensure learners have practical experience with the skills of incident response. After completing the modules of the course, learners can then tackle the Challenge Lab, which mirrors the exact structure of the OSIR certification exam. Completion of the exam will position learners as a valuable asset to incident response teams, Security Operations Centers (SOCs), and organizations committed to strengthening their cybersecurity defenses.\n\nIR-200 is designed for Security Operations Center (SOC) analysts, IT security specialists, and any professionals aiming to transition into specialized cybersecurity roles focused on incident management. While there are no specific prerequisites for this program, a basic understanding of networking concepts and operating systems (Windows and Linux) is recommended, as well as a familiarity with fundamental cybersecurity principles.\n",
+  "objectives_summary": "The following learning objectives highlight the key skills and knowledge areas that students will develop as they progress through the IR-200 incident response training course",
+  "objectives": [
+    "Understand the fundamentals of the incident response lifecycle and its phases",
+    "Develop effective incident detection and identification strategies for cybersecurity incident management",
+    "Apply digital forensic techniques to support incident analysis",
+    "Implement and manage incident containment strategies",
+    "Plan and execute eradication and recovery efforts",
+    "Design comprehensive incident response communications plans",
+    "Analyze common attack techniques and their mitigation"
+  ],
+  "syllabus_summary": "The IR-200 syllabus covers the fundamentals and phases of incident response, communication planning, common attack techniques, detection and assessment, digital forensics, containment, eradication and recovery, and concludes with hands-on Challenge Labs to apply incident response skills in realistic scenarios",
+  "syllabus_pdf_url": "https://cdn.sanity.io/files/t7y0tkf4/production/648692a50fcdbde8e69d678ea9ca99b5bee36922.pdf",
+  "modules": [
+    {
+      "title": "Incident Response Overview",
+      "description": "Introduces the core concepts of incident response, focusing on NIST Special Publication 800-61",
+      "number": 1,
+      "dir": "01-incident-response-overview"
+    },
+    {
+      "title": "Fundamentals of Incident Response",
+      "description": "Learn about the roles and responsibilities of an incident response analyst and incident response teams, and the frameworks they use (CREST, SANS, NIST)",
+      "number": 2,
+      "dir": "02-fundamentals-of-incident-response"
+    },
+    {
+      "title": "Phases of Incident Response",
+      "description": "Dive into NIST SP800-61’s four phases of Incident Response",
+      "number": 3,
+      "dir": "03-phases-of-incident-response"
+    },
+    {
+      "title": "Incident Response Communication Plans",
+      "description": "Review examples of good and bad external communications to learn the importance of incident response communication plans",
+      "number": 4,
+      "dir": "04-incident-response-communication-plans"
+    },
+    {
+      "title": "Common Attack Techniques",
+      "description": "Identify commonly used opportunistic and targeted attacks to improve your ability as an incident handler to respond and recover from security incidents",
+      "number": 5,
+      "dir": "05-common-attack-techniques"
+    },
+    {
+      "title": "Incident Detection and Identification",
+      "description": "Recognize and analyze malicious activities to decide which actions you should take to manage and mitigate them",
+      "number": 6,
+      "dir": "06-incident-detection-and-identification"
+    },
+    {
+      "title": "Digital Forensics for Incident Responders",
+      "description": "Identify, collect, analyze, and preserve digital evidence from cybersecurity attacks",
+      "number": 7,
+      "dir": "07-digital-forensics-for-incident-responders"
+    },
+    {
+      "title": "Incident Response Case Management",
+      "description": "Walk through the process of opening a case, adding assets, creating an event timeline, and identifying through an IRIS lab",
+      "number": 8,
+      "dir": "08-incident-response-case-management"
+    },
+    {
+      "title": "Active Incident Containment",
+      "description": "Isolate and neutralize detected threats using isolation techniques and containment strategies",
+      "number": 9,
+      "dir": "09-active-incident-containment"
+    },
+    {
+      "title": "Incident Eradication and Recovery",
+      "description": "Focus on identifying and eliminating threats quickly to restore normal operations",
+      "number": 10,
+      "dir": "10-incident-eradication-and-recovery"
+    },
+    {
+      "title": "Initial Impact Assessment",
+      "description": "Develop assessments to evaluate the effects a security incident has or could have on an organization",
+      "number": 11,
+      "dir": "11-initial-impact-assessment"
+    },
+    {
+      "title": "Post-Mortem Reporting",
+      "description": "Create technical records of incidents to improve responses to future incidents and reinforce the value of information security services",
+      "number": 12,
+      "dir": "12-post-mortem-reporting"
+    }
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "faq": [
+    {
+      "q": "Who is the IR-200 course for?",
+      "a": "The IR-200 course is ideal for individuals seeking to build a strong foundation in incident response. It’s ideal for:\n\n- Aspiring incident responders\n- Security Operations Center (SOC) analysts\n- IT security specialists\n- Professionals aiming to transition into advanced incident response specialized cybersecurity roles focused on incident management"
+    },
+    {
+      "q": "What are the IR-200 prerequisites?",
+      "a": "While there are no formal prerequisites, it’s strongly encouraged that you have:\n\n- A solid foundation in TCP/IP networking\n- Familiarity with Linux and Windows operating systems\n- Basic understanding of cybersecurity concepts\n\nAll of the above can be found in our [Incident Responder Foundations Learning Path](https://www.offsec.com/learning/paths/incident-responder-foundations/)"
+    },
+    {
+      "q": "Does the OSIR certification expire?",
+      "a": "Yes, the OSIR will expire 3 years after the date you passed the exam. To maintain the validity of your certification, consider one of the following renewal options before your expiration date:\n\n- [Pass a Qualifying Exam](https://help.offsec.com/hc/en-us/articles/36010548001812): Take and pass an OffSec certification exam within the same category at the same level or higher before your certification expires.\n- [Recertification Exam](https://help.offsec.com/hc/en-us/articles/31628469995412): Take and pass a recertification exam within six months before your certification’s expiration date to extend validity.\n- [Continuing Professional Education (CPE) Program](https://help.offsec.com/hc/en-us/articles/35366391096596). You may refer to the CPE handbook for more information.\n\nPlease note that, if your certification expires, you will need to retake and pass the same certification exam."
+    },
+    {
+      "q": "What job roles do OSIR certified professionals often hold?",
+      "a": "The **OffSec Incident Responder (OSIR)** certification focuses on developing the technical skills needed to effectively investigate and manage cybersecurity incidents in real-world environments. It covers key areas such as triage, digital forensics, malware analysis, and incident containment.\n\nWith the OSIR, you demonstrate a comprehensive ability to handle the full lifecycle of incident response—from detection to remediation—making it a strong fit for operational security roles that require both technical depth and quick decision-making.\n\nJob roles well-aligned with the OSIR incident response certification include:\n\n- [Incident Responder](https://www.offsec.com/cybersecurity-roles/incident-responder/)\n- [SOC Analyst](https://www.offsec.com/cybersecurity-roles/soc-analyst/)(Tier 2 or 3)\n- Digital Forensics Analyst\n- Malware Analyst\n- [Threat Hunter](https://www.offsec.com/cybersecurity-roles/threat-hunter/)\n- Cybersecurity Analyst\n- Blue Team Operator\n\nThe OSIR certification is ideal for professionals working in or aspiring to join a Security Operations Center (SOC), Computer Security Incident Response Team (CSIRT), or a managed detection and response (MDR) team. It’s also a valuable credential for anyone who needs to respond quickly and effectively to threats in enterprise environments."
+    },
+    {
+      "q": "How do I get CPE points for the IR-200 course?",
+      "a": "All of our fully released courses may qualify students for up to 40 (ISC)² CPE credits. To know if you are eligible to request a completion letter or to find course completion requirements, please visit our [How can I obtain (ISC)² CPE credits and/or a course completion letter for my course](https://help.offsec.com/hc/en-us/articles/15568144981780-How-can-I-obtain-ISC-CPE-credits-and-or-a-course-completion-letter-for-my-course) article."
+    }
+  ],
+  "exam": [
+    "8-Hour Proctored Exam",
+    "All exams are proctored by an OffSec employee in a private VPN",
+    "Hands-On Labs",
+    "Identify, exploit, and report real-world vulnerabilities in live lab systems",
+    "Identify Compromised Systems",
+    "Using Splunk, you will track an attacker’s activities within a simulated enterprise infrastructure",
+    "Evaluate Incident Impact",
+    "Perform forensic analysis on a disk image to identify, extract, and analyze the malicious executable",
+    "OSIR certification",
+    "About the OSIR Exam",
+    "The OffSec Incident Responder certification validates expertise in foundational incident response practices"
+  ],
+  "prerequisites": [
+    "A solid foundation in TCP/IP networking",
+    "Familiarity with Linux and Windows operating systems",
+    "Basic understanding of cybersecurity concepts"
+  ],
+  "prerequisites_md": "While there are no formal prerequisites, it’s strongly encouraged that you have:\n\n- A solid foundation in TCP/IP networking\n- Familiarity with Linux and Windows operating systems\n- Basic understanding of cybersecurity concepts\n\nAll of the above can be found in our [Incident Responder Foundations Learning Path](https://www.offsec.com/learning/paths/incident-responder-foundations/)"
+}

@@ -1,0 +1,32 @@
+{
+  "course_code": "PEN-300",
+  "course_title": "PEN-300: Evasion Techniques and Breaching Defenses",
+  "certification": "OSEP",
+  "level": "300",
+  "module_number": 1,
+  "module_title": "Operating System and Programming Theory",
+  "module_description": "Study memory management, process scheduling, file systems, and other essential OS components, gaining a solid foundation for understanding and exploiting vulnerabilities",
+  "previous_module": null,
+  "next_module": "Client-Side Code Execution with Office",
+  "course_objectives": [
+    "Develop client-side attack techniques using Microsoft Office and other common applications, including building a reliable attack vector",
+    "Master antivirus evasion methods and tools",
+    "Bypass application whitelisting mechanisms like AppLocker",
+    "Implement advanced lateral movement strategies in Windows and Linux environments",
+    "Conduct sophisticated Active Directory exploitation and attacks to uncover hidden vulnerabilities",
+    "Evade network detection systems, including IDS and IPS",
+    "Perform advanced exploitation of Microsoft SQL and Active Directory",
+    "Use advanced programming concepts and Win32 APIs for attack development"
+  ],
+  "course_overview_summary": "PEN-300 is OffSec’s advanced penetration testing course, focused on evading defenses, developing custom techniques, and preparing for the OSEP exam. Learners engage with hands-on, live machines to perform a realistic penetration test using customized tools and countermeasures, building advanced skills in ethical hacking",
+  "course_prerequisites": [
+    "Working familiarity with Kali Linux and the Linux command line",
+    "Solid ability in the enumeration of targets to identify vulnerabilities",
+    "Basic scripting abilities in Bash, Python, and PowerShell",
+    "Ability to identify and exploit vulnerabilities like SQL injection, file inclusion, and local privilege escalation",
+    "Foundational understanding of Active Directory and knowledge of basic AD attacks",
+    "Familiarity of C# programming is a plus for this course"
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "source_url": "https://www.offsec.com/courses/pen-300/"
+}

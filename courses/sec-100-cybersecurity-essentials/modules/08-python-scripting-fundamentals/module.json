@@ -1,0 +1,27 @@
+{
+  "course_code": "SEC-100",
+  "course_title": "SEC-100: Cybersecurity Essentials",
+  "certification": "OSCC-SEC",
+  "level": "100",
+  "module_number": 8,
+  "module_title": "Python Scripting Fundamentals",
+  "module_description": "Master the basics of Python, a versatile programming language used for automation, scripting security tools, and developing exploits",
+  "previous_module": "Data Transformation Fundamentals",
+  "next_module": "PowerShell Scripting Fundamentals",
+  "course_objectives": [
+    "Explain the core concepts of cybersecurity and its evolving landscape",
+    "Describe key cybersecurity frameworks, standards, and roles within organizations",
+    "Develop foundational technical skills in Linux, Windows, and scripting languages like Python and PowerShell",
+    "Analyze enterprise networking fundamentals, including network firewalls and cloud computing",
+    "Outline the penetration testing process, including information gathering and web attack techniques",
+    "Identify defensive cybersecurity strategies, including SOC management and vulnerability management",
+    "Evaluate methods for mitigating social engineering, phishing, and ransomware threats",
+    "Integrate risk management principles into a comprehensive cybersecurity strategy"
+  ],
+  "course_overview_summary": "SEC-100 provides a comprehensive introduction to cybersecurity, covering foundational concepts, essential skills across offensive, defensive, and build domains, and career readiness tools to help learners confidently begin their journey into the cybersecurity field",
+  "course_prerequisites": [
+    "There are no formal prerequisites for SEC-100 however, basic computer literacy, familiarity with operating systems, and a willingness to learn are recommended."
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "source_url": "https://www.offsec.com/courses/sec-100/"
+}

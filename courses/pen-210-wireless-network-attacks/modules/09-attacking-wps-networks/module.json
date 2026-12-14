@@ -1,0 +1,31 @@
+{
+  "course_code": "PEN-210",
+  "course_title": "PEN-210: Wireless Network Attacks",
+  "certification": "OSWP",
+  "level": "200",
+  "module_number": 9,
+  "module_title": "Attacking WPS Networks",
+  "module_description": "Explore vulnerabilities in Wi-Fi Protected Setup (WPS) and learn how to exploit them to compromise wireless networks",
+  "previous_module": "Cracking Authentication Hashes",
+  "next_module": "Rogue Access Points",
+  "course_objectives": [
+    "Understand IEEE 802.11 standards and amendments",
+    "Describe various wireless network architectures and their components",
+    "Analyze Wi-Fi encryption methods and their vulnerabilities",
+    "Differentiate between packets and frames in the OSI model",
+    "Use tools like Wireshark to capture and analyze wireless frames",
+    "Perform wireless network attacks using tools such as Aircrack-ng and Kismet",
+    "Implement and detect rogue access points",
+    "Conduct attacks on WPA and WPA2 encrypted networks",
+    "Explore and exploit WPS vulnerabilities",
+    "Configure and secure wireless devices for ethical hacking"
+  ],
+  "course_overview_summary": "PEN-210 equips learners with practical skills in identifying, analyzing, and exploiting wireless network vulnerabilities, and provides you with hands-on exercises to set up and detect rogue access points and analyze wireless traffic with Wireshark",
+  "course_prerequisites": [
+    "Comfort using the Linux command line",
+    "Solid understanding of TCP/IP networking",
+    "Basic knowledge of wireless networking concepts (e.g., 802.11 protocols, encryption"
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "source_url": "https://www.offsec.com/courses/pen-210/"
+}

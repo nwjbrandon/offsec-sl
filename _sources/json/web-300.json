@@ -1,0 +1,283 @@
+{
+ "TopItems": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MenuButton": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Wrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MobileWrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Overview": [
+  {
+   "details": {
+    "modules": [
+     {
+      "body": "Understand how attackers can manipulate JavaScript’s inheritance model to inject malicious data, compromise logic, and execute code remotely in your web applications",
+      "heading": "JavaScript Prototype Pollution"
+     },
+     {
+      "body": "Bypass filters, access internal resources, and exploit complex application architectures through SSRF vulnerabilities",
+      "heading": "Advanced Server-Side Request Forgery (SSRF)"
+     },
+     {
+      "body": "Master web security tools and methodologies like: fuzzing, static analysis, dynamic analysis, and manual code review",
+      "heading": "Web Security Tools and Methodologies"
+     },
+     {
+      "body": "Analyze source code and parse application logic to identify potential attack vectors and security vulnerabilities",
+      "heading": "Source Code Analysis"
+     },
+     {
+      "body": "See how attackers store malicious code on web servers to launch persistent XSS attacks on multiple users over time",
+      "heading": "Persistent Cross-Site Scripting"
+     },
+     {
+      "body": "Understand how attackers take over user sessions to gain access to sensitive data and functionality",
+      "heading": "Session Hijacking"
+     },
+     {
+      "body": "Identify the ways attackers can exploit vulnerabilities caused by deserialization in .NET applications",
+      "heading": ".NET Deserialization"
+     },
+     {
+      "body": "Explore the techniques attackers use to execute system-compromising code on targeted web servers",
+      "heading": "Remote Code Execution"
+     },
+     {
+      "body": "Use different techniques to exploit SQL injection vulnerabilities to compromise databases without direct application feedback",
+      "heading": "Blind SQL Injection"
+     },
+     {
+      "body": "Understand how attackers use SQL injection, XXE attacks, and compromised file uploads to extract sensitive data from web applications",
+      "heading": "Data Exfiltration"
+     },
+     {
+      "body": "Understand how attackers can bypass security mechanisms designed to prevent malicious files from being uploaded",
+      "heading": "Bypassing File Upload Restrictions and File Extension Filters"
+     },
+     {
+      "body": "Learn how to exploit type juggling and loose comparison behaviors in PHP to bypass authentication to perform malicious actions",
+      "heading": "PHP Type Juggling with Loose Comparisons"
+     },
+     {
+      "body": "Learn how attackers can access private data, execute commands, and establish persistent backdoors by leveraging PostgreSQL extensions and user-defined functions",
+      "heading": "PostgreSQL Extension and User-Defined Functions"
+     },
+     {
+      "body": "Evade regex-based input validations to inject malicious payloads into web applications",
+      "heading": "Bypassing REGEX Restrictions"
+     },
+     {
+      "body": "Bypass authentication mechanisms and perform unauthorized actions by exploiting “magic hashes” in PHP applications",
+      "heading": "Magic Hashes"
+     },
+     {
+      "body": "Explore the techniques attackers use to bypass character restrictions in web applications in order to inject malicious payloads and manipulate application behavior",
+      "heading": "Bypassing Character Restrictions"
+     },
+     {
+      "body": "Learn how attackers can leverage user-defined functions to create reverse shells in order to access underlying operating systems",
+      "heading": "UDF Reverse Shells"
+     },
+     {
+      "body": "Learn how attackers store/execute malicious code and exfiltrate sensitive data by abusing large objects in PostgreSQL databases",
+      "heading": "PostgreSQL Large Objects"
+     },
+     {
+      "body": "Learn how the browser’s Document Object Model (DOM) can be manipulated to execute malicious JavaScript code in web applications without direct server-side interaction",
+      "heading": "DOM-Based Cross-Site Scripting (Black Box)"
+     },
+     {
+      "body": "Identify and exploit vulnerabilities in server-side templates in order to execute remote code, disclose information, or escalate privileges",
+      "heading": "Server-Side Template Injection"
+     },
+     {
+      "body": "Understand the risks associated with poorly implemented random token generation in web applications and how attackers can exploit them or compromise user sessions",
+      "heading": "Weak Random Token Generation"
+     },
+     {
+      "body": "Discover the ways attackers can exploit XML parser weaknesses to access files, execute commands, or perform DDoS attacks, and how to prevent XXE vulnerabilities in your web applications",
+      "heading": "XML External Entity Injection"
+     },
+     {
+      "body": "Learn how vulnerabilities in database functions can be exploited to execute arbitrary code on the server to compromise your web applications",
+      "heading": "RCE via Database Functions"
+     },
+     {
+      "body": "Identify and mitigate WebSocket vulnerabilities that can be used to inject operating system commands to gain control of underlying servers",
+      "heading": "OS Command Injection via WebSockets (Black Box)"
+     }
+    ],
+    "objectives": [
+     "Understand and exploit stored cross-site scripting (XSS) vulnerabilities",
+     "Gain insights into SQL injection attacks and develop methods to exploit them",
+     "Analyze and exploit code injection vulnerabilities in server-side JavaScript",
+     "Understand deserialization vulnerabilities and learn to exploit them for remote code execution",
+     "Perform manual source code analysis to identify potential security flaws",
+     "Develop custom fuzzing tools for vulnerability discovery",
+     "Conduct session hijacking and session riding attacks",
+     "Bypass authentication mechanisms using SQL injection and other techniques",
+     "Exploit file upload vulnerabilities to gain remote code execution",
+     "Understand and exploit type juggling vulnerabilities in PHP applications"
+    ],
+    "objectivesSummary": "The following learning objectives highlight the key skills and knowledge areas students will develop as they progress through the WEB-300 course and OSWE training",
+    "overviewContent": [
+     {
+      "_key": "496ff57b6c9a",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "7e6f8f68b21a",
+        "_type": "span",
+        "marks": [],
+        "text": "WEB-300 (Advanced Web Attacks and Exploitation) provides experienced offensive cybersecurity team members with a comprehensive analysis of various vulnerabilities and their exploitation techniques in web applications. Building on the PEN-200 and WEB-200 programs, this program will dig deep into the methodologies and skill used to analyze the target web applications and exploit development. This will give learners a complete understanding of the underlying flaws that we are going to exploit. The goal of this course is to expose you to a general and repeatable approach to web application security and vulnerability discovery and exploitation, while continuing to strengthen the foundational knowledge that is necessary when faced with modern-day web applications."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "2fa87fa23092",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "d23788b5bc43",
+        "_type": "span",
+        "marks": [],
+        "text": "WEB-300 covers a wide range of advanced web exploitation skills and techniques, including:"
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "6cd8522cfa88",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "ead5f8a5d97d",
+        "_type": "span",
+        "marks": [],
+        "text": "Analyzing and exploiting a deserialization remote code execution (RCE) vulnerability in the DotNetNuke (DNN) platform"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "f15318974bb1",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "7932febf0942",
+        "_type": "span",
+        "marks": [],
+        "text": "Mastering advanced web security methodologies such as fuzzing, static and dynamic analysis, and manual code review"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "0657f94a8b67",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "58de5b8b53d0",
+        "_type": "span",
+        "marks": [],
+        "text": "Practicing session hijacking techniques to gain unauthorized access to sensitive data and functionality, including exploiting an RCE vulnerability in the Dolibarr application using a dedicated virtual machine"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "bbdb1891721e",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "2dab7801e507",
+        "_type": "span",
+        "marks": [],
+        "text": "WEB-300 is organized into 17 in-depth modules, each focusing on different topics. Many modules include companion videos and hands-on activities to reinforce the learning experience. Additionally, 20 Challenge Labs are provided to test learners' understanding and prepare them for the OffSec Web Expert (OWSE) certification exam."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "6a1bd4546bee",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "aff76d92c227",
+        "_type": "span",
+        "marks": [],
+        "text": "As an advanced offensive course, WEB-300 is developed to test experienced penetration testers and security professionals seeking to master advanced web application attacks and exploitation techniques. It is expected that learners are not only familiar with basic web technologies and scripting languages, such as JavaScript, PHP, Java, and C#, but also have a high level of experience in offensive techniques taught in "
+       },
+       {
+        "_key": "62806ec6f681",
+        "_type": "span",
+        "marks": [
+         "7b48126cdb70"
+        ],
+        "text": "PEN-200"
+       },
+       {
+        "_key": "c24a835321c0",
+        "_type": "span",
+        "marks": [],
+        "text": "."
+       }
+      ],
+      "markDefs": [
+       {
+        "_key": "7b48126cdb70",
+        "_type": "link",
+        "href": "https://www.offsec.com/courses/pen-200/"
+       }
+      ],
+      "style": "normal"
+     }
+    ],
+    "overviewSummary": "WEB-300 is an advanced web application offensive security course designed for experienced penetration testers, focusing on deep analysis and exploitation of modern web application vulnerabilities ",
+    "syllabus": {
+     "name": "WEB-300_FEB-2026.pdf",
+     "url": "https://cdn.sanity.io/files/t7y0tkf4/production/81e50d3ad88e5e076aabdd3cfb406f2c4e68f2fd.pdf"
+    },
+    "syllabusSummary": "The WEB-300 syllabus features 17 modules covering real-world web application vulnerabilities—such as SQL injection, deserialization, SSRF, XSS, prototype pollution, and authentication bypass—through hands-on exploitation of platforms like ManageEngine, DotNetNuke, ERPNext, openCRX, Dolibarr, and more"
+   },
+   "class": "astro-hmwiulc6"
+  }
+ ],
+ "Form": [
+  {
+   "portalId": "51524431",
+   "formId": "037676ac-6c7f-47aa-aed7-db98d9addfbd",
+   "submitText": [
+    0
+   ],
+   "region": "na1",
+   "triggerZoomInfo": false
+  }
+ ]
+}

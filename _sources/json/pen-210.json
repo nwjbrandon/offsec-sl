@@ -1,0 +1,291 @@
+{
+ "TopItems": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MenuButton": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Wrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MobileWrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Overview": [
+  {
+   "details": {
+    "modules": [
+     {
+      "body": "Gain a deep understanding of the IEEE 802.11 wireless networking standards that form the foundation of Wi-Fi technology",
+      "heading": "IEEE 802.11"
+     },
+     {
+      "body": "Explore the architecture, components, and security challenges of wireless networks, including both infrastructure and ad-hoc modes",
+      "heading": "Wireless Networks"
+     },
+     {
+      "body": "Learn about the various encryption protocols used in wireless networks, such as WEP, WPA, and WPA2, and their vulnerabilities",
+      "heading": "WiFi Encryption"
+     },
+     {
+      "body": "Master essential Linux tools and drivers used for wireless network configuration, monitoring, and troubleshooting",
+      "heading": "Linux Wireless Tools, Drivers, and Stacks"
+     },
+     {
+      "body": "Learn how to analyze wireless network traffic using Wireshark, a powerful packet capture and analysis tool",
+      "heading": "Wireshark Essentials"
+     },
+     {
+      "body": "Gain insights into wireless frame structure, network interactions, and protocols to understand the inner workings of wireless communications",
+      "heading": "Frames and Network Interaction"
+     },
+     {
+      "body": "Familiarize yourself with Aircrack-ng, a versatile suite of tools for wireless security assessment, including capturing packets, cracking passwords, and deauthenticating clients",
+      "heading": "Aircrack-ng Essentials"
+     },
+     {
+      "body": "Learn how to crack various wireless authentication hashes, such as WPA/WPA2 PSKs, to gain access to secured networks",
+      "heading": "Cracking Authentication Hashes"
+     },
+     {
+      "body": "Explore vulnerabilities in Wi-Fi Protected Setup (WPS) and learn how to exploit them to compromise wireless networks",
+      "heading": "Attacking WPS Networks"
+     },
+     {
+      "body": "Understand the risks posed by rogue access points, learn how to detect them, and implement mitigation measures",
+      "heading": "Rogue Access Points"
+     },
+     {
+      "body": "Discover vulnerabilities in Wi-Fi Protected Access (WPA) and learn how to exploit them to compromise wireless enterprise networks",
+      "heading": "Attacking WPA Enterprise"
+     },
+     {
+      "body": "Learn how to exploit and bypass the login restrictions of a Wi-Fi network",
+      "heading": "Attacking Captive Portals"
+     },
+     {
+      "body": "Gain insight on the installation, execution, and interaction with Bettercap to implement effective security measures to defend against vulnerabilities and man-in-the-middle techniques",
+      "heading": "bettercap Essentials"
+     },
+     {
+      "body": "Learn how to install Kismet, configure files, detect rogue devices and unauthorized access points while monitoring real-time network traffic",
+      "heading": "Kismet Essentials"
+     },
+     {
+      "body": "Identify vulnerabilities tied to specific chipsets or drivers, and choose the right tools for detecting and defending against wireless network attacks",
+      "heading": "Determining Chipsets and Drivers"
+     },
+     {
+      "body": "Spot suspicious behavior, avoid insecure automatic connections, and configure connections securely to reduce the risk of wireless network attacks",
+      "heading": "Manual Network Connections"
+     }
+    ],
+    "objectives": [
+     "Understand IEEE 802.11 standards and amendments",
+     "Describe various wireless network architectures and their components",
+     "Analyze Wi-Fi encryption methods and their vulnerabilities",
+     "Differentiate between packets and frames in the OSI model",
+     "Use tools like Wireshark to capture and analyze wireless frames",
+     "Perform wireless network attacks using tools such as Aircrack-ng and Kismet",
+     "Implement and detect rogue access points",
+     "Conduct attacks on WPA and WPA2 encrypted networks",
+     "Explore and exploit WPS vulnerabilities",
+     "Configure and secure wireless devices for ethical hacking"
+    ],
+    "objectivesSummary": "The following learning objectives highlight the key skills and knowledge areas that students will develop as they progress through the PEN-210 course. These are aligned with the real-world tasks handled by a certified wireless network expert",
+    "overviewContent": [
+     {
+      "_key": "16d484a9407e",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "4a98c780d359",
+        "_type": "span",
+        "marks": [],
+        "text": "PEN-210 (Wireless Attacks) introduces the foundations of wireless network security, exploring common vulnerabilities and exploitation techniques. The course prepares learners in skills related to different types and architectures of Wi-Fi networks, wireless reconnaissance, and exploiting vulnerabilities in WPS."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "adddbcaabe40",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "e59fff1646b4",
+        "_type": "span",
+        "marks": [],
+        "text": ""
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "21258721e354",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "a2dfdf5627d0",
+        "_type": "span",
+        "marks": [],
+        "text": "PEN-210 teaches a range of wireless attack skills throughout the course, including:"
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "f56dc7800ffa",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "3145c47c9ef7",
+        "_type": "span",
+        "marks": [],
+        "text": "Utilizing mac80211, the wireless framework included in all modern Linux kernels under which most common functions are standardized"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "bbd6710b91cc",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "086f27b061f7",
+        "_type": "span",
+        "marks": [],
+        "text": "Using Aircrack-ng, a suite of tools for wireless security assessment, including capturing packets, cracking passwords, and deauthenticating clients"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "7c6379440f01",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "50a207ca10ad",
+        "_type": "span",
+        "marks": [],
+        "text": "Creating a rogue AP and look for devices trying to connect to a legitimate AP with the same name"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "427c3e3dc8e0",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "613c6b427249",
+        "_type": "span",
+        "marks": [],
+        "text": "Determining the chipset and driver for a Wi-Fi adapter, even if you can't physically access the hardware itself"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "0cf8579ae2e1",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "8881470d9684",
+        "_type": "span",
+        "marks": [],
+        "text": "Capturing and decoding raw wireless frames with Kismet to identify access points and devices on the network"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "60e96a26a099",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "5e071d3ddbf7",
+        "_type": "span",
+        "marks": [],
+        "text": "PEN-210 is constructed of 16 content modules, many with videos to assist learners in following along with the text. Upon completing PEN-210, learners will have mastered wireless security risk methodologies. Passing the accompanying exam to earn the OffSec Wireless Professional (OSWP) certification demonstrates a learner’s ability to identify and exploit vulnerabilities in 802.11 networks."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "8d48decf4b2e",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "7f5f6a948441",
+        "_type": "span",
+        "marks": [],
+        "text": ""
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "7b01bcd0e432",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "9596be94d814",
+        "_type": "span",
+        "marks": [],
+        "text": "PEN-210 is ideal for penetration testers and security professionals seeking to expand their skill set to include wireless security policies and assessments. It has no formal prerequisites, though it’s strongly recommended that you have experience using the Linux command line, a solid understanding of TCP/IP networking, basic knowledge of wireless networking concepts (e.g., 802.11 protocols, encryption), and some familiarity with the standard skills of penetration testing."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     }
+    ],
+    "overviewSummary": "PEN-210 equips learners with practical skills in identifying, analyzing, and exploiting wireless network vulnerabilities, and provides you with hands-on exercises to set up and detect rogue access points and analyze wireless traffic with Wireshark",
+    "syllabus": {
+     "name": "PEN-210_FEB-2026.pdf",
+     "url": "https://cdn.sanity.io/files/t7y0tkf4/production/ad8fb30e15bd9cd6b1da19984640f2df3d633daf.pdf"
+    },
+    "syllabusSummary": "The PEN-210 syllabus provides a comprehensive course that includes wireless standards, encryption, packet analysis, and hands-on attack techniques ranging from WPS and WPA exploitation to rogue access points and captive portals. These are crucial for professionals involved in security operations and penetration testing"
+   },
+   "class": "astro-hmwiulc6"
+  }
+ ],
+ "Form": [
+  {
+   "portalId": "51524431",
+   "formId": "037676ac-6c7f-47aa-aed7-db98d9addfbd",
+   "submitText": [
+    0
+   ],
+   "region": "na1",
+   "triggerZoomInfo": false
+  }
+ ]
+}

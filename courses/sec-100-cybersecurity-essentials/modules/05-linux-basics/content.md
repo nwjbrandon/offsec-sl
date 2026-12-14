@@ -1,0 +1,6 @@
+<!-- STATUS: TODO -->
+# Content: Linux Basics
+
+Course: SEC-100, Module 05
+
+_Not generated yet. See `module.json` and the root `AGENTS.md` for the spec._

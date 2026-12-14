@@ -1,0 +1,152 @@
+{
+  "code": "WEB-200",
+  "url": "https://www.offsec.com/courses/web-200/",
+  "certification": "OSWA",
+  "level": "200",
+  "content_hours": "231h of content",
+  "title": "WEB-200: Web Attacks with Kali Linux",
+  "tagline": "Learn web application security fundamentals using Kali Linux to find and exploit XSS, CSRF, SQLi, SSRF, XXE, CORS, SSTI, and more",
+  "overview_summary": "WEB-200 teaches web application vulnerability exploitation using Kali Linux tools. It covers essential techniques for identifying and exploiting XSS, SQL Injection, SSRF, and more, preparing learners for professional web application assessments and the OSWA certification",
+  "overview_md": "The WEB-200 course provides a comprehensive overview of web application vulnerabilities and their exploitation using tools available in Kali Linux. The purpose of this course is to explore the fundamental concepts needed to begin a much longer journey within Information Security, Penetration Testing, or Application Security. Web applications often represent the largest attack surface for an organization - anyone with a browser and internet access can discover and interact with a public-facing web application. By mastering the skills and techniques within this course, you will be prepared to identify and exploit vulnerabilities in web applications.\n\nWEB-200 has topics and examples covering a large number of web application skills, including:\n\n- Leveraging various types of Cross-Site Scripting (XSS) vulnerabilities using our Kali Linux environment\n- Performing web application reconnaissance, enumerating web applications, and sourcing or generating wordlists\n- Using fuzzing tools for SQL Injection vulnerabilities and sqlmap for automated site crawls, but also when a manual approach is preferred\n- Mastering Burp Suite tools: Repeater, Comparer, Intruder, and Decoder, to be effective web assessors\n- Understanding the impact of Server-side Request Forgery (SSRF) including how the vulnerability occurs, and how it interacts with the vulnerable server through a case study with two SSRF vulnerabilities found in a real-world application.\n\nWEB-200 is organized into 16 modules, each with detailed explanations, specific case studies, and hands-on activities to emphasize the discovery, testing, and exploitation of these vulnerabilities to enhance offensive security skills. After the completion of the modules, learners will be able to test their knowledge on any one of 9 Challenge labs. Once prepared, the learner can sit for the OffSec Web Assessor (OSWA) certification, earning the right to share this accomplishment with employers.\n\nWEB-200 is designed for learners who want to build foundational skills in professional web application assessments. The course material will help clarify the attacks and techniques used by malicious actors against web applications. Note that basic Linux, networking, and scripting skills will help significantly with this course.\n",
+  "objectives_summary": "The following learning objectives highlight the key skills and knowledge areas students will develop as they progress through the WEB-200 course",
+  "objectives": [
+    "Understand and discover various types of Cross-Site Scripting (XSS) vulnerabilities",
+    "Exploit XSS vulnerabilities by injecting and executing malicious scripts",
+    "Comprehend and identify SQL Injection points and exploit them to manipulate database queries",
+    "Utilize fuzzing tools to discover SQL Injection vulnerabilities",
+    "Learn the Same-Origin Policy and how it interacts with cross-origin requests",
+    "Test and exploit Cross-Origin Resource Sharing (CORS) vulnerabilities",
+    "Identify and exploit Cross-Site Request Forgery (CSRF) vulnerabilities",
+    "Use tools like Burp Suite, Nmap, and Gobuster for web application testing",
+    "Perform file, directory, and parameter discovery using tools like Wfuzz and Hakrawler",
+    "Apply offensive JavaScript techniques for web application exploitation"
+  ],
+  "syllabus_summary": "The WEB-200 syllabus provides a comprehensive curriculum on web application security, covering key vulnerabilities such as XSS, SQL Injection, SSRF, and more. The course includes hands-on labs focused on using tools like Burp Suite for web application enumeration, testing, and exploitation, preparing learners for professional assessments",
+  "syllabus_pdf_url": "https://cdn.sanity.io/files/t7y0tkf4/production/ab2f5e736fa44d010f0697f8db8fad149a9255e5.pdf",
+  "modules": [
+    {
+      "title": "Tools for the Web Assessor",
+      "description": "Gain hands-on experience with industry-standard tools used by web application penetration testers",
+      "number": 1,
+      "dir": "01-tools-for-the-web-assessor"
+    },
+    {
+      "title": "Cross-Site Scripting (XSS) Introduction, Discovery, Exploitation and Case Study",
+      "description": "Learn how attackers inject malicious code into web pages to hijack user sessions, steal sensitive data, or deface websites",
+      "number": 2,
+      "dir": "02-cross-site-scripting-xss-introduction-discovery-exploitation"
+    },
+    {
+      "title": "Cross-Site Request Forgery (CSRF)",
+      "description": "Discover how attackers trick authenticated users in web applications and learn how you can identify and exploit CSRF vulnerabilities",
+      "number": 3,
+      "dir": "03-cross-site-request-forgery-csrf"
+    },
+    {
+      "title": "Exploiting CORS Misconfigurations",
+      "description": "Understand how to identify and fix CORS misconfigurations to keep your web applications safe",
+      "number": 4,
+      "dir": "04-exploiting-cors-misconfigurations"
+    },
+    {
+      "title": "Database Enumeration",
+      "description": "Discover the techniques that attackers use to steal sensitive information related to a web application’s database structure and how to stop them",
+      "number": 5,
+      "dir": "05-database-enumeration"
+    },
+    {
+      "title": "SQL Injection (SQLi)",
+      "description": "Exploit vulnerabilities in web applications through SQL injections and learn techniques to prevent and mitigate SQL injection attacks",
+      "number": 6,
+      "dir": "06-sql-injection-sqli"
+    },
+    {
+      "title": "Directory Traversal",
+      "description": "Learn how to identify and exploit directory traversal vulnerabilities and how you can prevent attackers from accessing restricted areas in your web servers",
+      "number": 7,
+      "dir": "07-directory-traversal"
+    },
+    {
+      "title": "XML External Entities",
+      "description": "Learn how attackers user manipulate XML processors to exploit input vulnerabilities, how to secure your XML parsers, and to prevent XXE vulnerabilities in your web applications",
+      "number": 8,
+      "dir": "08-xml-external-entities"
+    },
+    {
+      "title": "Server-Side Template Injection (SSTI)",
+      "description": "Learn how to identify and exploit SSTI vulnerabilities and how you can protect your web applications from server-side template injections",
+      "number": 9,
+      "dir": "09-server-side-template-injection-ssti"
+    },
+    {
+      "title": "Server-Side Request Forgery (SSRF)",
+      "description": "Understand different SSRF attack vectors and how to implement countermeasures against them",
+      "number": 10,
+      "dir": "10-server-side-request-forgery-ssrf"
+    },
+    {
+      "title": "Command Injection",
+      "description": "Learn how attackers take advantage of command injection vulnerabilities and the potential impact on your system’s integrity. Practice identifying, exploiting, and mitigating command injection vulnerabilities",
+      "number": 11,
+      "dir": "11-command-injection"
+    },
+    {
+      "title": "Insecure Direct Object Referencing",
+      "description": "Learn how to handle object references in a secure manner to prevent attackers from accessing private data or performing unauthorized actions",
+      "number": 12,
+      "dir": "12-insecure-direct-object-referencing"
+    },
+    {
+      "title": "Assembling the Pieces: Web Application Assessment Breakdown",
+      "description": "Combine and expand different web application attack and assessment techniques you’ve learned throughout the course",
+      "number": 13,
+      "dir": "13-assembling-the-pieces-web-application-assessment-breakdown"
+    }
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "faq": [
+    {
+      "q": "Who is the WEB-200 course for?",
+      "a": "The WEB-200 course is ideal for:\n\n- Security professionals seeking to enhance their web application security testing skills\n- Those with knowledge of web development technologies and familiarity with Linux systems"
+    },
+    {
+      "q": "What are the WEB-200 prerequisites?",
+      "a": "While there are no formal prerequisites, it’s strongly recommended that you have a basic understanding of:\n\n- Web development technologies (HTML, CSS, JavaScript)\n- Networking Fundamentals\n- Linux operation system basics\n\nAll of the above can be found in our [Web Application Assessment Essentials Learning Path](https://www.offsec.com/learning/paths/web-application-essentials/) which will give you the skills necessary for success in this course"
+    },
+    {
+      "q": "Does the OSWA certification expire?",
+      "a": "Unlike the [OSCP+](https://www.offsec.com/courses/pen-200/), [OSIR](https://www.offsec.com/courses/ir-200/), and [OSTH](https://www.offsec.com/courses/th-200/), the OffSecWeb Assessor (OSWA) certification does not expire."
+    },
+    {
+      "q": "What job roles do OSWA certified professionals often hold?",
+      "a": "The **OffSec Web Assessor (OSWA)** certification demonstrates your ability to identify and exploit common web application vulnerabilities through a practical, hands-on assessment. It’s ideal for those focused on securing modern web technologies and applications.\n\nWith OSWA, you’ll be equipped to pursue roles that involve offensive and defensive strategies for web application security, including:\n\n- [Penetration Tester](https://www.offsec.com/cybersecurity-roles/penetration-tester/)(specializing in web applications)\n- Web Application Security Tester\n- Security Researcher\n- [Cloud Security Engineer](https://www.offsec.com/cybersecurity-roles/cloud-security-engineer/)\n- [DevSecOps Engineer](https://www.offsec.com/cybersecurity-roles/devsecops-engineer/)\n- Application Security Analyst\n- [Software Developer](https://www.offsec.com/cybersecurity-roles/software-developer/)(with a focus on secure coding practices)\n- Bug Bounty Hunter\n\nThe OSWA is particularly valuable for professionals working with or building web-based systems, as it provides a strong understanding of vulnerabilities like injection attacks, authentication flaws, and client-side issues—all from an attacker’s perspective."
+    },
+    {
+      "q": "What's next after the OSWA?",
+      "a": "To learn advanced web attacks and exploitation techniques, OffSec also offers the [WEB-300 and OSWE certification](https://www.offsec.com/courses/web-300/) as well as other certifications in [Penetration Testing](https://www.offsec.com/courses/pen-200/), [Exploit Development](https://www.offsec.com/courses/exp-301/), [Security Operations](https://www.offsec.com/courses/soc-200/), [Threat Hunting](https://www.offsec.com/courses/th-200/), and [Incident Response](https://www.offsec.com/courses/ir-200/)."
+    },
+    {
+      "q": "How do I get CPE points for the WEB-200 course?",
+      "a": "All of our fully released courses may qualify students for up to 40 (ISC)² CPE credits. To know if you are eligible to request a completion letter or to find course completion requirements, please visit our [How can I obtain (ISC)² CPE credits and/or a course completion letter for my course](https://help.offsec.com/hc/en-us/articles/15568144981780-How-can-I-obtain-ISC-CPE-credits-and-or-a-course-completion-letter-for-my-course) article."
+    }
+  ],
+  "exam": [
+    "24-Hour Proctored Exam",
+    "All exams are proctored by an OffSec employee in a private VPN",
+    "Hands-On Labs",
+    "Identify, exploit, and report real-world vulnerabilities in live lab systems",
+    "5 Independent Targets",
+    "Each target contains local.txt and proof.txt files",
+    "Exploit a Web Application",
+    "Gain access to an authenticated administrator session and the proof.txt file from the server",
+    "OSWA certification",
+    "About the OSWA Exam",
+    "The OffSec Web Assessor certification demonstrates your ability to identify and exploit vulnerabilities in web applications and stand out in the web security field"
+  ],
+  "prerequisites": [
+    "Web development technologies (HTML, CSS, JavaScript)",
+    "Networking Fundamentals",
+    "Linux operation system basics"
+  ],
+  "prerequisites_md": "While there are no formal prerequisites, it’s strongly recommended that you have a basic understanding of:\n\n- Web development technologies (HTML, CSS, JavaScript)\n- Networking Fundamentals\n- Linux operation system basics\n\nAll of the above can be found in our [Web Application Assessment Essentials Learning Path](https://www.offsec.com/learning/paths/web-application-essentials/) which will give you the skills necessary for success in this course"
+}

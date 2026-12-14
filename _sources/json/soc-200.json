@@ -1,0 +1,436 @@
+{
+ "TopItems": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MenuButton": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Wrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MobileWrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Overview": [
+  {
+   "details": {
+    "modules": [
+     {
+      "body": "Build a foundation for understanding attacker behaviors and how to anticipate their moves in penetration testing engagements",
+      "heading": "Attack Methodology Introduction"
+     },
+     {
+      "body": "Discover common vulnerabilities in Windows endpoints and the attack vectors adversaries use to target them",
+      "heading": "Windows Endpoint Introduction"
+     },
+     {
+      "body": "Learn methods commonly used to exploit critical services and vulnerabilities on compromised Windows servers",
+      "heading": "Windows Server-Side Attacks"
+     },
+     {
+      "body": "Analyze browser-based attacks, vulnerabilities in software, and social engineering techniques attackers use to compromise user-facing sides of Windows systems",
+      "heading": "Windows Client-Side Attacks"
+     },
+     {
+      "body": "Exploit misconfigurations, software flaws, and zero-day vulnerabilities to increase your level of network control",
+      "heading": "Windows Privilege Escalation"
+     },
+     {
+      "body": "Explore file system persistence, registry modifications, scheduled tasks, and other methods to retain the upper hand on attackers trying to stay hidden on compromised Windows systems",
+      "heading": "Windows Persistence"
+     },
+     {
+      "body": "Get familiar with common attack vectors used to target Linux endpoints, their security mechanisms, and potential vulnerabilities",
+      "heading": "Linux Endpoint Introduction"
+     },
+     {
+      "body": "Understand how adversaries compromise Linux servers through privilege escalation methods, service exploits, and configuration weaknesses",
+      "heading": "Linux Server-Side Attacks"
+     },
+     {
+      "body": "Refine your evasion strategies by using firewalls, intrusion detection systems, and other tools to identify malicious activities",
+      "heading": "Network Detections"
+     },
+     {
+      "body": "Use advanced methods for evading antivirus solutions and minimize your digital footprint with techniques like payload obfuscation and exploit customization",
+      "heading": "Antivirus Alerts and Evasion"
+     },
+     {
+      "body": "Avoid being detected by defensive technologies while making lateral network moves  using covert communication methods and tunneling techniques",
+      "heading": "Network Evasion and Tunneling"
+     },
+     {
+      "body": "Uncover potential attack paths with methods and tools that gather information about Active Directory’s structure, users, groups, and permissions",
+      "heading": "Active Directory Enumeration"
+     },
+     {
+      "body": "Leverage compromised credentials, remote execution, and network pivoting to expand control in Windows environments post-exploit",
+      "heading": "Windows Lateral Movement"
+     },
+     {
+      "body": "Explore hidden accounts, service manipulation, and other methods of blending into network fabrics using the same techniques as attackers",
+      "heading": "Active Directory Persistence"
+     },
+     {
+      "body": "Building an ELK SIEM: Get hands-on with setting up a SIEM solution using the ELK stack (Elasticsearch, Logstash, and Kibana). Learn how to install, configure, and integrate these components to start collecting and analyzing security logs",
+      "heading": "SIEM Part One"
+     },
+     {
+      "body": "Operationalizing Your SIEM: Discover how to effectively manage and use your ELK SIEM deployment. Learn to collect logs from various sources, normalize data, create insightful dashboards, and set up alerts to proactively detect a security incident",
+      "heading": "SIEM Part Two"
+     }
+    ],
+    "objectives": [
+     "Understand the fundamentals of security operations aligned to soc analyst training outcomes",
+     "Analyze and interpret log data for threat detection and escalation",
+     "Implement and configure intrusion detection systems to support enterprise visibility",
+     "Develop strategies for effective incident response and operational reporting",
+     "Utilize security tools for monitoring, investigation, and analysis workflows",
+     "Understand the role of threat intelligence in security operations",
+     "Implement defensive measures to protect enterprise environments and improve resilience"
+    ],
+    "objectivesSummary": "The following learning objectives highlight the key skills and knowledge areas that students will develop as they progress through the SOC-200 course, supporting progression toward a certified soc analyst path",
+    "overviewContent": [
+     {
+      "_key": "b2fc976667e6",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "57b63f761934",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "SOC-200 (Security Operations and Defensive Analysis)"
+       },
+       {
+        "_key": "0991a2177aea",
+        "_type": "span",
+        "marks": [],
+        "text": " is a defensive-minded training course designed to teach the foundational skills required to defend networks and systems against cyber threats. Learners will develop a deep understanding of "
+       },
+       {
+        "_key": "e7c1ea5145b7",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Security Operations Center (SOC)"
+       },
+       {
+        "_key": "f3782f359d95",
+        "_type": "span",
+        "marks": [],
+        "text": " processes, including monitoring, threat detection, alert triage, and incident escalation. The course emphasizes a hands-on approach, enabling learners to parse and analyze logs efficiently at scale while building the intuition needed to understand how logs and artifacts are generated across both Windows and Linux environments."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "506752f8115b",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "565c6129f9bd",
+        "_type": "span",
+        "marks": [],
+        "text": "Along the way, learners will strengthen their understanding of network security incidents, detection techniques, and defensive analysis, gaining the confidence to identify, analyze, and mitigate real-world threats. This includes applying "
+       },
+       {
+        "_key": "03a251800d90",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "threat intelligence"
+       },
+       {
+        "_key": "1f7882845cab",
+        "_type": "span",
+        "marks": [],
+        "text": " and operational context to support "
+       },
+       {
+        "_key": "74bbfa137e77",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "enhanced threat detection"
+       },
+       {
+        "_key": "f103b53b479b",
+        "_type": "span",
+        "marks": [],
+        "text": " in dynamic enterprise environments."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "39d293e3eae5",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "7c128660ddd7",
+        "_type": "span",
+        "marks": [],
+        "text": ""
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "54a91bf25e35",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "69b4e367a722",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "What You’ll Learn"
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "03b51bebdc91",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "27c0bb71388a",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Foundations of SOC Operations"
+       },
+       {
+        "_key": "ee86b0cea2c2",
+        "_type": "span",
+        "marks": [],
+        "text": "\nGain an in-depth understanding of SOC workflows and defensive strategies. Learn how to build a resilient defense architecture capable of identifying and mitigating evolving security threats across enterprise environments, with an emphasis on relevant soc analyst training practices."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "1700a2878797",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "6434dbb4246d",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Threat Detection and Analysis"
+       },
+       {
+        "_key": "84e441069aac",
+        "_type": "span",
+        "marks": [],
+        "text": "\nCollect and correlate security information using enterprise-grade SIEM tools like ELK and Splunk. Analyze attack patterns, interpret event logs, and apply advanced malware analysis techniques to uncover hidden threats."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "d2c44159c7b3",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "65b43333bc61",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Vulnerability and Risk Management"
+       },
+       {
+        "_key": "b1e7832b79c4",
+        "_type": "span",
+        "marks": [],
+        "text": "\nUnderstand vulnerability management fundamentals, including assessment, prioritization, and remediation. Learn how to balance business continuity with proactive defense to minimize exposure to cyber risks as a cybersecurity analyst."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "39c34336137a",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "4b6a630d0961",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Endpoint and Network Defense"
+       },
+       {
+        "_key": "25a385f1f67c",
+        "_type": "span",
+        "marks": [],
+        "text": "\nExplore Windows and Linux endpoint security, including mechanisms, vulnerabilities, and how attackers target both environments. Learn to identify and counter social engineering and spear phishing tactics, and use frameworks like Invoke-Obfuscation to simulate adversarial behavior."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "ecb173a403fe",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "c8df0e9fe5d6",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Access Control and Privilege Management"
+       },
+       {
+        "_key": "b8ace543d197",
+        "_type": "span",
+        "marks": [],
+        "text": "\nInvestigate administrative groups such as Domain Admins, Enterprise Admins, and Full Administrators to understand secure domain access control and privilege escalation prevention which are core skills for any security analyst."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "321026ebd26f",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "0eed671eacc1",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Hands-On Experience"
+       },
+       {
+        "_key": "4790d8284d8e",
+        "_type": "span",
+        "marks": [],
+        "text": "\nSOC-200 follows OffSec’s challenge-based learning model, emphasizing practical, real-world experience. Each of the 19 modules includes videos, hands-on labs, and exercises, plus virtual labs that allow learners to demonstrate their understanding. After completing the course materials, more than a dozen Challenge Labs help learners apply their skills to defend infrastructure in realistic attack simulations."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "0df4efc33d31",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "5bf8f06476a0",
+        "_type": "span",
+        "marks": [],
+        "text": "Upon completion, learners can sit for the OSDA certification exam, where they’ll demonstrate their ability to identify, analyze, and respond to threats within a live lab environment."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "d08aaf17180b",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "320fe45fc45c",
+        "_type": "span",
+        "marks": [],
+        "text": ""
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "bda5de8dd65e",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "77486c95b0be",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Who Should Enroll"
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "288e5ba205b6",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "5fe638fef50a",
+        "_type": "span",
+        "marks": [],
+        "text": "SOC-200 is ideal for anyone seeking to take a serious step into the world of information security and learn the core skills of detecting, analyzing, and defending against cyber attacks. Learners should have a solid foundation in TCP/IP networking, familiarity with Linux and Windows operating systems, and a basic understanding of cybersecurity concepts."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "76ef5d437062",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "3c29d03be5b3",
+        "_type": "span",
+        "marks": [],
+        "text": "This course doesn’t just prepare learners for certification—it supports a long-term cybersecurity career by building job-ready skills for a skilled soc analyst."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     }
+    ],
+    "overviewSummary": "SOC-200 focuses on building fundamental concepts for defending networks and systems by analyzing logs, detecting cyber threats, and utilizing security tools like ELK and Splunk for security monitoring and response in both Windows and Linux environments",
+    "syllabus": {
+     "name": "SOC-200_FEB-2026.pdf",
+     "url": "https://cdn.sanity.io/files/t7y0tkf4/production/064c045d4d52b4d7f5ecac2732f2ba95f131ca65.pdf"
+    },
+    "syllabusSummary": "The SOC-200 syllabus covers attacker methodologies, endpoint and server-side attacks on Windows and Linux, privilege escalation, network detections, antivirus evasion, Active Directory attacks, SIEM implementation with ELK, and culminates in hands-on labs to apply defensive strategies in real-world scenarios"
+   },
+   "class": "astro-hmwiulc6"
+  }
+ ],
+ "Form": [
+  {
+   "portalId": "51524431",
+   "formId": "037676ac-6c7f-47aa-aed7-db98d9addfbd",
+   "submitText": [
+    0
+   ],
+   "region": "na1",
+   "triggerZoomInfo": false
+  }
+ ]
+}

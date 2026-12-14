@@ -1,0 +1,31 @@
+{
+  "course_code": "WEB-200",
+  "course_title": "WEB-200: Web Attacks with Kali Linux",
+  "certification": "OSWA",
+  "level": "200",
+  "module_number": 8,
+  "module_title": "XML External Entities",
+  "module_description": "Learn how attackers user manipulate XML processors to exploit input vulnerabilities, how to secure your XML parsers, and to prevent XXE vulnerabilities in your web applications",
+  "previous_module": "Directory Traversal",
+  "next_module": "Server-Side Template Injection (SSTI)",
+  "course_objectives": [
+    "Understand and discover various types of Cross-Site Scripting (XSS) vulnerabilities",
+    "Exploit XSS vulnerabilities by injecting and executing malicious scripts",
+    "Comprehend and identify SQL Injection points and exploit them to manipulate database queries",
+    "Utilize fuzzing tools to discover SQL Injection vulnerabilities",
+    "Learn the Same-Origin Policy and how it interacts with cross-origin requests",
+    "Test and exploit Cross-Origin Resource Sharing (CORS) vulnerabilities",
+    "Identify and exploit Cross-Site Request Forgery (CSRF) vulnerabilities",
+    "Use tools like Burp Suite, Nmap, and Gobuster for web application testing",
+    "Perform file, directory, and parameter discovery using tools like Wfuzz and Hakrawler",
+    "Apply offensive JavaScript techniques for web application exploitation"
+  ],
+  "course_overview_summary": "WEB-200 teaches web application vulnerability exploitation using Kali Linux tools. It covers essential techniques for identifying and exploiting XSS, SQL Injection, SSRF, and more, preparing learners for professional web application assessments and the OSWA certification",
+  "course_prerequisites": [
+    "Web development technologies (HTML, CSS, JavaScript)",
+    "Networking Fundamentals",
+    "Linux operation system basics"
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "source_url": "https://www.offsec.com/courses/web-200/"
+}

@@ -1,0 +1,6 @@
+<!-- STATUS: TODO -->
+# Lab: Bypassing Network Filters
+
+Course: PEN-300, Module 08
+
+_Not generated yet. See `module.json` and the root `AGENTS.md` for the spec._

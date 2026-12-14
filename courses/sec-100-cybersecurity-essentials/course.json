@@ -1,0 +1,300 @@
+{
+  "code": "SEC-100",
+  "url": "https://www.offsec.com/courses/sec-100/",
+  "certification": "OSCC-SEC",
+  "level": "100",
+  "content_hours": "138h of content",
+  "title": "SEC-100: Cybersecurity Essentials",
+  "tagline": "Equip yourself with essential knowledge and hands-on skills, including offensive and defensive techniques, networking, scripting, application and operating system security (windows and linux basics)",
+  "overview_summary": "SEC-100 provides a comprehensive introduction to cybersecurity, covering foundational concepts, essential skills across offensive, defensive, and build domains, and career readiness tools to help learners confidently begin their journey into the cybersecurity field",
+  "overview_md": "SEC-100 (CyberCore – Security Essentials) is the fundamental course for cybersecurity. Providing learners with the basic understanding of the world of cybersecurity, from an understanding of the terminology and programming skills required, to a broad overview of the offensive, defensive, build, and personal capabilities that an individual should have to launch a career in this growing industry. It creates a foundation for those who know they want a role in cybersecurity but aren't sure where to start.\n\nSEC-100 is an overview course for the field of cybersecurity and the professionals who want to break into it. It covers topics within five primary sections: basic cybersecurity information, general skills, offensive skills, defensive skills, and build skills. Learners will explore topics such as:\n\n- Understanding the anatomy of cybersecurity and the CIA Triad (Confidentiality, Integrity, Availability), a foundational model that defines core security objectives\n- Integrating industry-recognized frameworks like NIST and ISO 27001 to implement effective security practices\n- Addressing the risks and vulnerabilities associated with cloud computing as organizations migrate applications and infrastructure to the cloud\n- Examining AI's influence in cybersecurity, both as a threat and as a tool to enhance offensive and defensive capabilities\n- Exploring what a Penetration Test (Pentest) is, how they are performed, and what their objectives are\n- Completing a self-assessment to review skills, and learning how to create a resume or CV that aligns with cybersecurity career opportunities\n\nSEC-100 is organized into 40 modules of content, with accompanying hands-on labs and video-based learning to support multiple learning abilities. After completing the modules and the labs within them, learners can expect to be prepared to complete the OSCC exam certification, showcasing their ability to take on information security positions. The course is designed for individuals who are at the beginning of their journey into the cybersecurity field. It's perfect for recent graduates or anyone looking to change careers and enter the world of cybersecurity.\n\nThis course is ideal for those who are familiar with computing but not yet experts. If you can navigate a computer, use a web browser, and operate standard applications but feel overwhelmed by the breadth of cybersecurity options and jargon, this course is for you. Whether you're interested in offense, defense or building, intrigued by networking, or curious about scripting and programming, SEC100 provides a structured and accessible path into the field.\n",
+  "objectives_summary": "The following learning objectives highlight the key skills and knowledge areas that students will develop as they progress through the SEC-100 course",
+  "objectives": [
+    "Explain the core concepts of cybersecurity and its evolving landscape",
+    "Describe key cybersecurity frameworks, standards, and roles within organizations",
+    "Develop foundational technical skills in Linux, Windows, and scripting languages like Python and PowerShell",
+    "Analyze enterprise networking fundamentals, including network firewalls and cloud computing",
+    "Outline the penetration testing process, including information gathering and web attack techniques",
+    "Identify defensive cybersecurity strategies, including SOC management and vulnerability management",
+    "Evaluate methods for mitigating social engineering, phishing, and ransomware threats",
+    "Integrate risk management principles into a comprehensive cybersecurity strategy"
+  ],
+  "syllabus_summary": "The SEC-100 syllabus offers a broad introduction to cybersecurity, covering foundational topics such as operating systems, scripting, networking, offensive and defensive techniques, cloud and AI security, risk management, and career development—providing learners with the essential knowledge to begin a successful cybersecurity career",
+  "syllabus_pdf_url": "https://cdn.sanity.io/files/t7y0tkf4/production/15354987262dfa3ac9bd5bbc8d407e0180e7d2ef.pdf",
+  "modules": [
+    {
+      "title": "Anatomy of Cybersecurity",
+      "description": "Understand the fundamental principles of cybersecurity, including common threats, vulnerabilities, and the importance of proactive defense",
+      "number": 1,
+      "dir": "01-anatomy-of-cybersecurity"
+    },
+    {
+      "title": "Cybersecurity Frameworks and Standards",
+      "description": "Learn about industry-recognized frameworks like NIST and ISO 27001, which provide guidance for implementing effective security practices",
+      "number": 2,
+      "dir": "02-cybersecurity-frameworks-and-standards"
+    },
+    {
+      "title": "Cybersecurity Roles",
+      "description": "Discover the diverse career paths available in cybersecurity, from penetration testers and information security analysts to incident responders and security architects",
+      "number": 3,
+      "dir": "03-cybersecurity-roles"
+    },
+    {
+      "title": "Introduction to General Cybersecurity Skills",
+      "description": "Explore the general skills that apply to roles throughout the cybersecurity industry",
+      "number": 4,
+      "dir": "04-introduction-to-general-cybersecurity-skills"
+    },
+    {
+      "title": "Linux Basics",
+      "description": "Master the fundamentals of the Linux operating system, a critical skill for cybersecurity professionals due to its prevalence in server environments",
+      "number": 5,
+      "dir": "05-linux-basics"
+    },
+    {
+      "title": "Windows Basics",
+      "description": "Gain familiarity with the Windows operating system, its security features, and common vulnerabilities exploited by attackers",
+      "number": 6,
+      "dir": "06-windows-basics"
+    },
+    {
+      "title": "Data Transformation Fundamentals",
+      "description": "Learn how to manipulate and transform data using various techniques, a valuable skill for analyzing security logs and identifying patterns",
+      "number": 7,
+      "dir": "07-data-transformation-fundamentals"
+    },
+    {
+      "title": "Python Scripting Fundamentals",
+      "description": "Master the basics of Python, a versatile programming language used for automation, scripting security tools, and developing exploits",
+      "number": 8,
+      "dir": "08-python-scripting-fundamentals"
+    },
+    {
+      "title": "PowerShell Scripting Fundamentals",
+      "description": "Learn the essentials of PowerShell, a powerful scripting language used for automating tasks in Windows environments",
+      "number": 9,
+      "dir": "09-powershell-scripting-fundamentals"
+    },
+    {
+      "title": "Networking Fundamentals",
+      "description": "Understand the basics of networking, including protocols, topologies, and how data flows across networks, crucial for understanding how attacks propagate",
+      "number": 10,
+      "dir": "10-networking-fundamentals"
+    },
+    {
+      "title": "Enterprise Network Fundamentals",
+      "description": "Learn to identify potential vulnerabilities and the ways that breaches can occur",
+      "number": 11,
+      "dir": "11-enterprise-network-fundamentals"
+    },
+    {
+      "title": "Introduction to Network Firewalls",
+      "description": "Explore the basics of firewalls, a key component of every network on the internet",
+      "number": 12,
+      "dir": "12-introduction-to-network-firewalls"
+    },
+    {
+      "title": "Cloud Computing Fundamentals",
+      "description": "Learn about the essential characteristics of cloud computing and the models for deploying and providing cloud resources",
+      "number": 13,
+      "dir": "13-cloud-computing-fundamentals"
+    },
+    {
+      "title": "Background to Contemporary Generative AI",
+      "description": "Explore AI’s potential for malicious use, its defensive applications, and how it’s becoming an increasingly critical attack surface",
+      "number": 14,
+      "dir": "14-background-to-contemporary-generative-ai"
+    },
+    {
+      "title": "Cryptography Fundamentals",
+      "description": "Dive into the key concepts of cryptography and encryption, and learn about the crucial role they play in modern technology",
+      "number": 15,
+      "dir": "15-cryptography-fundamentals"
+    },
+    {
+      "title": "Introduction to Offensive Cybersecurity Skills",
+      "description": "Introduction to the most foundational skills needed for a career in cybersecurity",
+      "number": 16,
+      "dir": "16-introduction-to-offensive-cybersecurity-skills"
+    },
+    {
+      "title": "Penetration Testing Process",
+      "description": "Learn what a penetration test is, how it's performed, and what it’s for",
+      "number": 17,
+      "dir": "17-penetration-testing-process"
+    },
+    {
+      "title": "Information Gathering and Enumeration",
+      "description": "Use Kali Linux for passive and active information gathering",
+      "number": 18,
+      "dir": "18-information-gathering-and-enumeration"
+    },
+    {
+      "title": "Understanding Web Attacks",
+      "description": "Discover how web applications and servers work, and how to assess and defend them",
+      "number": 19,
+      "dir": "19-understanding-web-attacks"
+    },
+    {
+      "title": "Attacking Endpoints",
+      "description": "Outline the most common ways attackers can compromise endpoint systems, elevate privileges, and gather sensitive information from their targets",
+      "number": 20,
+      "dir": "20-attacking-endpoints"
+    },
+    {
+      "title": "Defense Evasion",
+      "description": "Review the fundamentals of network security and antivirus software",
+      "number": 21,
+      "dir": "21-defense-evasion"
+    },
+    {
+      "title": "Offensive Cloud Fundamentals",
+      "description": "Apply the penetration testing process to cloud environments",
+      "number": 22,
+      "dir": "22-offensive-cloud-fundamentals"
+    },
+    {
+      "title": "Introduction to Defensive Cybersecurity Skills",
+      "description": "Explore defensive skills for offensive and defensive security practitioners",
+      "number": 23,
+      "dir": "23-introduction-to-defensive-cybersecurity-skills"
+    },
+    {
+      "title": "SOC Management Processes",
+      "description": "Learn about enterprise Security Operations Centers, how they’re organized, and what they do",
+      "number": 24,
+      "dir": "24-soc-management-processes"
+    },
+    {
+      "title": "Defensive Security Processes",
+      "description": "Learn about the application of threat hunting and incident response processes",
+      "number": 25,
+      "dir": "25-defensive-security-processes"
+    },
+    {
+      "title": "Vulnerability Management",
+      "description": "Learn about the lifecycle of software vulnerabilities, how to communicate about vulnerabilities, and how to manage them",
+      "number": 26,
+      "dir": "26-vulnerability-management"
+    },
+    {
+      "title": "Malware Analysis",
+      "description": "Learn how to investigate suspected and confirmed malware samples",
+      "number": 27,
+      "dir": "27-malware-analysis"
+    },
+    {
+      "title": "Social Engineering and Phishing",
+      "description": "Explore the different types of social engineering, how to detect it, and why it works",
+      "number": 28,
+      "dir": "28-social-engineering-and-phishing"
+    },
+    {
+      "title": "Ransomware, DDoS, and Availability",
+      "description": "Learn what ransomware and DDoS attacks are and how to defend against them",
+      "number": 29,
+      "dir": "29-ransomware-ddos-and-availability"
+    },
+    {
+      "title": "WiFi Security",
+      "description": "An introduction to wireless terminology and configurations, and how to troubleshoot and defend wireless networks",
+      "number": 30,
+      "dir": "30-wifi-security"
+    },
+    {
+      "title": "Security of Embedded Systems",
+      "description": "Gain a strong understanding of the basic elements in different kinds of embedded systems",
+      "number": 31,
+      "dir": "31-security-of-embedded-systems"
+    },
+    {
+      "title": "Industrial Control Systems and OT",
+      "description": "Learn about Industrial Control Systems, Operational Technology, ICS/OT Security, and the ways they tend to intertwine",
+      "number": 32,
+      "dir": "32-industrial-control-systems-and-ot"
+    },
+    {
+      "title": "Risk Management in Cybersecurity",
+      "description": "Understand, analyze, and mitigate risks in cybersecurity",
+      "number": 33,
+      "dir": "33-risk-management-in-cybersecurity"
+    },
+    {
+      "title": "Introduction to Building Skills for Cybersecurity",
+      "description": "Highlight the importance of the security mindset in software development and system administration roles",
+      "number": 34,
+      "dir": "34-introduction-to-building-skills-for-cybersecurity"
+    },
+    {
+      "title": "Software Engineering Security",
+      "description": "Discover the importance of security in software development and how to incorporate it throughout development",
+      "number": 35,
+      "dir": "35-software-engineering-security"
+    },
+    {
+      "title": "Foundational Input Validation Concepts",
+      "description": "Learn how to safely handle user input to avoid errors and prevent vulnerabilities in web applications",
+      "number": 36,
+      "dir": "36-foundational-input-validation-concepts"
+    },
+    {
+      "title": "Cloud Architecture Fundamentals",
+      "description": "Learn foundational cloud computing and cloud-native application architecture concepts and apply them in an AWS lab environment",
+      "number": 37,
+      "dir": "37-cloud-architecture-fundamentals"
+    },
+    {
+      "title": "Introduction to Assurance Testing",
+      "description": "Learn assurance testing techniques to mitigate risks in IT systems and how to demonstrate compliance with security standards",
+      "number": 38,
+      "dir": "38-introduction-to-assurance-testing"
+    },
+    {
+      "title": "Starting and Developing a Career in Cybersecurity",
+      "description": "Get prepared to start the search for your first role in cybersecurity. Learn how to find roles that fit your experience, build a strong resume, and prepare for different styles of interviews",
+      "number": 39,
+      "dir": "39-starting-and-developing-a-career-in-cybersecurity"
+    }
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "faq": [
+    {
+      "q": "Who is the SEC-100 course for?",
+      "a": "The SEC-100 course is ideal for:\n\n- Individuals new to cybersecurity\n- Recent graduates and IT professionals seeking to transition into cybersecurity roles"
+    },
+    {
+      "q": "What are the SEC-100 prerequisites?",
+      "a": "There are no formal prerequisites for SEC-100 however, basic computer literacy, familiarity with operating systems, and a willingness to learn are recommended."
+    },
+    {
+      "q": "Does the OSCC-SEC certification expire?",
+      "a": "Yes, the OSCC-SEC will expire 3 years after the date you passed the exam. To maintain the validity of your certification, consider one of the following renewal options before your expiration date:\n\n- [Pass a Qualifying Exam](https://help.offsec.com/hc/en-us/articles/36010548001812): Take and pass an OffSec certification exam within the same category at the same level or higher before your certification expires.\n- [Recertification Exam](https://help.offsec.com/hc/en-us/articles/31628469995412): Take and pass a recertification exam within six months before your certification’s expiration date to extend validity.\n- [Continuing Professional Education (CPE) Program](https://help.offsec.com/hc/en-us/articles/35366391096596). You may refer to the CPE handbook for more information.\n\nPlease note that, if your certification expires, you will need to retake and pass the same certification exam."
+    },
+    {
+      "q": "What job roles do OSCC-SEC certified professionals often hold?",
+      "a": "The **OffSec CyberCore: Security Essentials (OSCC-SEC)** certification is designed for individuals who are new to cybersecurity or transitioning into the field from adjacent roles. It covers core security concepts and introduces hands-on skills in system hardening, network defense, basic offensive techniques, and foundational incident response.\n\nAs an entry-level certification, OSCC-SEC prepares you for a wide range of **beginner to early-career roles** across both defensive and offensive security disciplines. It’s especially valuable for professionals looking to explore different paths within cybersecurity before committing to a specialized track.\n\nJob roles that may align with the OSCC-SEC certification include:\n\n- Security Operations Center (SOC) Analyst (Tier 1)\n- IT Generalist or IT Support Specialist (with security responsibilities)\n- Junior [Incident Responder](https://www.offsec.com/cybersecurity-roles/incident-responder/)\n- [Threat Hunter](https://www.offsec.com/cybersecurity-roles/threat-hunter/) (entry-level)\n- Network [Penetration Tester](https://www.offsec.com/cybersecurity-roles/penetration-tester/) (beginner level)\n- Web Application Tester (junior level)\n- Security Researcher (early-career)\n- [Cloud Security Engineer](https://www.offsec.com/cybersecurity-roles/cloud-security-engineer/) (entry-level)\n- [DevSecOps Engineer](https://www.offsec.com/cybersecurity-roles/devsecops-engineer/)(entry-level or support role)\n\nThe OSCC-SEC serves as a **launchpad into the cybersecurity industry**, helping you build confidence with practical, real-world tasks while establishing the technical and analytical mindset needed for more advanced certifications like **[OSCP](https://www.offsec.com/courses/pen-200/), [OSDA](https://www.offsec.com/courses/soc-200/), or [OSWA](https://www.offsec.com/courses/web-200/)**.\n\nWhether you're a student, career switcher, or IT professional expanding into security, this certification equips you with a strong, versatile foundation for growth across a variety of cybersecurity domains."
+    },
+    {
+      "q": "How do I get CPE points for the SEC-100 course?",
+      "a": "All of our fully released courses may qualify students for up to 40 (ISC)² CPE credits. To know if you are eligible to request a completion letter or to find course completion requirements, please visit our [How can I obtain (ISC)² CPE credits and/or a course completion letter for my course](https://help.offsec.com/hc/en-us/articles/15568144981780-How-can-I-obtain-ISC-CPE-credits-and-or-a-course-completion-letter-for-my-course) article."
+    }
+  ],
+  "exam": [
+    "6-Hour Proctored Exam",
+    "All exams are proctored by an OffSec employee in a private VPN",
+    "Hands-On Labs",
+    "Identify, exploit, and report real-world vulnerabilities in live lab systems",
+    "3-Section Exam",
+    "The exam has Attack, Defend, and Build sections, each taking about 2 hours",
+    "Immediate Results",
+    "Results are available immediately after submission. No documentation or reports needed",
+    "OSCC-SEC certification",
+    "About the OSCC-SEC Exam",
+    "The OffSec CyberCore Certified (OSCC-SEC) certification validates expertise in critical cybersecurity domains"
+  ],
+  "prerequisites": [
+    "There are no formal prerequisites for SEC-100 however, basic computer literacy, familiarity with operating systems, and a willingness to learn are recommended."
+  ],
+  "prerequisites_md": "There are no formal prerequisites for SEC-100 however, basic computer literacy, familiarity with operating systems, and a willingness to learn are recommended."
+}

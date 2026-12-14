@@ -1,0 +1,539 @@
+{
+ "TopItems": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MenuButton": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Wrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MobileWrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Overview": [
+  {
+   "details": {
+    "modules": [
+     {
+      "body": "Study memory management, process scheduling, file systems, and other essential OS components, gaining a solid foundation for understanding and exploiting vulnerabilities",
+      "heading": "Operating System and Programming Theory"
+     },
+     {
+      "body": "Focus on leveraging known vulnerabilities in Microsoft Office applications to craft malicious documents that trigger code execution on a victim's machine, gaining unauthorized access and control",
+      "heading": "Client-Side Code Execution with Office"
+     },
+     {
+      "body": "Exploit Jscript for code execution attacks, gaining unauthorized access and control of machines in Windows environments",
+      "heading": "Client-Side Code Execution with Jscript"
+     },
+     {
+      "body": "Master the art of stealth and persistence by injecting malicious code into legitimate running processes, migrating between processes to evade detection and maintain control when processes are terminated",
+      "heading": "Process Injection and Migration"
+     },
+     {
+      "body": "Create malware that goes undetected with basic techniques like obfuscation and packing to bypass and evade antivirus software",
+      "heading": "Introduction to Antivirus Evasion"
+     },
+     {
+      "body": "Use advanced methods like signature-based and heuristic-based evasion to create malware that goes undetected by complex antivirus solutions",
+      "heading": "Advanced Antivirus Evasion"
+     },
+     {
+      "body": "Bypass security measures intended to restrict the execution of unauthorized software",
+      "heading": "Application Whitelisting"
+     },
+     {
+      "body": "Gain access to restricted resources and networks with different techniques for bypassing network filters and firewalls",
+      "heading": "Bypassing Network Filters"
+     },
+     {
+      "body": "Navigate file systems, manipulate user accounts, extract sensitive information, and establish persistent backdoors on compromised Linux systems",
+      "heading": "Linux Post-Exploitation"
+     },
+     {
+      "body": "Navigate file systems, manipulate user accounts, extract sensitive information, and establish persistent backdoors on compromised Windows systems",
+      "heading": "Windows Post-Exploitation"
+     },
+     {
+      "body": "Break out of restricted kiosk environments like ATMs or point-of-sale terminals to gain control of their operating systems",
+      "heading": "Kiosk Breakouts"
+     },
+     {
+      "body": "Use different methods and techniques to extract valuable credentials like passwords and hashes from Windows systems",
+      "heading": "Windows Credentials"
+     },
+     {
+      "body": "Exploit trust relationships, leverage vulnerabilities in services and protocols with tools like PsExec and Mimikatz to gain access to systems throughout a compromised Windows network",
+      "heading": "Windows Lateral Movement"
+     },
+     {
+      "body": "Exploit trust relationships, leverage vulnerabilities in services and protocols to gain access to systems throughout a compromised Linux network",
+      "heading": "Linux Lateral Movement"
+     },
+     {
+      "body": "Attack vulnerabilities in Microsoft SQL Server databases to extract sensitive data, escalate privileges, and gain control over entire systems",
+      "heading": "Microsoft SQL Attacks"
+     },
+     {
+      "body": "Exploit vulnerabilities in Active Directory to compromise domains in Windows networks",
+      "heading": "Active Directory Exploitation"
+     },
+     {
+      "body": "Combine multiple exploits, techniques, and tools to create complex, multi-stage attacks to bypass multiple layers of security",
+      "heading": "Combining the Pieces"
+     },
+     {
+      "body": "Apply your knowledge and skills in challenging, real-world scenarios with complex network environments, hardened security measures, and realistic attack scenarios",
+      "heading": "Trying Harder"
+     }
+    ],
+    "objectives": [
+     "Develop client-side attack techniques using Microsoft Office and other common applications, including building a reliable attack vector",
+     "Master antivirus evasion methods and tools",
+     "Bypass application whitelisting mechanisms like AppLocker",
+     "Implement advanced lateral movement strategies in Windows and Linux environments",
+     "Conduct sophisticated Active Directory exploitation and attacks to uncover hidden vulnerabilities",
+     "Evade network detection systems, including IDS and IPS",
+     "Perform advanced exploitation of Microsoft SQL and Active Directory",
+     "Use advanced programming concepts and Win32 APIs for attack development"
+    ],
+    "objectivesSummary": "The following learning objectives highlight the key skills and knowledge areas students will develop as they progress through the PEN-300 course, including advanced penetration testing techniques",
+    "overviewContent": [
+     {
+      "_key": "a94a507c26c8",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "5bdafdcb234d",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "PEN-300"
+       },
+       {
+        "_key": "7a27ed5895e4",
+        "_type": "span",
+        "marks": [],
+        "text": " is an advanced penetration testing course for experienced offensive security practitioners. The course is designed for the advanced penetration tester looking to sharpen offensive tradecraft against modern enterprise defenses. Building on the skills taught in "
+       },
+       {
+        "_key": "7e75fd426352",
+        "_type": "span",
+        "marks": [
+         "e0b746aa57ad"
+        ],
+        "text": "PEN-200,"
+       },
+       {
+        "_key": "729cce996752",
+        "_type": "span",
+        "marks": [],
+        "text": " PEN-300 focuses on real-world techniques for breaching and operating within hardened targets and mature organizations with established security programs. It prepares each security professional to tackle modern cybersecurity threats through realistic offensive operations and hands-on attack simulation. The course emphasizes hands-on development of techniques and tooling, encouraging learners to move beyond off-the-shelf solutions and craft custom approaches that work against modern defenses and evolving cyber threats."
+       }
+      ],
+      "markDefs": [
+       {
+        "_key": "e0b746aa57ad",
+        "_type": "link",
+        "href": "https://www.offsec.com/courses/pen-200/"
+       }
+      ],
+      "style": "normal"
+     },
+     {
+      "_key": "41103653ddd5",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "dbb92a41c54b",
+        "_type": "span",
+        "marks": [],
+        "text": "Learners will practice advanced techniques covering client-side exploitation, social engineering, credential theft, lateral movement, privilege escalation, and persistence. The curriculum teaches how to evade detection from EDR and AV solutions, live off the land, and exploit application and operating system weaknesses across Windows and Linux environments. These concepts reinforce advanced security testing methodologies used in real-world offensive security engagements."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "bdad6699b140",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "8c19520e5b6e",
+        "_type": "span",
+        "marks": [],
+        "text": ""
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "199004eae8f2",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "5225f25b282e",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "What You’ll Learn"
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "bd2788b60647",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "5ea0aa690d6a",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Advanced offensive techniques and tool development"
+       },
+       {
+        "_key": "15f0e7a1f8ba",
+        "_type": "span",
+        "marks": [],
+        "text": "\nLearn when to use common frameworks such as Metasploit and when to build custom toolchains or exploits tailored to the target environment."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "fc238d0c2dfa",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "756038d0d27f",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Client-side attacks and social engineering"
+       },
+       {
+        "_key": "90c95879483a",
+        "_type": "span",
+        "marks": [],
+        "text": "\nDesign and execute convincing client-side vectors that compromise users and applications, including advanced phishing methods."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "c0a3d6752da4",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "180b23b74f7b",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "EDR and AV evasion"
+       },
+       {
+        "_key": "8ff12153ac75",
+        "_type": "span",
+        "marks": [],
+        "text": "\nMaster advanced antivirus evasion tactics, detection avoidance strategies, process migration, and in-memory payload delivery techniques."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "2e42e50c2a2d",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "5d5221f42e7e",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Privilege escalation and lateral movement"
+       },
+       {
+        "_key": "3307907bb5e2",
+        "_type": "span",
+        "marks": [],
+        "text": "\nChain exploits to escalate privileges on Windows and Linux hosts, leverage Active Directory weaknesses, and reduce exposure created by a single misconfiguration or vulnerability. Learners will also develop vulnerability assessment skills to identify and prioritize weaknesses across enterprise environments."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "c8547f858218",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "ef9ac687aed9",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Advanced Windows offensive tradecraft"
+       },
+       {
+        "_key": "5cdb8beb6774",
+        "_type": "span",
+        "marks": [],
+        "text": "\nCover Windows-specific techniques such as credential harvesting, exploitation of administrative groups, persistence mechanisms, reflection-based stealth techniques, and executing staged payloads directly in memory."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "aea2903a3d9a",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "c4c4522cc9f7",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Application exploitation"
+       },
+       {
+        "_key": "260ca0a86260",
+        "_type": "span",
+        "marks": [],
+        "text": "\nFind and exploit weaknesses in modern application stacks, including Java and JavaScript components, and craft reliable attack vectors against web and enterprise applications. Learners will perform realistic penetration tests that simulate modern enterprise attack scenarios."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "cce6f123632e",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "e5983fd198d2",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Maintaining access and post-exploitation"
+       },
+       {
+        "_key": "6bcedf9f9e7c",
+        "_type": "span",
+        "marks": [],
+        "text": "\nImplement advanced methods for persistence, data exfiltration, and long-term control while minimizing detection risk and protecting sensitive data across enterprise systems and applications."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "0fadcb4582c0",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "4e35ea337627",
+        "_type": "span",
+        "marks": [],
+        "text": ""
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "ad546ed1d9e5",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "dc7ee6e7db43",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Course Structure and Hands-on Work"
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "5a6a5426c317",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "3040e7db1be3",
+        "_type": "span",
+        "marks": [],
+        "text": "PEN-300 is organized into 20-plus modules. Each module begins with theory and then moves into practical application through hands-on exercises and code examples. These exercises are designed to build practical skills that learners can immediately apply during offensive security engagements. Many modules include video walk-throughs for visual learners. After completing the modules, learners apply what they learned in seven Challenge Labs that simulate complex, realistic engagements and prepare them for the OSEP exam. The Challenge Labs also serve as structured exam prep for the hands-on OSEP certification exam. This certification exam validates the learner’s ability to identify, exploit, and report vulnerabilities in professional offensive security environments. The exam requires demonstration of the ability to identify, exploit, and report on vulnerabilities, including the development of custom exploits, reflecting professional pen test reporting standards."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "a1460c4940b0",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "150522eb05ef",
+        "_type": "span",
+        "marks": [],
+        "text": ""
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "9ab5e3aa32fc",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "66818f50e6c2",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Prerequisites"
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "cb6fb84d62d4",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "9c64f55a190e",
+        "_type": "span",
+        "marks": [],
+        "text": "This course is intended for those with a strong foundation in offensive security. We expect students to have completed PEN-200 and passed "
+       },
+       {
+        "_key": "90f661b62a07",
+        "_type": "span",
+        "marks": [
+         "56afb03b78e7"
+        ],
+        "text": "OSCP+"
+       },
+       {
+        "_key": "6c867b43f946",
+        "_type": "span",
+        "marks": [],
+        "text": " or to possess equivalent knowledge and experience. Learners should be comfortable with operating systems, TCP/IP networking, scripting (for example Python or Bash), and basic exploit development. Without that base, students may find the material challenging. The course is intended for cybersecurity professionals who already possess foundational offensive security experience and want to advance into more sophisticated attack methodologies."
+       }
+      ],
+      "markDefs": [
+       {
+        "_key": "56afb03b78e7",
+        "_type": "link",
+        "href": "https://www.offsec.com/products/oscp-plus/"
+       }
+      ],
+      "style": "normal"
+     },
+     {
+      "_key": "f60b9a140967",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "8df1b798b95a",
+        "_type": "span",
+        "marks": [],
+        "text": ""
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "0e37555e40ba",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "b759db16c3c7",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "Certification"
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "cf6a48025de3",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "0aad8abfa7ee",
+        "_type": "span",
+        "marks": [],
+        "text": "Upon successful completion of the proctored exam, learners earn OffSec’s Experienced Penetration Tester certification, OSEP, validating practical "
+       },
+       {
+        "_key": "7be5041c0f48",
+        "_type": "span",
+        "marks": [
+         "strong"
+        ],
+        "text": "pen testing"
+       },
+       {
+        "_key": "2f52c4138632",
+        "_type": "span",
+        "marks": [],
+        "text": " capability in advanced offensive security engagements. The certification helps establish credibility as a cybersecurity professional capable of conducting advanced offensive operations in hardened environments. Many organizations view OSEP holders as certified advanced penetration testers equipped to simulate sophisticated real-world adversaries."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     }
+    ],
+    "overviewSummary": "PEN-300 is OffSec’s advanced penetration testing course, focused on evading defenses, developing custom techniques, and preparing for the OSEP exam. Learners engage with hands-on, live machines to perform a realistic penetration test using customized tools and countermeasures, building advanced skills in ethical hacking",
+    "syllabus": {
+     "name": "PEN-300_FEB-2026.pdf",
+     "url": "https://cdn.sanity.io/files/t7y0tkf4/production/6007c33cbc7af51b9e6f237d0f5af0afdbf2e715.pdf"
+    },
+    "syllabusSummary": "The PEN-300 syllabus details an advanced-level penetration testing course focused on evasion techniques, client-side code execution, and post-exploitation tactics. It teaches methods for breaching defenses, exploiting Windows and Linux systems, and attacking Active Directory environments through hands-on labs and real-world scenarios"
+   },
+   "class": "astro-hmwiulc6"
+  }
+ ],
+ "Form": [
+  {
+   "portalId": "51524431",
+   "formId": "037676ac-6c7f-47aa-aed7-db98d9addfbd",
+   "submitText": [
+    0
+   ],
+   "region": "na1",
+   "triggerZoomInfo": false
+  }
+ ]
+}

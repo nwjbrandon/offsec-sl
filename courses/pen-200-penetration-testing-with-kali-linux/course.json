@@ -1,0 +1,188 @@
+{
+  "code": "PEN-200",
+  "url": "https://www.offsec.com/courses/pen-200/",
+  "certification": "OSCP",
+  "level": "200",
+  "content_hours": "321h of content",
+  "title": "PEN-200: Penetration Testing with Kali Linux",
+  "tagline": "Gain expertise in penetration testing topics, including XSS, SQL Injection, privilege escalation, Active Directory and AWS exploitation",
+  "overview_summary": "PEN-200 is OffSec’s hands-on ethical hacking and penetration testing certification course, teaching core pentesting skills including enumeration, exploitation, and evidence gathering for proof of work. It’s designed to prepare you for the OSCP+ exam, providing you with a lifetime penetration testing certification (OSCP). It offers a strong foundation for cybersecurity professionals looking to strengthen their understanding of penetration testing methodology",
+  "overview_md": "The Penetration Testing with Kali Linux (PEN-200) course is OffSec’s essential training program for aspiring penetration testers. The course teaches learners how to identify and exploit real-world vulnerabilities across computers, network security, web applications, and basic cloud environments. Emphasizing hands-on, practical learning, PEN-200 provides the core technical skills and mindset required to simulate offensive information security operations—and defend against them. It’s a critical resource for those pursuing roles such as penetration tester, security analyst, security specialist, or certified ethical hacker.\n\nPEN-200 covers a wide range of topics and attack techniques, including:\n\n- Providing an introduction to cybersecurity and an effective learning strategy to help you get started\n- Performing enumeration and information gathering, including vulnerability scanning and vulnerability assessment\n- Understanding encryption and cryptography\n- Utilizing perimeter attacks in web and application security as well as client-side attacks, where we go into depth in the commonly seen vulnerabilities such as XSS, Command Injection, Directory Traversal, File Uploads, and SQL Injection. We also cover password attacks and touch on Anti-Virus Evasion\n- Performing Windows and Linux privilege escalation and lateral movements, including pivoting and tunneling techniques\n- Using Active Directory, attacking Active Directory authentication, and lateral movement in Active Directory\n- Enumerating and attacking AWS cloud infrastructure\n- Learning how to use commonly used tools and commands in penetration testing, such as Nmap, Metasploit, Burp Suite, Hydra, Nessus, sqlmap, and Shellter\n\nPEN-200 is organized into 20+ modules. Most modules have companion videos for the visually inclined learners. Most modules have hands-on labs to help learners practice the concept and theory taught in that module. After mastering each of the techniques and skills taught in all modules, learners can move on to the 9 challenge labs to practice a combination of skills in one lab, mimicking the real-world penetration test engagement. To help learners get ready for their OSCP+ certification exam, three challenge labs are designed to closely replicate the OSCP+ exam environment.\n\nPEN-200 is suitable for those wishing to embark on a professional pen testing career, or wanting to learn ethical hacking skills possessed by pen testers. Before taking this course, we do suggest having hands-on practical knowledge of Linux and Windows administration, networking, and network scripting.\n",
+  "objectives_summary": "The following learning objectives highlight the key skills and knowledge areas that students will develop as they progress through the PEN-200 course",
+  "objectives": [
+    "Master information gathering and enumeration techniques",
+    "Conduct vulnerability scanning with Nessus and Nmap",
+    "Perform web application and client-side attacks",
+    "Execute Windows and Linux privilege escalation techniques",
+    "Implement port redirection and SSH tunneling",
+    "Analyze and attack Active Directory environments",
+    "Utilize public exploit resources and adapt them for specific scenarios",
+    "Evade antivirus detection",
+    "Generate and debug shellcode for penetration testing",
+    "Write detailed and effective pen test reports"
+  ],
+  "syllabus_summary": "The PEN-200 syllabus outlines a foundational penetration testing course designed to develop core skills through hands-on practice. It covers key techniques for attacking computers, networks, websites, and basic cloud environments, providing students with practical experience in real-world scenarios",
+  "syllabus_pdf_url": "https://cdn.sanity.io/files/t7y0tkf4/production/7b2930618d2d091960bdf990c5a9ff4dc14a20a8.pdf",
+  "modules": [
+    {
+      "title": "Introduction to Cybersecurity",
+      "description": "Master the core concepts, technologies, and best practices that form the bedrock of information security, providing a solid foundation for your pen testing journey",
+      "number": 1,
+      "dir": "01-introduction-to-cybersecurity"
+    },
+    {
+      "title": "Report Writing for Penetration Testers",
+      "description": "Craft clear, actionable reports to detail security vulnerabilities, their potential impact, and step-by-step remediation guidance",
+      "number": 2,
+      "dir": "02-report-writing-for-penetration-testers"
+    },
+    {
+      "title": "Information Gathering",
+      "description": "Use advanced ethical hacking techniques and tools like Nmap and Shodan to map target systems and discover exploitable vulnerabilities",
+      "number": 3,
+      "dir": "03-information-gathering"
+    },
+    {
+      "title": "Vulnerability Scanning",
+      "description": "Use tools like Nessus and OpenVAS to identify known vulnerabilities in networks, applications, and systems to streamline your penetration testing process",
+      "number": 4,
+      "dir": "04-vulnerability-scanning"
+    },
+    {
+      "title": "Introduction to Web Applications",
+      "description": "Learn how web applications function, what their underlying technologies are, and the architectural weaknesses that create common web security attack vectors",
+      "number": 5,
+      "dir": "05-introduction-to-web-applications"
+    },
+    {
+      "title": "Common Web Application Attacks",
+      "description": "Explore the techniques behind common web attacks, injection flaws, session hijacking, and the essential strategies to stop them",
+      "number": 6,
+      "dir": "06-common-web-application-attacks"
+    },
+    {
+      "title": "SQL Injection Attacks",
+      "description": "Master the art of manipulating databases through SQL injections to extract sensitive information, compromise backend systems, and escalate your privileges",
+      "number": 7,
+      "dir": "07-sql-injection-attacks"
+    },
+    {
+      "title": "Client-Side Attacks",
+      "description": "Exploit vulnerabilities in web browsers, browser extensions, and client-side technologies to compromise user systems and gain access",
+      "number": 8,
+      "dir": "08-client-side-attacks"
+    },
+    {
+      "title": "Locating Public Exploits",
+      "description": "Find reliable public exploits, assess their significance, and responsibly integrate them into your security testing workflow",
+      "number": 9,
+      "dir": "09-locating-public-exploits"
+    },
+    {
+      "title": "Fixing Exploits",
+      "description": "Adapt and customize existing exploits, employ obfuscation techniques, and develop creative payloads to bypass defenses and successfully test target systems",
+      "number": 10,
+      "dir": "10-fixing-exploits"
+    },
+    {
+      "title": "Antivirus Evasion",
+      "description": "Develop strategies and techniques to disguise exploits, obfuscate payloads, and evade detection by antivirus solutions to simulate real-world attacker behavior",
+      "number": 11,
+      "dir": "11-antivirus-evasion"
+    },
+    {
+      "title": "Password Attacks",
+      "description": "Uncover weak authentication practices using password cracking techniques like brute-force, dictionary attacks, and rainbow table methods to improve password security",
+      "number": 12,
+      "dir": "12-password-attacks"
+    },
+    {
+      "title": "Windows Privilege Escalation",
+      "description": "Identify and exploit misconfigurations and vulnerabilities in Windows systems to gain admin-level access and more control within a network security framework",
+      "number": 13,
+      "dir": "13-windows-privilege-escalation"
+    },
+    {
+      "title": "Linux Privilege Escalation",
+      "description": "Escalate your privileges and gain root-level access to fully compromised servers and critical infrastructure on Linux systems",
+      "number": 14,
+      "dir": "14-linux-privilege-escalation"
+    },
+    {
+      "title": "Advanced Tunneling",
+      "description": "Establish covert channels, pivot through networks, evade detection, and maintain persistence during penetration tests with sophisticated tunneling protocols and techniques",
+      "number": 15,
+      "dir": "15-advanced-tunneling"
+    },
+    {
+      "title": "The Metasploit Framework",
+      "description": "Use Metasploit’s broad capabilities for exploit development, payload generations, and post-exploitation activities to streamline your penetration testing tasks",
+      "number": 16,
+      "dir": "16-the-metasploit-framework"
+    },
+    {
+      "title": "Active Directory: Introduction and Enumeration",
+      "description": "Understand the structure of Active Directory, learn to enumerate users, groups, trusts, and sensitive configurations using tools like BloodHound and PowerView to identify attack paths",
+      "number": 17,
+      "dir": "17-active-directory-introduction-and-enumeration"
+    },
+    {
+      "title": "Attacking Active Directory Authentication",
+      "description": "Exploit weaknesses in Active Directory authentication mechanisms (Kerberos, NTLM, etc) to compromise credentials and gain unauthorized access",
+      "number": 18,
+      "dir": "18-attacking-active-directory-authentication"
+    },
+    {
+      "title": "Lateral Movement in Active Directory",
+      "description": "Move laterally in Active Directory environments, expand your control, and achieve your penetration testing objectives with post-exploitation techniques and tools",
+      "number": 19,
+      "dir": "19-lateral-movement-in-active-directory"
+    }
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "faq": [
+    {
+      "q": "Who is the PEN-200 course for?",
+      "a": "The PEN-200 course is ideal for:\n\n- Infosec professionals transitioning into penetration testing\n- Ethical hackers seeking to master penetration testing certficiations\n- Pen testers seeking an industry-recognized pentesting certification\n- Those interested in a penetration testing career path\n- Security professionals\n- Network administrators\n- Other technology professionals"
+    },
+    {
+      "q": "What are the PEN-200 prerequisites?",
+      "a": "While there are no formal prerequisites, it is strongly recommended that you have:\n\n- A solid understanding of TCP/IP networking\n- Reasonable Windows and Linux administration experience\n- Familiarity with basic Bash and/or Python scripting"
+    },
+    {
+      "q": "What's the difference between OSCP and OSCP+?",
+      "a": "The OSCP+ designation will differ from the existing OSCP certification in only one way; it will expire three (3) years from issuance. During those three years, learners will have the opportunity to maintain the “+” designation by completing one of three continuing education paths:\n\n- Take and pass a recertification exam within 6 months of the + expiration date\n- Take and pass another qualifying OffSec certification exam before your + expires. List of qualifying exams:\n\n -  [OSEP](https://www.offsec.com/courses/pen-300/) (OffSec Experienced Penetration Tester)\n -  [OSWA](https://www.offsec.com/courses/web-200/) (OffSec Web Assessor)\n -  [OSED](https://www.offsec.com/courses/exp-301/) (OffSec Exploit Developer)\n -  [OSEE](https://www.offsec.com/courses/exp-401/) (OffSec Exploitation Expert)\n\n- Successful completion of OffSec’s new [CPE program](https://help.offsec.com/hc/en-us/articles/35366391096596-OffSec-CPE-Program-and-Annual-Maintenance-Handbook).\n\nLearners who choose not to maintain the + designation will still keep their OSCP certification, as the OSCP certification has no expiration date and continues to be valid indefinitely. For more info, read our article on [Changes to the OSCP](https://help.offsec.com/hc/en-us/articles/29840452210580-Changes-to-the-OSCP#h_01J6E5VRJD0VDSYK43DKSGRKRP).\n\nThe OSCP certification was previously named the Offensive Security Certified Professional."
+    },
+    {
+      "q": "What job roles do OSCP+ certified professionals often hold?",
+      "a": "The **OffSec Certified Professional (OSCP+) **is a highly respected cybersecurity certification in the cybersecurity industry. It demonstrates your hands-on skills in offensive security, ethical hacking, and penetration testing—making you a strong candidate for a variety of technical roles across the security landscape.\n\nEarning the OSCP can open the door to roles such as:\n\n- Licensed [Penetration Tester](https://www.offsec.com/cybersecurity-roles/penetration-tester/) (Network, Web App, or Red Team specialist)\n- [Security Operations Center (SOC) Analyst](https://www.offsec.com/cybersecurity-roles/soc-analyst/)\n- Security Researcher or Consultant\n- IT Generalist\n- [Incident Responder](https://www.offsec.com/cybersecurity-roles/incident-responder/)\n- [Threat Hunter](https://www.offsec.com/cybersecurity-roles/threat-hunter/)\n- [Cloud Engineer](https://www.offsec.com/cybersecurity-roles/cloud-security-engineer/)\n- [DevSecOps Engineer](https://www.offsec.com/cybersecurity-roles/devsecops-engineer/)\n- System Administrator\n- Vulnerability Analyst\n- [Cloud Security Engineer](https://www.offsec.com/cybersecurity-roles/cloud-security-engineer/)\n- Cybersecurity Engineer\n\nEmployers value the OSCP+ for its rigorous, practical nature. Whether you're breaking into the field or aiming to advance your career, the OSCP+ signals a high level of technical competency and determination."
+    },
+    {
+      "q": "What's next after the OSCP+?",
+      "a": "After completion of your OSCP, we encourage you to maintain your OSCP+ Certification by renewing every 3 years. To master advanced penetration testing techniques, OffSec also offers the [PEN-300 Course and OSEP Certification](https://www.offsec.com/courses/pen-300/) as well as other certifications in [Exploit Development](https://www.offsec.com/courses/exp-301/), [Web Applications](https://www.offsec.com/courses/web-200/), [Security Operations](https://www.offsec.com/courses/soc-200/), [Threat Hunting](https://www.offsec.com/courses/th-200/), and [Incident Response](https://www.offsec.com/courses/ir-200/)."
+    },
+    {
+      "q": "How do I get CPE points for the PEN-200 course?",
+      "a": "All of our fully released courses may qualify students for up to 40 (ISC)² CPE credits. To know if you are eligible to request a completion letter or to find course completion requirements, please visit our [How can I obtain (ISC)² CPE credits and/or a course completion letter for my course](https://help.offsec.com/hc/en-us/articles/15568144981780-How-can-I-obtain-ISC-CPE-credits-and-or-a-course-completion-letter-for-my-course) article."
+    }
+  ],
+  "exam": [
+    "24-Hour Proctored Exam",
+    "All certification exams are proctored by an OffSec employee in a private VPN",
+    "Hands-On Labs",
+    "Identify, exploit, and report real-world vulnerabilities in live lab systems",
+    "3 Standalone Machines",
+    "Machines are graded on initial access and privilege escalation",
+    "1 Active Directory Set",
+    "Simulated breach scenario across 3 machines",
+    "OSCP certification",
+    "About the OSCP Exam",
+    "The Offensive Security (OffSec) Certified Professional certification demonstrates your ability to ethically identify vulnerabilities, exploit systems, and escalate privileges."
+  ],
+  "prerequisites": [
+    "A solid understanding of TCP/IP networking",
+    "Reasonable Windows and Linux administration experience",
+    "Familiarity with basic Bash and/or Python scripting"
+  ],
+  "prerequisites_md": "While there are no formal prerequisites, it is strongly recommended that you have:\n\n- A solid understanding of TCP/IP networking\n- Reasonable Windows and Linux administration experience\n- Familiarity with basic Bash and/or Python scripting"
+}

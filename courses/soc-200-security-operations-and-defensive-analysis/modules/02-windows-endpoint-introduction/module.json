@@ -1,0 +1,28 @@
+{
+  "course_code": "SOC-200",
+  "course_title": "SOC-200: Security Operations and Defensive Analysis",
+  "certification": "OSDA",
+  "level": "200",
+  "module_number": 2,
+  "module_title": "Windows Endpoint Introduction",
+  "module_description": "Discover common vulnerabilities in Windows endpoints and the attack vectors adversaries use to target them",
+  "previous_module": "Attack Methodology Introduction",
+  "next_module": "Windows Server-Side Attacks",
+  "course_objectives": [
+    "Understand the fundamentals of security operations aligned to soc analyst training outcomes",
+    "Analyze and interpret log data for threat detection and escalation",
+    "Implement and configure intrusion detection systems to support enterprise visibility",
+    "Develop strategies for effective incident response and operational reporting",
+    "Utilize security tools for monitoring, investigation, and analysis workflows",
+    "Understand the role of threat intelligence in security operations",
+    "Implement defensive measures to protect enterprise environments and improve resilience"
+  ],
+  "course_overview_summary": "SOC-200 focuses on building fundamental concepts for defending networks and systems by analyzing logs, detecting cyber threats, and utilizing security tools like ELK and Splunk for security monitoring and response in both Windows and Linux environments",
+  "course_prerequisites": [
+    "A solid foundation in TCP/IP networking",
+    "Familiarity with Linux and Windows operating systems",
+    "Basic understanding of cybersecurity concepts"
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "source_url": "https://www.offsec.com/courses/soc-200/"
+}

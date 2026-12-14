@@ -1,0 +1,54 @@
+PEN-103                                                                                                              KLCP
+Kali Linux Revealed
+
+The PEN-103 course provides a comprehensive introduction to the Kali Linux distribution, the industry-standard toolkit for
+penetration testing. Learners will gain hands-on experience in a lab environment, performing real-world penetration testing
+scenarios. PEN-103 a beginner-level course that serves as a roadmap, technical reference, and study guide for the KLCP exam
+and is available for free for anyone who signs up to access our Learning Library. Learners completing the online training
+course and passing the accompanying exam earn the Kali Linux Certified Professional (KLCP) certification.
+
+
+
+ Introduction                           Read an overview of Linux, its history, and its role in cybersecurity
+
+
+ About Kali Linux                       Introduction to the Kali Linux distribution, its purpose, and its features
+
+
+ Getting Started with Kali Linux        Basic navigation, command-line interface (CLI) usage, and essential
+                                        Linux commands
+
+
+ Installing Kali Linux                  Different installation methods (virtual machine, bare metal, etc.) and troubleshooting
+                                        tips
+
+
+ Configuring Kali Linux                 Customizing your Kali environment, network settings, and updating tools
+
+
+ Helping Yourself and                   Learning how to troubleshoot issues, find resources, and utilize the Kali community
+ Getting Help
+
+ Securing and Monitoring                Best practices for securing your Kali system and monitoring for unauthorized access
+ Kali Linux
+
+ Debian Package Management              Understanding the package management system, installing, updating, and removing
+                                        software
+
+
+ Advanced Usage                         Advanced command-line techniques, scripting, and customization for efficient Kali
+                                        usage
+
+
+ Kali Linux in the Enterprise           Utilizing Kali Linux in professional settings, ethical considerations, and
+                                        legal frameworks
+
+
+ Introduction to Security               Learn how Kali Linux is used in assessments, the types of assessments, and their
+ Assessments                            formalization as well as the types of attacks to assess
+
+
+
+
+PEN-103 Syllabus                                                                                                             1 of 1
+

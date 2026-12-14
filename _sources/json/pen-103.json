@@ -1,0 +1,195 @@
+{
+ "TopItems": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MenuButton": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Wrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MobileWrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Overview": [
+  {
+   "details": {
+    "modules": [
+     {
+      "body": "Read an overview of Linux, its history, and its role in cybersecurity",
+      "heading": "Introduction"
+     },
+     {
+      "body": "Introduction to the Kali Linux distribution, its purpose, and its features",
+      "heading": "About Kali Linux"
+     },
+     {
+      "body": "Basic navigation, command-line interface (CLI) usage, and essential Linux commands",
+      "heading": "Getting Started with Kali Linux"
+     },
+     {
+      "body": "Different installation methods (virtual machine, bare metal, etc.) and troubleshooting tips",
+      "heading": "Installing Kali Linux"
+     },
+     {
+      "body": "Customizing your Kali environment, network settings, and updating tools",
+      "heading": "Configuring Kali Linux"
+     },
+     {
+      "body": "Learning how to troubleshoot issues, find resources, and utilize the Kali community",
+      "heading": "Helping Yourself and Getting Help"
+     },
+     {
+      "body": "Best practices for securing your Kali system and monitoring for unauthorized access",
+      "heading": "Securing and Monitoring Kali Linux"
+     },
+     {
+      "body": "Understanding the package management system, installing, updating, and removing software",
+      "heading": "Debian Package Management"
+     },
+     {
+      "body": "Advanced command-line techniques, scripting, and customization for efficient Kali usage",
+      "heading": "Advanced Usage"
+     },
+     {
+      "body": "Utilizing Kali Linux in professional settings, ethical considerations, and legal frameworks",
+      "heading": "Kali Linux in the Enterprise"
+     },
+     {
+      "body": "Learn how Kali Linux is used in assessments, the types of assessments, and their formalization as well as the types of attacks to assess",
+      "heading": "Introduction to Security Assessments"
+     }
+    ],
+    "objectives": [
+     "Linux fundamentals and command-line proficiency",
+     "Kali Linux installation, configuration, and customization",
+     "Troubleshooting and problem-solving in Kali Linux",
+     "Secure usage and hardening of Kali Linux systems",
+     "Debian package management for efficient software installation and updates",
+     "Advanced command-line techniques and scripting",
+     "Ethical and legal considerations for using Kali Linux",
+     "Introductory penetration testing methodology and tools"
+    ],
+    "objectivesSummary": "The following learning objectives highlight the key skills and knowledge areas that students will develop as they progress through the PEN-103 course",
+    "overviewContent": [
+     {
+      "_key": "803f84c9ad05",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "6f9c9217e6b2",
+        "_type": "span",
+        "marks": [],
+        "text": "The PEN-103 course provides a comprehensive introduction to the Kali Linux distribution, the industry-standard toolkit for penetration testing. Learners will gain hands-on experience in a lab environment, performing real-world penetration testing scenarios. "
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "bfe5b34682c0",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "d17fe0aad234",
+        "_type": "span",
+        "marks": [],
+        "text": ""
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "7fdabfa56257",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "6f9c9217e6b2",
+        "_type": "span",
+        "marks": [],
+        "text": "PEN-103 a beginner-level course that serves as a roadmap, technical reference, and study guide for the KLCP exam and is available for free for anyone who "
+       },
+       {
+        "_key": "1c51a23caeb4",
+        "_type": "span",
+        "marks": [
+         "30e5cc5ecefb"
+        ],
+        "text": "signs up to access our Learning Library"
+       },
+       {
+        "_key": "1180d4296b03",
+        "_type": "span",
+        "marks": [],
+        "text": ". Learners completing the online training course and passing the accompanying exam earn the Kali Linux Certified Professional (KLCP) certification. "
+       }
+      ],
+      "markDefs": [
+       {
+        "_key": "30e5cc5ecefb",
+        "_type": "link",
+        "href": "https://portal.offsec.com/sign-up/pen-103"
+       }
+      ],
+      "style": "normal"
+     },
+     {
+      "_key": "f2745c7d9d4d",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "29e9df9c08ad",
+        "_type": "span",
+        "marks": [],
+        "text": ""
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "75246e9a1996",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "1180d4296b03",
+        "_type": "span",
+        "marks": [],
+        "text": "This certification validates an individual’s mastery of the Kali Linux operating system, including advanced configuration, security, and tool usage. KLCP holders demonstrate expertise that can be applied across various security roles, particularly those involving system administration, network security, and penetration testing preparation."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     }
+    ],
+    "overviewSummary": "PEN-103 is a free, beginner-level course that introduces learners to Kali Linux through hands-on labs and real-world scenarios, serving as a comprehensive study guide for the KLCP certification exam",
+    "syllabus": {
+     "name": "PEN-103_FEB-2026.pdf",
+     "url": "https://cdn.sanity.io/files/t7y0tkf4/production/a66880542507ceb6109662f5913012887348a89f.pdf"
+    },
+    "syllabusSummary": "The PEN-103 syllabus covers everything from Linux fundamentals and Kali Linux installation to basic Debian Linux skills including package management, network and systems administration, and real-world applications in professional security assessments"
+   },
+   "class": "astro-hmwiulc6"
+  }
+ ],
+ "Form": [
+  {
+   "portalId": "51524431",
+   "formId": "037676ac-6c7f-47aa-aed7-db98d9addfbd",
+   "submitText": [
+    0
+   ],
+   "region": "na1",
+   "triggerZoomInfo": false
+  }
+ ]
+}

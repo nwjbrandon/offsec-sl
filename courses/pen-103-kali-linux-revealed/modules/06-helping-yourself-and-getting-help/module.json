@@ -1,0 +1,27 @@
+{
+  "course_code": "PEN-103",
+  "course_title": "PEN-103: Kali Linux Revealed",
+  "certification": "KLCP",
+  "level": "100",
+  "module_number": 6,
+  "module_title": "Helping Yourself and Getting Help",
+  "module_description": "Learning how to troubleshoot issues, find resources, and utilize the Kali community",
+  "previous_module": "Configuring Kali Linux",
+  "next_module": "Securing and Monitoring Kali Linux",
+  "course_objectives": [
+    "Linux fundamentals and command-line proficiency",
+    "Kali Linux installation, configuration, and customization",
+    "Troubleshooting and problem-solving in Kali Linux",
+    "Secure usage and hardening of Kali Linux systems",
+    "Debian package management for efficient software installation and updates",
+    "Advanced command-line techniques and scripting",
+    "Ethical and legal considerations for using Kali Linux",
+    "Introductory penetration testing methodology and tools"
+  ],
+  "course_overview_summary": "PEN-103 is a free, beginner-level course that introduces learners to Kali Linux through hands-on labs and real-world scenarios, serving as a comprehensive study guide for the KLCP certification exam",
+  "course_prerequisites": [
+    "While there are no formal prerequisites, it is recommended for you to have a basic understanding of Linux and networking concepts. The course is designed to be comprehensive, starting with Linux fundamentals and gradually progressing to advanced topics."
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "source_url": "https://www.offsec.com/courses/pen-103/"
+}

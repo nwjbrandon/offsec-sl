@@ -1,0 +1,28 @@
+{
+  "course_code": "TH-200",
+  "course_title": "TH-200: Foundational Threat Hunting",
+  "certification": "OSTH",
+  "level": "200",
+  "module_number": 2,
+  "module_title": "Threat Actor Landscape Overview",
+  "module_description": "Get an overview of various threat actors, with a focus on ransomware groups and Advanced Persistent Threats (APTs), and review in-depth discussions of several well-known actors",
+  "previous_module": "Threat Hunting Concepts and Practices",
+  "next_module": "Communication and Reporting for Threat Hunters",
+  "course_objectives": [
+    "Understand foundational concepts and practices of threat hunting",
+    "Analyze the threat actor landscape to identify potential risks",
+    "Learn to hunt for threats using network data and traffic analysis",
+    "Conduct endpoint-based threat hunting to detect malicious activity",
+    "Explore advanced hunting techniques without relying on indicators of compromise (IoCs)",
+    "Gain hands-on experience with CrowdStrike Falcon and Splunk tools",
+    "Create structured threat hunting strategies for enterprise environments"
+  ],
+  "course_overview_summary": "TH-200 equips learners with essential skills to proactively detect and investigate cyber threats through behavioral analysis, threat actor profiling, and the use of network and endpoint indicators",
+  "course_prerequisites": [
+    "A solid foundation in TCP/IP networking",
+    "Familiarity with Linux and Windows operating systems",
+    "Basic understanding of cybersecurity concepts"
+  ],
+  "syllabus_source": "official module list (course page + syllabus PDF)",
+  "source_url": "https://www.offsec.com/courses/th-200/"
+}

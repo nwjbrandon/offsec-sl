@@ -1,0 +1,283 @@
+{
+ "TopItems": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MenuButton": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Wrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MobileWrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Overview": [
+  {
+   "details": {
+    "modules": [
+     {
+      "body": "Explore the fundamental principles of secure coding to minimize vulnerabilities and create resilient Java applications",
+      "heading": "Secure Coding Principles"
+     },
+     {
+      "body": "Learn how to effectively manage errors and implement secure logging practices to protect sensitive information",
+      "heading": "Error Handling and Logging with Java"
+     },
+     {
+      "body": "Master techniques to validate user inputs, safeguarding your applications against malicious data",
+      "heading": "Input Validation with Java"
+     },
+     {
+      "body": "Understand how to securely encode output to prevent injection attacks and maintain application integrity",
+      "heading": "Output Encoding with Java"
+     },
+     {
+      "body": "Discover best practices for managing HTTP cookies securely to protect user sessions and sensitive data",
+      "heading": "HTTP Cookie Security with Java"
+     },
+     {
+      "body": "Learn how to identify and address common security misconfigurations to strengthen application defenses",
+      "heading": "Security Misconfigurations with Java"
+     },
+     {
+      "body": "Develop secure session management techniques to protect against unauthorized access and session hijacking",
+      "heading": "Web Session Management with Java"
+     },
+     {
+      "body": "Explore secure methods for database interactions, ensuring the confidentiality and integrity of stored data",
+      "heading": "Using Databases with Java"
+     },
+     {
+      "body": "Apply your knowledge in this capstone module, integrating secure coding practices to build robust Java applications",
+      "heading": "Assembling the Pieces: Java Security Essentials"
+     }
+    ],
+    "objectives": [
+     "Understand the importance of secure coding principles in Java development",
+     "Implement proper input validation to prevent common security risks",
+     "Apply output encoding techniques to safeguard against XSS attacks",
+     "Securely handle HTTP cookies and manage web sessions",
+     "Develop effective logging and error-handling mechanisms",
+     "Identify and mitigate security misconfigurations in Java applications",
+     "Ensure secure interaction with databases through best practices",
+     "Recognize and address common Java security vulnerabilities",
+     "Integrate secure coding practices into the software development lifecycle",
+     "Assess and improve the security posture of Java applications"
+    ],
+    "objectivesSummary": "The following learning objectives highlight the key skills and knowledge areas that students will develop as they progress through the SJD-100 course",
+    "overviewContent": [
+     {
+      "_key": "25441dd273e2",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "647753e16d31",
+        "_type": "span",
+        "marks": [],
+        "text": "The Secure Java Development Essentials (SJD-100) course equips developers with the foundational skills necessary to write secure Java applications. Java remains one of the most widely used programming languages for enterprise applications, making it a prime target for security threats. This course focuses on best practices for mitigating common security risks, ensuring that developers can build robust and resilient software. By the end of the course, learners will have a comprehensive understanding of secure coding principles and the ability to apply them in real-world development scenarios."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "6aa93670ca65",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "13248a7edabc",
+        "_type": "span",
+        "marks": [],
+        "text": "Topics covered in this course include:"
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "cac3b23eb015",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "7711fb2f4080",
+        "_type": "span",
+        "marks": [],
+        "text": "Implementing core secure coding principles to reduce vulnerabilities"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "82a05caecfe0",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "b646f6dc3760",
+        "_type": "span",
+        "marks": [],
+        "text": "Input validation techniques to prevent injection attacks"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "5097883a2e70",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "c6ac5080295b",
+        "_type": "span",
+        "marks": [],
+        "text": "Output encoding strategies to protect against cross-site scripting (XSS)"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "6a1547de7e4e",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "85aec43b5269",
+        "_type": "span",
+        "marks": [],
+        "text": "Secure handling of HTTP cookies and web session management"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "566d31a22738",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "573f595bead8",
+        "_type": "span",
+        "marks": [],
+        "text": "Effective logging and error handling to minimize information leaks"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "f3136aaacb8f",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "ff9da4a5378f",
+        "_type": "span",
+        "marks": [],
+        "text": "Preventing security misconfigurations in Java applications"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "60a978332488",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "2b0cad736163",
+        "_type": "span",
+        "marks": [],
+        "text": "Secure database interactions to protect sensitive data"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "135dd4e95fe5",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "56ebb8975ec0",
+        "_type": "span",
+        "marks": [],
+        "text": "Assembling secure development practices into a cohesive security strategy"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "2bcd6444f57c",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "dc17fcc78286",
+        "_type": "span",
+        "marks": [],
+        "text": "SJD-100 is organized into ten modules, containing hands-on labs to help learners practice the concepts and theory taught in the course. Learners will gain experience working with secure session management techniques, mitigating injection flaws, and implementing proper error handling procedures. These skills are crucial for Java developers working on enterprise applications, web services, and cloud-based platforms where security is a top priority."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "99a1892ae7ee",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "705e3c77563c",
+        "_type": "span",
+        "marks": [],
+        "text": "This course is ideal for Java developers, software engineers, and security professionals looking to enhance their understanding of secure coding practices. It is designed for those with prior Java programming experience, although no advanced security knowledge is required. The course also serves as a valuable resource for individuals looking to integrate security into their development workflows."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     }
+    ],
+    "overviewSummary": "SJD-100 teaches Java developers how to apply secure coding practices to mitigate common vulnerabilities, such as injection attacks and misconfigurations, enabling them to build resilient, enterprise-grade applications with strong security foundations",
+    "syllabus": {
+     "name": "SJD-100_FEB-2026.pdf",
+     "url": "https://cdn.sanity.io/files/t7y0tkf4/production/5dec2ae29418089214dc0c9dde4be8e2048eb8a4.pdf"
+    },
+    "syllabusSummary": "The SJD-100 syllabus covers secure Java development topics, including core coding principles, input validation, output encoding, error handling, cookie and session security, database protection, and avoiding misconfigurations, culminating in a comprehensive approach to building secure Java applications"
+   },
+   "class": "astro-hmwiulc6"
+  }
+ ],
+ "Form": [
+  {
+   "portalId": "51524431",
+   "formId": "037676ac-6c7f-47aa-aed7-db98d9addfbd",
+   "submitText": [
+    0
+   ],
+   "region": "na1",
+   "triggerZoomInfo": false
+  }
+ ]
+}

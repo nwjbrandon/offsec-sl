@@ -1,0 +1,228 @@
+{
+ "TopItems": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MenuButton": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Wrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MobileWrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Overview": [
+  {
+   "details": {
+    "modules": [
+     {
+      "body": "Introduces the core concepts of incident response, focusing on NIST Special Publication 800-61",
+      "heading": "Incident Response Overview"
+     },
+     {
+      "body": "Learn about the roles and responsibilities of an incident response analyst and incident response teams, and the frameworks they use (CREST, SANS, NIST)",
+      "heading": "Fundamentals of Incident Response"
+     },
+     {
+      "body": "Dive into NIST SP800-61’s four phases of Incident Response",
+      "heading": "Phases of Incident Response"
+     },
+     {
+      "body": "Review examples of good and bad external communications to learn the importance of incident response communication plans",
+      "heading": "Incident Response Communication Plans"
+     },
+     {
+      "body": "Identify commonly used opportunistic and targeted attacks to improve your ability as an incident handler to respond and recover from security incidents",
+      "heading": "Common Attack Techniques"
+     },
+     {
+      "body": "Recognize and analyze malicious activities to decide which actions you should take to manage and mitigate them",
+      "heading": "Incident Detection and Identification"
+     },
+     {
+      "body": "Identify, collect, analyze, and preserve digital evidence from cybersecurity attacks",
+      "heading": "Digital Forensics for Incident Responders"
+     },
+     {
+      "body": "Walk through the process of opening a case, adding assets, creating an event timeline, and identifying through an IRIS lab",
+      "heading": "Incident Response Case Management"
+     },
+     {
+      "body": "Isolate and neutralize detected threats using isolation techniques and containment strategies",
+      "heading": "Active Incident Containment"
+     },
+     {
+      "body": "Focus on identifying and eliminating threats quickly to restore normal operations",
+      "heading": "Incident Eradication and Recovery"
+     },
+     {
+      "body": "Develop assessments to evaluate the effects a security incident has or could have on an organization",
+      "heading": "Initial Impact Assessment"
+     },
+     {
+      "body": "Create technical records of incidents to improve responses to future incidents and reinforce the value of information security services",
+      "heading": "Post-Mortem Reporting"
+     }
+    ],
+    "objectives": [
+     "Understand the fundamentals of the incident response lifecycle and its phases",
+     "Develop effective incident detection and identification strategies for cybersecurity incident management",
+     "Apply digital forensic techniques to support incident analysis",
+     "Implement and manage incident containment strategies",
+     "Plan and execute eradication and recovery efforts",
+     "Design comprehensive incident response communications plans",
+     "Analyze common attack techniques and their mitigation"
+    ],
+    "objectivesSummary": "The following learning objectives highlight the key skills and knowledge areas that students will develop as they progress through the IR-200 incident response training course",
+    "overviewContent": [
+     {
+      "_key": "a464f01bf185",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "b36ebcef3980",
+        "_type": "span",
+        "marks": [],
+        "text": "IR-200 (Foundational Incident Response) focuses on core incident response concepts and explores how organizations manage and mitigate cyber threats in real-world situations. Upon completion of this course, learners will understand the incident response lifecycle, develop comprehensive incident response plans, and utilize tools and techniques for efficient detection and analysis of security incidents. Learners will gain expertise in foundational incident response practices, positioning them as a valuable asset to incident response teams, Security Operations Centers (SOCs), and organizations committed to strengthening their cybersecurity defenses."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "66ad31c38f6b",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "2fb9d36a82a2",
+        "_type": "span",
+        "marks": [],
+        "text": "IR-200 is a foundational program for defensive professionals who will learn skills including:"
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "da7681d7e80d",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "689031212851",
+        "_type": "span",
+        "marks": [],
+        "text": "Applying the ITIL (Information Technology Infrastructure Library) standard in the approach to enterprise cyber incident response"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "61a31c4b2314",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "9caa9f6aa053",
+        "_type": "span",
+        "marks": [],
+        "text": "Developing a comprehensive incident response communications plan for before, during, and after a crisis"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "1041bb54365f",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "8c6d22202c24",
+        "_type": "span",
+        "marks": [],
+        "text": "Conducting technical analysis to ensure the proper handling of digital evidence to mitigate legal or compliance complications, as well as incomplete investigations"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "767555eb4922",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "9342b9799048",
+        "_type": "span",
+        "marks": [],
+        "text": "Mastering eradication techniques and strategies to handle cybersecurity incidents with precision"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "638ef4094bc4",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "e38e155bc46f",
+        "_type": "span",
+        "marks": [],
+        "text": "IR-200 is divided into 13 modules, many of which hands-on learning exercises and labs to ensure learners have practical experience with the skills of incident response. After completing the modules of the course, learners can then tackle the Challenge Lab, which mirrors the exact structure of the OSIR certification exam. Completion of the exam will position learners as a valuable asset to incident response teams, Security Operations Centers (SOCs), and organizations committed to strengthening their cybersecurity defenses."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "5622388eb902",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "5be4a7fb04b4",
+        "_type": "span",
+        "marks": [],
+        "text": "IR-200 is designed for Security Operations Center (SOC) analysts, IT security specialists, and any professionals aiming to transition into specialized cybersecurity roles focused on incident management. While there are no specific prerequisites for this program, a basic understanding of networking concepts and operating systems (Windows and Linux) is recommended, as well as a familiarity with fundamental cybersecurity principles."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     }
+    ],
+    "overviewSummary": "IR-200 equips learners with essential skills to manage and mitigate cyber threats by teaching the incident response lifecycle, technical analysis, communication planning, and eradication strategies, preparing them for real-world roles in SOCs and incident response teams",
+    "syllabus": {
+     "name": "IR-200_FEB-2026.pdf",
+     "url": "https://cdn.sanity.io/files/t7y0tkf4/production/648692a50fcdbde8e69d678ea9ca99b5bee36922.pdf"
+    },
+    "syllabusSummary": "The IR-200 syllabus covers the fundamentals and phases of incident response, communication planning, common attack techniques, detection and assessment, digital forensics, containment, eradication and recovery, and concludes with hands-on Challenge Labs to apply incident response skills in realistic scenarios"
+   },
+   "class": "astro-hmwiulc6"
+  }
+ ],
+ "Form": [
+  {
+   "portalId": "51524431",
+   "formId": "037676ac-6c7f-47aa-aed7-db98d9addfbd",
+   "submitText": [
+    0
+   ],
+   "region": "na1",
+   "triggerZoomInfo": false
+  }
+ ]
+}

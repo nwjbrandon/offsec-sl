@@ -1,0 +1,351 @@
+{
+ "TopItems": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MenuButton": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Wrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "MobileWrapper": [
+  {
+   "class": "astro-7ei66cn7"
+  }
+ ],
+ "Overview": [
+  {
+   "details": {
+    "modules": [
+     {
+      "body": "Master the core concepts, technologies, and best practices that form the bedrock of information security, providing a solid foundation for your pen testing journey",
+      "heading": "Introduction to Cybersecurity"
+     },
+     {
+      "body": "Craft clear, actionable reports to detail security vulnerabilities, their potential impact, and step-by-step remediation guidance",
+      "heading": "Report Writing for Penetration Testers"
+     },
+     {
+      "body": "Use advanced ethical hacking techniques and tools like Nmap and Shodan to map target systems and discover exploitable vulnerabilities",
+      "heading": "Information Gathering"
+     },
+     {
+      "body": "Use tools like Nessus and OpenVAS to identify known vulnerabilities in networks, applications, and systems to streamline your penetration testing process",
+      "heading": "Vulnerability Scanning"
+     },
+     {
+      "body": "Learn how web applications function, what their underlying technologies are, and the architectural weaknesses that create common web security attack vectors",
+      "heading": "Introduction to Web Applications"
+     },
+     {
+      "body": "Explore the techniques behind common web attacks, injection flaws, session hijacking, and the essential strategies to stop them",
+      "heading": "Common Web Application Attacks"
+     },
+     {
+      "body": "Master the art of manipulating databases through SQL injections to extract sensitive information, compromise backend systems, and escalate your privileges",
+      "heading": "SQL Injection Attacks"
+     },
+     {
+      "body": "Exploit vulnerabilities in web browsers, browser extensions, and client-side technologies to compromise user systems and gain access",
+      "heading": "Client-Side Attacks"
+     },
+     {
+      "body": "Find reliable public exploits, assess their significance, and responsibly integrate them into your security testing workflow",
+      "heading": "Locating Public Exploits"
+     },
+     {
+      "body": "Adapt and customize existing exploits, employ obfuscation techniques, and develop creative payloads to bypass defenses and successfully test target systems",
+      "heading": "Fixing Exploits"
+     },
+     {
+      "body": "Develop strategies and techniques to disguise exploits, obfuscate payloads, and evade detection by antivirus solutions to simulate real-world attacker behavior",
+      "heading": "Antivirus Evasion"
+     },
+     {
+      "body": "Uncover weak authentication practices using password cracking techniques like brute-force, dictionary attacks, and rainbow table methods to improve password security",
+      "heading": "Password Attacks"
+     },
+     {
+      "body": "Identify and exploit misconfigurations and vulnerabilities in Windows systems to gain admin-level access and more control within a network security framework",
+      "heading": "Windows Privilege Escalation"
+     },
+     {
+      "body": "Escalate your privileges and gain root-level access to fully compromised servers and critical infrastructure on Linux systems",
+      "heading": "Linux Privilege Escalation"
+     },
+     {
+      "body": "Establish covert channels, pivot through networks, evade detection, and maintain persistence during penetration tests with sophisticated tunneling protocols and techniques",
+      "heading": "Advanced Tunneling"
+     },
+     {
+      "body": "Use Metasploit’s broad capabilities for exploit development, payload generations, and post-exploitation activities to streamline your penetration testing tasks",
+      "heading": "The Metasploit Framework"
+     },
+     {
+      "body": "Understand the structure of Active Directory, learn to enumerate users, groups, trusts, and sensitive configurations using tools like BloodHound and PowerView to identify attack paths",
+      "heading": "Active Directory: Introduction and Enumeration"
+     },
+     {
+      "body": "Exploit weaknesses in Active Directory authentication mechanisms (Kerberos, NTLM, etc) to compromise credentials and gain unauthorized access",
+      "heading": "Attacking Active Directory Authentication"
+     },
+     {
+      "body": "Move laterally in Active Directory environments, expand your control, and achieve your penetration testing objectives with post-exploitation techniques and tools",
+      "heading": "Lateral Movement in Active Directory"
+     }
+    ],
+    "objectives": [
+     "Master information gathering and enumeration techniques",
+     "Conduct vulnerability scanning with Nessus and Nmap",
+     "Perform web application and client-side attacks",
+     "Execute Windows and Linux privilege escalation techniques",
+     "Implement port redirection and SSH tunneling",
+     "Analyze and attack Active Directory environments",
+     "Utilize public exploit resources and adapt them for specific scenarios",
+     "Evade antivirus detection",
+     "Generate and debug shellcode for penetration testing",
+     "Write detailed and effective pen test reports"
+    ],
+    "objectivesSummary": "The following learning objectives highlight the key skills and knowledge areas that students will develop as they progress through the PEN-200 course",
+    "overviewContent": [
+     {
+      "_key": "8a5f4a05376d",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "ddaaa0ee46eb",
+        "_type": "span",
+        "marks": [],
+        "text": "The Penetration Testing with Kali Linux (PEN-200) course is OffSec’s essential training program for aspiring penetration testers. The course teaches learners how to identify and exploit real-world vulnerabilities across computers, network security, web applications, and basic cloud environments. Emphasizing hands-on, practical learning, PEN-200 provides the core technical skills and mindset required to simulate offensive information security operations—and defend against them. It’s a critical resource for those pursuing roles such as penetration tester, security analyst, security specialist, or certified ethical hacker."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "f849278b77e2",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "58bece38d16a",
+        "_type": "span",
+        "marks": [],
+        "text": ""
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "60cad21529c3",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "7ff96eecd211",
+        "_type": "span",
+        "marks": [],
+        "text": "PEN-200 covers a wide range of topics and attack techniques, including:"
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "ceba008d47ac",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "f9d7665f5633",
+        "_type": "span",
+        "marks": [],
+        "text": "Providing an introduction to cybersecurity and an effective learning strategy to help you get started"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "7a75d928e408",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "b38d7e73b03b",
+        "_type": "span",
+        "marks": [],
+        "text": "Performing enumeration and information gathering, including vulnerability scanning and vulnerability assessment"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "50f483d969f3",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "af1c53128b0c",
+        "_type": "span",
+        "marks": [],
+        "text": "Understanding encryption and cryptography"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "0831060f28cb",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "ef539802f14c",
+        "_type": "span",
+        "marks": [],
+        "text": "Utilizing perimeter attacks in web and application security as well as client-side attacks, where we go into depth in the commonly seen vulnerabilities such as XSS, Command Injection, Directory Traversal, File Uploads, and SQL Injection. We also cover password attacks and touch on Anti-Virus Evasion"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "228a5546e90e",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "f16f08c8db58",
+        "_type": "span",
+        "marks": [],
+        "text": "Performing Windows and Linux privilege escalation and lateral movements, including pivoting and tunneling techniques"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "bc2509273b5c",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "138c339a1c40",
+        "_type": "span",
+        "marks": [],
+        "text": "Using Active Directory, attacking Active Directory authentication, and lateral movement in Active Directory"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "6b32a1262c85",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "600df62dba37",
+        "_type": "span",
+        "marks": [],
+        "text": "Enumerating and attacking AWS cloud infrastructure"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "79ac866afb41",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "7c5225186949",
+        "_type": "span",
+        "marks": [],
+        "text": "Learning how to use commonly used tools and commands in penetration testing, such as Nmap, Metasploit, Burp Suite, Hydra, Nessus, sqlmap, and Shellter"
+       }
+      ],
+      "level": 1,
+      "listItem": "bullet",
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "927e8341c0e0",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "35ab92eff72a",
+        "_type": "span",
+        "marks": [],
+        "text": "PEN-200 is organized into 20+ modules. Most modules have companion videos for the visually inclined learners. Most modules have hands-on labs to help learners practice the concept and theory taught in that module. After mastering each of the techniques and skills taught in all modules, learners can move on to the 9 challenge labs to practice a combination of skills in one lab, mimicking the real-world penetration test engagement. To help learners get ready for their OSCP+ certification exam, three challenge labs are designed to closely replicate the OSCP+ exam environment."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "76541371d4a7",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "8e7a66e8781f",
+        "_type": "span",
+        "marks": [],
+        "text": ""
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     },
+     {
+      "_key": "17b4ec21abe1",
+      "_type": "block",
+      "children": [
+       {
+        "_key": "329adf42bc12",
+        "_type": "span",
+        "marks": [],
+        "text": "PEN-200 is suitable for those wishing to embark on a professional pen testing career, or wanting to learn ethical hacking skills possessed by pen testers. Before taking this course, we do suggest having hands-on practical knowledge of Linux and Windows administration, networking, and network scripting."
+       }
+      ],
+      "markDefs": [],
+      "style": "normal"
+     }
+    ],
+    "overviewSummary": "PEN-200 is OffSec’s hands-on ethical hacking and penetration testing certification course, teaching core pentesting skills including enumeration, exploitation, and evidence gathering for proof of work. It’s designed to prepare you for the OSCP+ exam, providing you with a lifetime penetration testing certification (OSCP). It offers a strong foundation for cybersecurity professionals looking to strengthen their understanding of penetration testing methodology",
+    "syllabus": {
+     "name": "PEN-200_FEB-2026.pdf",
+     "url": "https://cdn.sanity.io/files/t7y0tkf4/production/7b2930618d2d091960bdf990c5a9ff4dc14a20a8.pdf"
+    },
+    "syllabusSummary": "The PEN-200 syllabus outlines a foundational penetration testing course designed to develop core skills through hands-on practice. It covers key techniques for attacking computers, networks, websites, and basic cloud environments, providing students with practical experience in real-world scenarios"
+   },
+   "class": "astro-hmwiulc6"
+  }
+ ],
+ "Form": [
+  {
+   "portalId": "51524431",
+   "formId": "037676ac-6c7f-47aa-aed7-db98d9addfbd",
+   "submitText": [
+    0
+   ],
+   "region": "na1",
+   "triggerZoomInfo": false
+  }
+ ]
+}
