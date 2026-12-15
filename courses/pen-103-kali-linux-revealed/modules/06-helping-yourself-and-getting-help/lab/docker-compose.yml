@@ -1,0 +1,27 @@
+# Lab environment for PEN-103 Module 06 — Helping Yourself and Getting Help.
+#
+# Brings up a single local Kali container with the documentation and logging
+# tools this module teaches. Everything runs on hardware you own; the container
+# reaches no external target.
+#
+# Kali is a ROLLING distribution, so a tag cannot pin it the way a release tag
+# would. For reproducibility, after the first pull record the exact image you
+# got with:   docker compose images   (note the DIGEST column)  and reuse that
+# digest if you need the identical environment later.
+#
+# Usage:
+#   docker compose up -d
+#   docker compose exec kali bash          # get a shell
+#   docker compose exec kali /opt/lab/setup.sh   # seed the exercises (run once)
+#   docker compose down                    # teardown
+
+services:
+  kali:
+    image: kalilinux/kali-rolling:latest
+    container_name: pen103-m06
+    hostname: kali-lab
+    # Keep the container alive so you can exec into it.
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./:/opt/lab:ro        # this lab directory, read-only, at /opt/lab
+    # No ports are published and no external network target is used.
