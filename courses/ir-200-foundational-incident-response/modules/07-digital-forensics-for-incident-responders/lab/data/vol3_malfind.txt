@@ -1,0 +1,20 @@
+Volatility 3 Framework 2.7.0   plugin: windows.malfind.Malfind
+Memory image: WS-FIN04-memory.raw   (captured 2026-11-18 09:47:30 UTC)
+
+PID    Process          Start VPN           End VPN             Tag   Protection             CommitCharge  PrivateMemory  File output
+5008   powershell.exe   0x1f3a0000          0x1f3a3fff          VadS  PAGE_EXECUTE_READWRITE  4             1              Disabled
+
+Hexdump (0x1f3a0000):
+4d 5a 90 00 03 00 00 00  04 00 00 00 ff ff 00 00   MZ..............
+b8 00 00 00 00 00 00 00  40 00 00 00 00 00 00 00   ........@.......
+e8 00 00 00 00 5b 48 83  ec 20 48 8d 0d ef ff ff   .....[H.. H.....
+
+Disassembly (0x1f3a0000):
+0x1f3a0000:  e8 00 00 00 00    call   0x1f3a0005
+0x1f3a0005:  5b                pop    rbx
+0x1f3a0006:  48 83 ec 20       sub    rsp, 0x20
+0x1f3a000a:  48 8d 0d ef ...   lea    rcx, [rip - 0x11]
+
+Note: a single PAGE_EXECUTE_READWRITE (RWX) private region with an MZ header and position-independent
+shellcode prologue inside a signed interpreter is a strong indicator of injected code / process
+injection (MITRE ATT&CK T1055). Only one process has such a region.

@@ -1,0 +1,32 @@
+RegRipper-style export - autostart (ASEP) locations from the NTUSER.DAT and SOFTWARE hives of WS-FIN04
+Examiner note: this is a text dump of the Run/RunOnce keys. Cross-check any value that points at a
+dropped script or an unusual path.
+
+------------------------------------------------------------------------------
+Software\Microsoft\Windows\CurrentVersion\Run  (SOFTWARE hive, HKLM)
+LastWrite: 2026-11-18 09:46:02Z
+  SecurityHealth        -> %windir%\system32\SecurityHealthSystray.exe
+  RtkAudUService        -> "C:\Windows\System32\RtkAudUService64.exe" -background
+  WindowsTelemetrySvc   -> mshta.exe "C:\ProgramData\update.hta"
+
+------------------------------------------------------------------------------
+Software\Microsoft\Windows\CurrentVersion\Run  (NTUSER.DAT, HKCU\j.reyes)
+LastWrite: 2026-11-15 07:58:10Z
+  OneDrive              -> "C:\Users\j.reyes\AppData\Local\Microsoft\OneDrive\OneDrive.exe" /background
+  Teams                 -> "C:\Users\j.reyes\AppData\Local\Microsoft\Teams\Update.exe" --processStart
+
+------------------------------------------------------------------------------
+Software\Microsoft\Windows\CurrentVersion\RunOnce  (SOFTWARE hive, HKLM)
+LastWrite: 2026-09-02 12:00:00Z
+  (no values)
+
+------------------------------------------------------------------------------
+System\CurrentControlSet\Services  (persistence service review)
+  - no services created on 2026-11-18
+
+------------------------------------------------------------------------------
+Scheduled Tasks (from \Windows\System32\Tasks review - summary)
+  \Microsoft\Windows\UpdateOrchestrator\...      (legitimate)
+  \NorthwindDocSync                              Created 2026-11-18 09:46:40Z
+        Action: powershell.exe -nop -w hidden -File C:\ProgramData\collect.ps1
+        Trigger: at logon, repeat every 00:01:00

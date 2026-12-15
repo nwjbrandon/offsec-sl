@@ -1,0 +1,41 @@
+{
+  "_comment": "Fill in each block as you work the matching exercise. Delete the ??? placeholders. Partial submissions are fine - the grader scores whatever you send. Ordering candidates and accepted tokens are in GET /reference. Hashes and timestamps are case-insensitive; separators in hashes/timestamps are ignored.",
+
+  "order_of_volatility": {
+    "order": ["???", "???", "???", "???", "???"]
+  },
+
+  "integrity": {
+    "sha256": "???",
+    "md5": "???",
+    "verified": false
+  },
+
+  "disk_recovery": {
+    "recovered_key": "???",
+    "exfil_destination": "???"
+  },
+
+  "timeline": {
+    "dropper_filename": "???",
+    "dropper_written_utc": "???"
+  },
+
+  "triage": {
+    "persistence_value_name": "???",
+    "dropper_filename": "???",
+    "download_domain": "???"
+  },
+
+  "memory": {
+    "malicious_process": "???",
+    "pid": 0,
+    "parent_process": "???",
+    "c2_endpoint": "???"
+  },
+
+  "capstone": {
+    "timeline_order": ["???", "???", "???", "???", "???", "???"],
+    "campaign_classification": "???"
+  }
+}

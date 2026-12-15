@@ -1,0 +1,19 @@
+Volatility 3 Framework 2.7.0   plugin: windows.pslist.PsList
+Memory image: WS-FIN04-memory.raw   (captured 2026-11-18 09:47:30 UTC)
+
+PID    PPID   ImageFileName    Offset(V)           Threads  Handles  SessionId  Wow64  CreateTime                    ExitTime
+4      0      System           0x8e0a3c05d040      142      -        N/A        False  2026-11-18 07:58:01.000000    N/A
+88     4      Registry         0x8e0a3c0a1080      4        -        N/A        False  2026-11-18 07:58:00.000000    N/A
+312    4      smss.exe         0x8e0a3d2b2340      2        -        N/A        False  2026-11-18 07:58:02.000000    N/A
+420    412    csrss.exe        0x8e0a3e110080      11       -        0          False  2026-11-18 07:58:04.000000    N/A
+508    500    wininit.exe      0x8e0a3e2c1080      1        -        0          False  2026-11-18 07:58:04.000000    N/A
+612    508    services.exe     0x8e0a3e3f5080      8        -        0          False  2026-11-18 07:58:05.000000    N/A
+712    508    lsass.exe        0x8e0a3e401080      9        -        0          False  2026-11-18 07:58:05.000000    N/A
+980    612    svchost.exe      0x8e0a3e6a2080      14       -        0          False  2026-11-18 07:58:06.000000    N/A
+1240   612    svchost.exe      0x8e0a3e9b1080      22       -        0          False  2026-11-18 07:58:06.000000    N/A
+3300   3280   userinit.exe     0x8e0a40112080      0        -        1          False  2026-11-18 09:30:12.000000    2026-11-18 09:30:40.000000
+3344   3300   explorer.exe     0x8e0a40220080      58       -        1          False  2026-11-18 09:30:13.000000    N/A
+2104   3344   chrome.exe       0x8e0a41007080      31       -        1          False  2026-11-18 09:35:00.000000    N/A
+4120   3344   mshta.exe        0x8e0a41551080      6        -        1          False  2026-11-18 09:42:31.000000    N/A
+5008   4120   powershell.exe   0x8e0a41880080      12       -        1          False  2026-11-18 09:42:35.000000    N/A
+5112   5008   rundll32.exe     0x8e0a41990080      5        -        1          False  2026-11-18 09:45:10.000000    N/A

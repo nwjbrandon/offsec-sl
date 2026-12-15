@@ -1,0 +1,21 @@
+{
+  "case_id": "NW-IR-2026-1118",
+  "exhibit_id": "EXH-02",
+  "description": "USB mass-storage device (NWUSB) recovered from WS-FIN04, Northwind Trading Finance dept.",
+  "acquired_by": "A. Osei, Forensic Analyst",
+  "acquired_at_utc": "2026-11-18T18:40:00Z",
+  "acquisition_tool": "dc3dd 7.2.646 (write-blocked source, raw dd image)",
+  "image_file": "evidence.img",
+  "image_format": "raw/dd",
+  "image_size_bytes": 16777216,
+  "hashes_at_acquisition": {
+    "md5": "18c8274901ee2a5f62999a3c80c0f39c",
+    "sha256": "0b2c31e9555692e616ca6b6d66c2eb1db83ed57ecbbd999bcffbddf55654c1b6"
+  },
+  "custody_log": [
+    {"utc": "2026-11-18T18:40:00Z", "actor": "A. Osei", "action": "Imaged source device behind hardware write blocker; computed acquisition hashes."},
+    {"utc": "2026-11-18T19:05:00Z", "actor": "A. Osei", "action": "Sealed source in evidence bag ESB-4471; logged into evidence locker."},
+    {"utc": "2026-11-19T09:12:00Z", "actor": "You (examiner)", "action": "Received working copy evidence.img for analysis. VERIFY HASHES BEFORE PROCEEDING."}
+  ],
+  "note": "A working copy must hash-match the acquisition record before any analysis. If it does not, the copy is not admissible - stop and re-acquire."
+}

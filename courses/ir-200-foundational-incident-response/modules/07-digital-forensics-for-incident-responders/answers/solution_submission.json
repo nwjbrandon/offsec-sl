@@ -1,0 +1,39 @@
+{
+  "order_of_volatility": {
+    "order": ["cpu_cache_registers", "ram_and_process_table", "temporary_files", "disk", "archival_backups"]
+  },
+
+  "integrity": {
+    "sha256": "0b2c31e9555692e616ca6b6d66c2eb1db83ed57ecbbd999bcffbddf55654c1b6",
+    "md5": "18c8274901ee2a5f62999a3c80c0f39c",
+    "verified": true
+  },
+
+  "disk_recovery": {
+    "recovered_key": "NW-4417-Q4",
+    "exfil_destination": "sync.filevault.example"
+  },
+
+  "timeline": {
+    "dropper_filename": "update.hta",
+    "dropper_written_utc": "2026-11-18 09:42:16"
+  },
+
+  "triage": {
+    "persistence_value_name": "WindowsTelemetrySvc",
+    "dropper_filename": "update.hta",
+    "download_domain": "files.nw-invoices.example"
+  },
+
+  "memory": {
+    "malicious_process": "powershell.exe",
+    "pid": 5008,
+    "parent_process": "mshta.exe",
+    "c2_endpoint": "203.0.113.47:443"
+  },
+
+  "capstone": {
+    "timeline_order": ["browser_download", "dropper_written", "hta_executed", "lsass_dumped", "archive_staged", "exfil_note_deleted"],
+    "campaign_classification": "targeted"
+  }
+}

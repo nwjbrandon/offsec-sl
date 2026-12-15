@@ -1,0 +1,12 @@
+services:
+  forensics:
+    build: .
+    image: ir200-m07-forensics:1.0.0
+    container_name: ir200-m07-forensics
+    ports:
+      - "8670:5000"
+    volumes:
+      # Evidence + artifacts mounted read-only: the grader serves the text files,
+      # and you run The Sleuth Kit against /data/evidence.img from inside the container.
+      - ./data:/data:ro
+    restart: unless-stopped

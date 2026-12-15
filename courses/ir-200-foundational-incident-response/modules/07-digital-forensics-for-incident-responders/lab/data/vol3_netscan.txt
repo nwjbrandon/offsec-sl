@@ -1,0 +1,11 @@
+Volatility 3 Framework 2.7.0   plugin: windows.netscan.NetScan
+Memory image: WS-FIN04-memory.raw   (captured 2026-11-18 09:47:30 UTC)
+Host WS-FIN04 primary NIC: 10.20.14.37
+
+Offset(V)        Proto  LocalAddr        LocalPort  ForeignAddr       ForeignPort  State        PID    Owner
+0x8e0a3f1120a0   TCPv4  10.20.14.37      49701      142.250.72.14     443          ESTABLISHED  2104   chrome.exe
+0x8e0a3f1340a0   TCPv4  10.20.14.37      49722      52.112.120.32     443          ESTABLISHED  1240   svchost.exe
+0x8e0a3f1551a0   UDPv4  10.20.14.37      53891      *                 *            -            980    svchost.exe
+0x8e0a3f1990a0   TCPv4  10.20.14.37      49774      203.0.113.47      443          ESTABLISHED  5008   powershell.exe
+0x8e0a3f1aa1a0   TCPv4  10.20.14.37      49781      203.0.113.47      443          CLOSE_WAIT   5008   powershell.exe
+0x8e0a3f1bb2a0   TCPv4  10.20.14.37      49790      10.20.10.21       3389         ESTABLISHED  3344   explorer.exe

@@ -1,0 +1,52 @@
+{
+  "_comment": "Accepted answer tokens and ordering candidates for the grader. Values are case-insensitive; spaces fold to underscores. Timestamps are UTC.",
+
+  "order_of_volatility_candidates": [
+    "archival_backups",
+    "disk",
+    "ram_and_process_table",
+    "cpu_cache_registers",
+    "temporary_files"
+  ],
+  "order_of_volatility_hint": "Rank the five candidates MOST volatile (index 0) to LEAST volatile, per RFC 3227.",
+
+  "timeline_event_candidates": [
+    "archive_staged",
+    "exfil_note_deleted",
+    "browser_download",
+    "hta_executed",
+    "dropper_written",
+    "lsass_dumped"
+  ],
+  "timeline_event_meanings": {
+    "browser_download": "update.hta downloaded via Chrome (browser_history.csv)",
+    "dropper_written": "UPDATE.HTA written to the USB drive (evidence.img, fls/mactime)",
+    "hta_executed": "mshta.exe/powershell.exe first executed (prefetch.csv, pslist, 4688)",
+    "lsass_dumped": "rundll32 comsvcs.dll MiniDump of lsass (cmdline, prefetch, 4688)",
+    "archive_staged": "Q4ARCH.ZIP created by Compress-Archive (evidence.img + PowerShell 4104)",
+    "exfil_note_deleted": "EXFILNOTE.TXT written then deleted from the USB drive (evidence.img)"
+  },
+
+  "mitre_reference": {
+    "T1566.001": "Phishing: Spearphishing Attachment",
+    "T1055": "Process Injection",
+    "T1003.001": "OS Credential Dumping: LSASS Memory",
+    "T1547.001": "Boot or Logon Autostart Execution: Registry Run Keys",
+    "T1053.005": "Scheduled Task/Job: Scheduled Task",
+    "T1071.001": "Application Layer Protocol: Web Protocols",
+    "T1567.002": "Exfiltration Over Web Service: Exfiltration to Cloud Storage"
+  },
+
+  "artifacts": {
+    "evidence.img": "raw/dd image of the NWUSB USB drive (FAT16) - analyze with The Sleuth Kit",
+    "chain_of_custody.json": "acquisition record incl. expected md5/sha256",
+    "prefetch.csv": "PECmd-style Windows Prefetch export (execution evidence)",
+    "registry_run_keys.txt": "RegRipper-style autostart (Run key / scheduled task) export",
+    "security_events.jsonl": "parsed Windows Security + PowerShell event log",
+    "browser_history.csv": "Chrome history/downloads export",
+    "vol3_pslist.txt": "Volatility 3 windows.pslist",
+    "vol3_netscan.txt": "Volatility 3 windows.netscan",
+    "vol3_cmdline.txt": "Volatility 3 windows.cmdline",
+    "vol3_malfind.txt": "Volatility 3 windows.malfind"
+  }
+}

@@ -1,0 +1,6 @@
+VisitTimeUtc,User,Browser,Url,Title,VisitType,BytesDownloaded,DownloadTargetPath
+2026-11-18T09:35:02Z,j.reyes,Chrome,https://mail.northwind.example/owa/,Northwind Mail,link,,
+2026-11-18T09:39:41Z,j.reyes,Chrome,https://files.nw-invoices.example/invoice/q4,Vendor Portal - Q4 Invoice,typed,,
+2026-11-18T09:40:52Z,j.reyes,Chrome,https://files.nw-invoices.example/invoice/update.hta,,download,4096,C:\Users\j.reyes\Downloads\update.hta
+2026-11-18T09:41:10Z,j.reyes,Chrome,https://www.bing.com/search?q=how+to+open+hta+file,how to open hta file - Search,typed,,
+2026-11-18T10:02:33Z,j.reyes,Chrome,https://intranet.northwind.example/finance/q4,Finance Q4 Close,link,,
