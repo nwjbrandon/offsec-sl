@@ -1,0 +1,11 @@
+{"id":"w-001","time":"2026-12-09T09:01:12Z","host":"WKSTN-07","event_id":4624,"logon_type":2,"target_user":"CORP\\jmartin","source_ip":"-","auth_package":"Negotiate"}
+{"id":"w-002","time":"2026-12-09T13:58:40Z","host":"SRV-DC01","event_id":4768,"target_user":"CORP\\jmartin","ticket_encryption_type":"0x12","source_ip":"10.0.12.37"}
+{"id":"w-003","time":"2026-12-09T14:07:10Z","host":"SRV-DC01","event_id":4769,"target_user":"CORP\\jmartin","service_name":"MSSQLSvc/sql01.corp.local:1433","ticket_encryption_type":"0x17","source_ip":"10.0.12.37"}
+{"id":"w-004","time":"2026-12-09T14:12:13Z","host":"SRV-FILE01","event_id":4624,"logon_type":3,"target_user":"CORP\\svc_fileadmin","source_ip":"10.0.12.37","auth_package":"NTLM"}
+{"id":"w-005","time":"2026-12-09T14:12:14Z","host":"SRV-FILE01","event_id":4672,"target_user":"CORP\\svc_fileadmin","privileges":"SeDebugPrivilege,SeTcbPrivilege"}
+{"id":"w-006","time":"2026-12-09T14:12:40Z","host":"SRV-FILE01","event_id":5140,"target_user":"CORP\\svc_fileadmin","share_name":"\\\\*\\ADMIN$","source_ip":"10.0.12.37"}
+{"id":"w-007","time":"2026-12-09T14:14:05Z","host":"SRV-FILE01","event_id":5140,"target_user":"CORP\\svc_fileadmin","share_name":"\\\\*\\Finance","source_ip":"10.0.12.37"}
+{"id":"w-008","time":"2026-12-09T08:40:02Z","host":"WKSTN-05","event_id":4625,"logon_type":2,"target_user":"CORP\\rlee","source_ip":"-","status":"0xC000006A"}
+{"id":"w-009","time":"2026-12-09T08:41:11Z","host":"WKSTN-05","event_id":4624,"logon_type":2,"target_user":"CORP\\rlee","source_ip":"-","auth_package":"Negotiate"}
+{"id":"w-010","time":"2026-12-09T02:00:03Z","host":"SRV-FILE01","event_id":4624,"logon_type":3,"target_user":"CORP\\svc_backup","source_ip":"10.0.20.40","auth_package":"Kerberos"}
+{"id":"w-011","time":"2026-12-09T10:05:33Z","host":"SRV-DC01","event_id":4769,"target_user":"CORP\\svc_backup","service_name":"cifs/srv-file01.corp.local","ticket_encryption_type":"0x12","source_ip":"10.0.20.40"}

@@ -1,0 +1,3 @@
+2026-12-09T08:30:01Z JUMP01 sshd[2211]: Accepted publickey for devops from 10.0.12.90 port 51522 ssh2: ED25519 SHA256:aa11
+2026-12-09T11:00:05Z JUMP01 sshd[3140]: Connection closed by authenticating user root 10.0.5.9 port 40122 [preauth]
+2026-12-09T14:40:00Z JUMP01 sshd[4501]: Accepted publickey for devops from 10.0.12.90 port 51890 ssh2: ED25519 SHA256:aa11

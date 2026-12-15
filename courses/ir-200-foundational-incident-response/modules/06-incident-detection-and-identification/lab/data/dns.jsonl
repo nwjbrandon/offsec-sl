@@ -1,0 +1,5 @@
+{"id":"d-001","time":"2026-12-09T14:02:20Z","host":"WKSTN-07","query":"cdn-sync-update.net","answer":"198.51.100.23"}
+{"id":"d-002","time":"2026-12-09T14:02:18Z","host":"WKSTN-07","query":"teams.microsoft.com","answer":"52.113.194.132"}
+{"id":"d-003","time":"2026-12-09T09:02:00Z","host":"WKSTN-07","query":"outlook.office365.com","answer":"52.96.7.242"}
+{"id":"d-004","time":"2026-12-09T14:31:00Z","host":"WKSTN-12","query":"update.code.visualstudio.com","answer":"13.107.42.16"}
+{"id":"d-005","time":"2026-12-09T02:00:01Z","host":"BACKUP01","query":"repo01.corp.local","answer":"10.0.20.40"}

@@ -1,0 +1,8 @@
+{"id":"n-001","time":"2026-12-09T14:02:21Z","src":"10.0.12.37","src_host":"WKSTN-07","dst":"198.51.100.23","dst_port":443,"proto":"tcp","bytes_out":1840,"bytes_in":920}
+{"id":"n-002","time":"2026-12-09T14:12:21Z","src":"10.0.12.37","src_host":"WKSTN-07","dst":"198.51.100.23","dst_port":443,"proto":"tcp","bytes_out":1760,"bytes_in":880}
+{"id":"n-003","time":"2026-12-09T14:22:21Z","src":"10.0.12.37","src_host":"WKSTN-07","dst":"198.51.100.23","dst_port":443,"proto":"tcp","bytes_out":1810,"bytes_in":905}
+{"id":"n-004","time":"2026-12-09T14:35:12Z","src":"10.0.12.37","src_host":"WKSTN-07","dst":"198.51.100.23","dst_port":443,"proto":"tcp","bytes_out":2411724800,"bytes_in":41200}
+{"id":"n-005","time":"2026-12-09T13:00:00Z","src":"10.0.12.55","src_host":"WKSTN-12","dst":"13.107.42.16","dst_port":443,"proto":"tcp","bytes_out":912000,"bytes_in":820440000}
+{"id":"n-006","time":"2026-12-09T02:05:00Z","src":"10.0.20.40","src_host":"BACKUP01","dst":"10.0.20.41","dst_port":445,"proto":"tcp","bytes_out":9120000000,"bytes_in":128000}
+{"id":"n-007","time":"2026-12-09T11:00:00Z","src":"10.0.5.9","src_host":"SCAN01","dst":"10.0.12.37","dst_port":445,"proto":"tcp","bytes_out":4200,"bytes_in":3100}
+{"id":"n-008","time":"2026-12-09T11:00:02Z","src":"10.0.5.9","src_host":"SCAN01","dst":"10.0.20.15","dst_port":445,"proto":"tcp","bytes_out":4100,"bytes_in":3050}

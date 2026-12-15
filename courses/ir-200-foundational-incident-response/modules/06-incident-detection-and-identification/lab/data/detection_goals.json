@@ -1,0 +1,11 @@
+{
+  "_comment": "Exercise 1 worklist. Map each detection goal to the ONE log source that natively carries the field you would key on. Choices: sysmon | windows_security | dns | network_conn | auth",
+  "goals": {
+    "g1": "Detect a process creating a child process, with the full command line and the parent image (e.g. an Office app spawning PowerShell).",
+    "g2": "Detect an account logon to a Windows host, including the logon type (interactive vs network) and the source IP.",
+    "g3": "Detect access to a Windows network share such as ADMIN$ or a Finance share.",
+    "g4": "Detect which domain name a host resolved and the IP it resolved to.",
+    "g5": "Measure the number of bytes a host sent to an external IP address (to size a possible exfiltration).",
+    "g6": "Detect SSH authentication to a Linux jump host."
+  }
+}

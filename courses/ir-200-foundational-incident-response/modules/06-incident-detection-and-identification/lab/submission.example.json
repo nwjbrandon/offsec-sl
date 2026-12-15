@@ -1,0 +1,69 @@
+{
+  "_howto": "Copy to submission.json and fill in as you work. Read GET /goals and GET /alerts, and the raw telemetry in data/*.jsonl and data/auth.log (or GET /logs/<name>). POST to http://localhost:8660/grade. Partial submissions are scored.",
+
+  "_log_source_choices": "sysmon | windows_security | dns | network_conn | auth",
+  "log_sources": {
+    "g1": "",
+    "g2": "",
+    "g3": "",
+    "g4": "",
+    "g5": "",
+    "g6": ""
+  },
+
+  "_detections_howto": "For each detection, list the event id(s) your query matches (order does not matter). Event ids look like s-002 (sysmon) or w-003 (windows_security).",
+  "detections": {
+    "det_office_spawns_encoded_ps": [],
+    "det_lsass_dump": [],
+    "det_kerberoast_rc4": []
+  },
+
+  "_triage_choices": "true_positive | false_positive",
+  "triage": {
+    "a-001": "",
+    "a-002": "",
+    "a-003": "",
+    "a-004": "",
+    "a-005": "",
+    "a-006": "",
+    "a-007": "",
+    "a-008": "",
+    "a-009": "",
+    "a-010": ""
+  },
+
+  "_sigma_howto": "Fill the key fields of a Sigma-style rule that detects an Office application spawning encoded PowerShell. These map onto a real Sigma rule's logsource/detection/level blocks.",
+  "sigma_rule": {
+    "logsource": {
+      "product": "",
+      "category": ""
+    },
+    "detection": {
+      "parent_image_endswith": [],
+      "child_image_endswith": "",
+      "commandline_contains": "",
+      "condition": "parent and child and cmd"
+    },
+    "level": ""
+  },
+
+  "_attack_chain_choices": "T1566 | T1059.001 | T1071 | T1547.001 | T1003.001 | T1021.002 | T1041",
+  "scope": {
+    "declare": false,
+    "compromised_hosts": [],
+    "patient_zero": "",
+    "c2_domain": "",
+    "c2_ip": "",
+    "lateral_movement_account": "",
+    "initial_access_user": "",
+    "attack_chain": {
+      "initial_access": "",
+      "execution": "",
+      "command_and_control": "",
+      "persistence": "",
+      "credential_access": "",
+      "lateral_movement": "",
+      "exfiltration": ""
+    }
+  }
+}

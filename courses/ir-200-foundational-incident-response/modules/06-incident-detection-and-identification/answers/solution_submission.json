@@ -1,0 +1,58 @@
+{
+  "log_sources": {
+    "g1": "sysmon",
+    "g2": "windows_security",
+    "g3": "windows_security",
+    "g4": "dns",
+    "g5": "network_conn",
+    "g6": "auth"
+  },
+  "detections": {
+    "det_office_spawns_encoded_ps": ["s-002"],
+    "det_lsass_dump": ["s-008"],
+    "det_kerberoast_rc4": ["w-003"]
+  },
+  "triage": {
+    "a-001": "true_positive",
+    "a-002": "false_positive",
+    "a-003": "true_positive",
+    "a-004": "true_positive",
+    "a-005": "true_positive",
+    "a-006": "false_positive",
+    "a-007": "false_positive",
+    "a-008": "false_positive",
+    "a-009": "true_positive",
+    "a-010": "false_positive"
+  },
+  "sigma_rule": {
+    "logsource": {
+      "product": "windows",
+      "category": "process_creation"
+    },
+    "detection": {
+      "parent_image_endswith": ["winword.exe", "excel.exe", "powerpnt.exe"],
+      "child_image_endswith": "powershell.exe",
+      "commandline_contains": "-enc",
+      "condition": "parent and child and cmd"
+    },
+    "level": "high"
+  },
+  "scope": {
+    "declare": true,
+    "compromised_hosts": ["WKSTN-07", "SRV-FILE01"],
+    "patient_zero": "WKSTN-07",
+    "c2_domain": "cdn-sync-update.net",
+    "c2_ip": "198.51.100.23",
+    "lateral_movement_account": "CORP\\svc_fileadmin",
+    "initial_access_user": "CORP\\jmartin",
+    "attack_chain": {
+      "initial_access": "T1566",
+      "execution": "T1059.001",
+      "command_and_control": "T1071",
+      "persistence": "T1547.001",
+      "credential_access": "T1003.001",
+      "lateral_movement": "T1021.002",
+      "exfiltration": "T1041"
+    }
+  }
+}

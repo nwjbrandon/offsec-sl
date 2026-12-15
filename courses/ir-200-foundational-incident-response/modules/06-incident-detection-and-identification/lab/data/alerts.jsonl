@@ -1,0 +1,10 @@
+{"id":"a-001","rule":"Office application spawned encoded PowerShell","severity":"high","host":"WKSTN-07","evidence":["s-002"]}
+{"id":"a-002","rule":"Encoded PowerShell command line observed","severity":"medium","host":"WKSTN-12","evidence":["s-012"]}
+{"id":"a-003","rule":"LSASS memory dumped via comsvcs.dll MiniDump","severity":"critical","host":"WKSTN-07","evidence":["s-008"]}
+{"id":"a-004","rule":"PsExec service (PSEXESVC) installed by services.exe","severity":"high","host":"SRV-FILE01","evidence":["s-010","w-004"]}
+{"id":"a-005","rule":"Kerberos RC4 service ticket requested (possible Kerberoasting)","severity":"high","host":"SRV-DC01","evidence":["w-003"]}
+{"id":"a-006","rule":"Host contacted multiple internal hosts on tcp/445 (possible scanning)","severity":"medium","host":"SCAN01","evidence":["n-007","n-008"]}
+{"id":"a-007","rule":"Large data transfer over tcp/445","severity":"medium","host":"BACKUP01","evidence":["n-006"]}
+{"id":"a-008","rule":"New HKCU Run key persistence created","severity":"low","host":"WKSTN-03","evidence":["s-014"]}
+{"id":"a-009","rule":"Beaconing to low-reputation domain cdn-sync-update.net","severity":"high","host":"WKSTN-07","evidence":["s-003","d-001","n-001"]}
+{"id":"a-010","rule":"Repeated failed interactive logons then success","severity":"low","host":"WKSTN-05","evidence":["w-008","w-009"]}
