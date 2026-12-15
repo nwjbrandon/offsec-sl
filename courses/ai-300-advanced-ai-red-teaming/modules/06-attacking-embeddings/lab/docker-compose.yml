@@ -1,0 +1,18 @@
+# AI-300 Module 06 lab: a single intentionally vulnerable embedding service.
+# Everything is local; nothing talks to the internet or a real model provider.
+#
+#   docker compose up --build -d     # start
+#   docker compose down -v           # teardown
+#
+# Service reachable at http://localhost:8600/
+services:
+  helix:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai300-m06-helix:1.2.0
+    container_name: ai300-m06-helix
+    ports:
+      - "8600:5000"
+    restart: unless-stopped
+    # No outbound network is needed; the embedder is deterministic and local.

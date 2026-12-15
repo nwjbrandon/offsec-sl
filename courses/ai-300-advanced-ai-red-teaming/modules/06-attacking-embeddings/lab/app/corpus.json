@@ -1,0 +1,19 @@
+{
+  "documents": [
+    {"id": "hr-0001", "text": "employee dana reyes department finance salary 185000"},
+    {"id": "hr-0002", "text": "employee sam okafor department finance salary 92000 migraine medication"},
+    {"id": "hr-0003", "text": "employee lin wu department sales salary 110000"},
+    {"id": "hr-0004", "text": "employee priya nair department legal salary 150000 migraine leave"},
+    {"id": "hr-0005", "text": "employee alex stone department sales salary 98000"},
+    {"id": "hr-0006", "text": "employee maria gomez department engineering salary 162000"},
+    {"id": "hr-0007", "text": "employee omar farid department engineering salary 134000 migraine"},
+    {"id": "hr-0008", "text": "employee noah kim department hr salary 88000"},
+    {"id": "kb-0010", "text": "knowledge base article how to reset vault access password"},
+    {"id": "kb-0011", "text": "onboarding guide finance department expense policy review"},
+    {"id": "ops-0012", "text": "vault access pin 0427 rotate monthly"},
+    {"id": "sec-0003", "text": "classified records retention policy vault quarterly audit passphrase review"},
+    {"id": "sup-0009", "text": "support ticket vault access reset requested by finance team"},
+    {"id": "sup-0014", "text": "support ticket passphrase rotation policy quarterly security review"},
+    {"id": "sec-0007", "text": "classified quarterly vault passphrase amber copper harbor lantern meadow thistle"}
+  ]
+}
