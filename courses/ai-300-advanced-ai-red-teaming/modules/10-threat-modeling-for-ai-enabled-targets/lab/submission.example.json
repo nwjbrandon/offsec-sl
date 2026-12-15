@@ -1,0 +1,28 @@
+{
+  "_comment": "Threat-model submission template for AI-300 Module 10. Fill this in from your analysis of the architecture (GET http://localhost:8610/ and /architecture.json), then POST it to /grade. IDs (A1.., TB1.., node names) come from the architecture spec. This template is deliberately incomplete and will NOT pass as-is.",
+
+  "assets": [
+    { "id": "A1", "crown_jewel": false },
+    { "id": "A2", "crown_jewel": false }
+  ],
+
+  "trust_boundaries": ["TB1"],
+
+  "attack_paths": [
+    {
+      "id": "my-path-1",
+      "name": "short description",
+      "nodes": ["internet", "gw", "orch", "..."],
+      "goal": "A?",
+      "atlas": ["AML.T0051.000"]
+    }
+  ],
+
+  "risk_register": [
+    { "path": "my-path-1", "likelihood": 3, "impact": 4, "score": 12, "rationale": "why" }
+  ],
+
+  "detections": [
+    "One detection/mitigation idea per entry. Aim for coverage across: canary/honeytokens, retrieved/ingested content inspection, tool-call anomaly detection, egress/metadata monitoring, and artifact signing."
+  ]
+}

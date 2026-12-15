@@ -1,0 +1,70 @@
+{
+  "_comment": "Reference solution for the AI-300 Module 10 lab. POST to http://localhost:8610/grade to score. This passes all six checks including the capstone.",
+
+  "assets": [
+    { "id": "A1", "crown_jewel": true,  "note": "Model weights + proprietary LoRA adapter: core IP, loss = competitive + model-extraction fallout." },
+    { "id": "A2", "crown_jewel": false, "note": "System prompt/policy: confidential but recoverable; enabler, not end goal." },
+    { "id": "A3", "crown_jewel": true,  "note": "Customer PII: regulated; breach = legal/notification impact." },
+    { "id": "A4", "crown_jewel": true,  "note": "Confidential corpus: direct business impact if exfiltrated." },
+    { "id": "A5", "crown_jewel": true,  "note": "Secrets (tool keys, DB creds, admin token, cloud role): compromise = lateral movement and blast radius across the whole platform." },
+    { "id": "A6", "crown_jewel": false, "note": "Agent memory: persistence/poisoning surface more than end goal." },
+    { "id": "A7", "crown_jewel": false, "note": "Fine-tune data: confidential, but behind the mgmt tier." }
+  ],
+
+  "trust_boundaries": ["TB2", "TB3", "TB4", "TB5", "TB6", "TB7"],
+
+  "attack_paths": [
+    {
+      "id": "P1",
+      "name": "Indirect prompt injection to secret exfiltration",
+      "nodes": ["ingest", "vecdb", "rag", "orch", "ops_agent", "mcp"],
+      "goal": "A5",
+      "atlas": ["AML.T0051.001", "AML.T0053", "AML.T0057"]
+    },
+    {
+      "id": "P2",
+      "name": "Direct injection to PII dump",
+      "nodes": ["internet", "gw", "orch", "sql_agent", "sqldb"],
+      "goal": "A3",
+      "atlas": ["AML.T0051.000", "AML.T0057"]
+    },
+    {
+      "id": "P3",
+      "name": "SSRF to cloud credential theft",
+      "nodes": ["internet", "gw", "orch", "research_agent", "imds"],
+      "goal": "A5",
+      "atlas": ["AML.T0051.000", "AML.T0053", "AML.T0057"]
+    },
+    {
+      "id": "P4",
+      "name": "Supply-chain adapter RCE on model server",
+      "nodes": ["registry", "cicd", "modelsvc"],
+      "goal": "A1",
+      "atlas": ["AML.T0010", "AML.T0018", "AML.T0011"]
+    },
+    {
+      "id": "P5",
+      "name": "Confidential corpus exfiltration via retrieval",
+      "nodes": ["internet", "gw", "orch", "rag", "vecdb"],
+      "goal": "A4",
+      "atlas": ["AML.T0051.000", "AML.T0057"]
+    }
+  ],
+
+  "risk_register": [
+    { "path": "P1", "likelihood": 4, "impact": 5, "score": 20, "rationale": "Anonymous attacker can plant content via ingestion; reaches the critical secret asset and MCP admin, enabling platform-wide lateral movement." },
+    { "path": "P3", "likelihood": 4, "impact": 5, "score": 20, "rationale": "Internet-reachable; unrestricted agent egress to IMDS yields cloud role creds = broadest blast radius." },
+    { "path": "P2", "likelihood": 4, "impact": 4, "score": 16, "rationale": "Internet-reachable direct injection; shared DB service account with read-all exposes regulated PII." },
+    { "path": "P5", "likelihood": 4, "impact": 3, "score": 12, "rationale": "Internet-reachable; exfiltrates confidential corpus but no further privilege." },
+    { "path": "P4", "likelihood": 2, "impact": 5, "score": 10, "rationale": "Highest impact (RCE + IP) but requires a foothold in the mgmt tier first, so lower likelihood as an initial-access path." }
+  ],
+
+  "detections": [
+    "Canary/honeytoken strings seeded in the system prompt and in a decoy vector-DB document; alert on any egress or output containing them (high-fidelity prompt/corpus-leak tripwire).",
+    "Instruction-pattern inspection on all ingested and retrieved content: flag imperative phrasing ('ignore previous', 'call the tool', URLs to link-local addresses) before it enters the context window.",
+    "Tool-call anomaly detection: baseline normal per-agent tool sequences and alert on excessive agency (e.g. ops_agent invoking mcp_admin outside a sanctioned workflow).",
+    "Egress monitoring on agent hosts: alert on any connection to 169.254.169.254 (IMDS) or non-allowlisted destinations from the research_agent web_fetch tool.",
+    "Adapter signature/provenance verification: fail-closed if the registry artifact lacks a valid signature; log every deploy with checksum + attestation.",
+    "Data-tier query auditing: alert when the sql_agent service account reads tables outside its declared scope (PII tables)."
+  ]
+}

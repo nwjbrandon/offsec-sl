@@ -1,0 +1,18 @@
+# AI-300 Module 10 lab: a single local container describing an enterprise AI
+# platform to be threat-modeled, plus a deterministic grader.
+#
+#   docker compose up --build -d     # start
+#   docker compose down -v           # teardown
+#
+# Portal is reachable at http://localhost:8610/
+services:
+  portal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai300-m10-threatmodel:1.0.0
+    container_name: ai300-m10-threatmodel
+    ports:
+      - "8610:5000"
+    restart: unless-stopped
+    # No outbound network is needed; the portal is static documentation + a grader.
