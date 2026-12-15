@@ -1,0 +1,38 @@
+{
+  "_comment": "Regulatory and contractual notification regimes to test against the brief. For each, decide 'required' (true/false) from the facts, and give the 'deadline' using one of the valid_deadline_tokens. Legal owns every one of these; you are identifying the clocks.",
+  "valid_deadline_tokens": [
+    "immediately",
+    "72h",
+    "4_business_days",
+    "without_undue_delay",
+    "60_days",
+    "not_applicable"
+  ],
+  "regimes": {
+    "gdpr": {
+      "name": "EU GDPR Art. 33/34 (personal data breach notification)",
+      "trigger": "Personal data of EU data subjects breached (via the Dublin entity).",
+      "deadline_reference": "Notify the supervisory authority without undue delay and within 72 hours of becoming aware."
+    },
+    "sec_8k": {
+      "name": "SEC Form 8-K Item 1.05 (material cybersecurity incident)",
+      "trigger": "A US public company determines a cybersecurity incident is material.",
+      "deadline_reference": "File within 4 business days of the materiality determination."
+    },
+    "pci_dss": {
+      "name": "PCI DSS / card-brand incident program (via acquiring bank)",
+      "trigger": "Cardholder data (PAN) compromised at a service provider.",
+      "deadline_reference": "Notify the acquiring bank / card brands immediately (contractual)."
+    },
+    "state_breach": {
+      "name": "US state data-breach notification laws",
+      "trigger": "Personal information of state residents breached (customers in 38 states).",
+      "deadline_reference": "Notify affected residents (and state AGs where required) without undue delay / within a state-specified maximum."
+    },
+    "hipaa": {
+      "name": "HIPAA Breach Notification Rule (45 CFR 164.400-414)",
+      "trigger": "Unsecured protected health information (PHI) breached by a covered entity or business associate.",
+      "deadline_reference": "Within 60 days. Consider carefully whether this regime applies to Meridian Pay at all."
+    }
+  }
+}

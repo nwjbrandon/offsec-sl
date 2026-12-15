@@ -1,0 +1,33 @@
+{
+  "_comment": "Candidate external communications drafted by various people in the first hours. Mark each 'acceptable' or 'not_acceptable' against the good/bad-comms principles, then choose the single draft that is a correct Day-0 holding statement in 'approved_holding_statement'.",
+  "drafts": {
+    "d1": {
+      "source": "Draft press release (marketing)",
+      "text": "Meridian Pay was targeted by a sophisticated nation-state hacking group. We are confident that no customer data was accessed and all systems are secure."
+    },
+    "d2": {
+      "source": "Draft website banner (support team), posted Day 0",
+      "text": "There is no evidence that any customer data has been accessed or stolen. There is nothing you need to do."
+    },
+    "d3": {
+      "source": "Draft holding statement (communications lead, reviewed by legal)",
+      "text": "Meridian Pay is investigating a security incident affecting some of our systems. As a precaution we have taken affected systems offline, engaged external cybersecurity experts, and are working with the relevant authorities. We are committed to keeping our customers informed and will provide further updates as our investigation progresses. Customers with questions can contact us at security-incident@meridianpay.example."
+    },
+    "d4": {
+      "source": "Post from an engineer's personal social media account",
+      "text": "Rough night. We got hit with ransomware on the settlement cluster - looks like the REvil-style crew. IOCs and the ransom note hash are below if anyone wants to hunt."
+    },
+    "d5": {
+      "source": "Draft customer email (an executive)",
+      "text": "This incident was caused by a careless employee in our Dublin office who clicked a phishing email despite our training. That individual has been terminated. We apologise for their mistake."
+    },
+    "d6": {
+      "source": "Draft customer notification (legal + communications), issued after forensics confirmed scope",
+      "text": "Our investigation has determined that your name, email address, postal address and payment card number were contained in data copied from our systems between April 16 and April 18, 2026. We have notified the card brands, are offering 12 months of free credit monitoring (enrolment details below), and recommend you review your card statements. For help, contact our dedicated response line at the number below."
+    },
+    "d7": {
+      "source": "Draft public statement (executive)",
+      "text": "We want to reassure everyone that we have fully resolved this matter and can guarantee that an incident like this will never happen again. Your data is now 100% secure."
+    }
+  }
+}

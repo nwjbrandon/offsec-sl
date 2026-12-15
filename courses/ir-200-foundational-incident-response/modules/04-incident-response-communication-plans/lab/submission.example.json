@@ -1,0 +1,66 @@
+{
+  "_howto": "Copy this file to submission.json and fill it in as you work. Read /brief, /stakeholders, /escalation, /regulators, /audiences and /drafts first. POST to http://localhost:8640/grade.",
+
+  "_stakeholder_help": "For each stakeholder, give category (internal|external) and the single owning role (incident_manager|ciso|legal_counsel|comms_lead|executive_sponsor).",
+  "stakeholder_matrix": {
+    "st-1": {"category": "", "owner": ""},
+    "st-2": {"category": "", "owner": ""},
+    "st-3": {"category": "", "owner": ""},
+    "st-4": {"category": "", "owner": ""},
+    "st-5": {"category": "", "owner": ""},
+    "st-6": {"category": "", "owner": ""},
+    "st-7": {"category": "", "owner": ""},
+    "st-8": {"category": "", "owner": ""},
+    "st-9": {"category": "", "owner": ""},
+    "st-10": {"category": "", "owner": ""}
+  },
+
+  "_escalation_help": "Classify severity (sev-1|sev-2|sev-3) from the rubric, then read the SEV SLAs from the escalation policy.",
+  "escalation": {
+    "severity": "",
+    "notify_executives_within_minutes": 0,
+    "notify_legal_within_minutes": 0,
+    "board_notification_required": false
+  },
+
+  "_regulatory_help": "For each regime: required (true/false) and deadline (immediately|72h|4_business_days|without_undue_delay|60_days|not_applicable).",
+  "regulatory": {
+    "gdpr": {"required": false, "deadline": ""},
+    "sec_8k": {"required": false, "deadline": ""},
+    "pci_dss": {"required": false, "deadline": ""},
+    "state_breach": {"required": false, "deadline": ""},
+    "hipaa": {"required": false, "deadline": ""}
+  },
+
+  "_audience_help": "For each audience: notify (true/false) and legal_approval_required (true/false). Beware over-notifying the unaffected.",
+  "notification_matrix": {
+    "aud-1": {"notify": false, "legal_approval_required": false},
+    "aud-2": {"notify": false, "legal_approval_required": false},
+    "aud-3": {"notify": false, "legal_approval_required": false},
+    "aud-4": {"notify": false, "legal_approval_required": false},
+    "aud-5": {"notify": false, "legal_approval_required": false}
+  },
+
+  "_draft_help": "For each draft, verdict acceptable|not_acceptable. Then name the single approved Day-0 holding statement.",
+  "draft_review": {
+    "verdicts": {
+      "d1": "",
+      "d2": "",
+      "d3": "",
+      "d4": "",
+      "d5": "",
+      "d6": "",
+      "d7": ""
+    },
+    "approved_holding_statement": ""
+  },
+
+  "_activation_help": "external_approval_chain: none|incident_manager|legal_counsel|legal_and_exec. tightest_statutory_deadline_hours: the tightest fixed-hour legal clock.",
+  "activation": {
+    "activate": false,
+    "single_spokesperson": "",
+    "external_approval_chain": "",
+    "tightest_statutory_deadline_hours": 0,
+    "holding_statement": ""
+  }
+}

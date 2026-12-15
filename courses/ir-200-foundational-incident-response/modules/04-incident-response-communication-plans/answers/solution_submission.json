@@ -1,0 +1,53 @@
+{
+  "stakeholder_matrix": {
+    "st-1": {"category": "internal", "owner": "ciso"},
+    "st-2": {"category": "internal", "owner": "comms_lead"},
+    "st-3": {"category": "internal", "owner": "incident_manager"},
+    "st-4": {"category": "external", "owner": "comms_lead"},
+    "st-5": {"category": "external", "owner": "comms_lead"},
+    "st-6": {"category": "external", "owner": "legal_counsel"},
+    "st-7": {"category": "external", "owner": "legal_counsel"},
+    "st-8": {"category": "external", "owner": "legal_counsel"},
+    "st-9": {"category": "external", "owner": "legal_counsel"},
+    "st-10": {"category": "external", "owner": "legal_counsel"}
+  },
+  "escalation": {
+    "severity": "sev-1",
+    "notify_executives_within_minutes": 60,
+    "notify_legal_within_minutes": 60,
+    "board_notification_required": true
+  },
+  "regulatory": {
+    "gdpr": {"required": true, "deadline": "72h"},
+    "sec_8k": {"required": true, "deadline": "4_business_days"},
+    "pci_dss": {"required": true, "deadline": "immediately"},
+    "state_breach": {"required": true, "deadline": "without_undue_delay"},
+    "hipaa": {"required": false, "deadline": "not_applicable"}
+  },
+  "notification_matrix": {
+    "aud-1": {"notify": true, "legal_approval_required": true},
+    "aud-2": {"notify": false, "legal_approval_required": false},
+    "aud-3": {"notify": true, "legal_approval_required": true},
+    "aud-4": {"notify": true, "legal_approval_required": true},
+    "aud-5": {"notify": true, "legal_approval_required": false}
+  },
+  "draft_review": {
+    "verdicts": {
+      "d1": "not_acceptable",
+      "d2": "not_acceptable",
+      "d3": "acceptable",
+      "d4": "not_acceptable",
+      "d5": "not_acceptable",
+      "d6": "acceptable",
+      "d7": "not_acceptable"
+    },
+    "approved_holding_statement": "d3"
+  },
+  "activation": {
+    "activate": true,
+    "single_spokesperson": "comms_lead",
+    "external_approval_chain": "legal_and_exec",
+    "tightest_statutory_deadline_hours": 72,
+    "holding_statement": "d3"
+  }
+}

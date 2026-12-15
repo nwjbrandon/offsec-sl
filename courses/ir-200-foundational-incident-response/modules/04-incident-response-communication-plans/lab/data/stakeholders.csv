@@ -1,0 +1,11 @@
+id,stakeholder,description,relationship
+st-1,Board of Directors,Governance body; must be briefed on material security incidents,governance briefing
+st-2,All employees,Entire Meridian Pay workforce,internal workforce update
+st-3,SOC and internal responders,On-call analysts and IR team members working the incident,operational coordination
+st-4,Customers (merchants and cardholders),People and businesses whose data Meridian Pay processes,business relationship
+st-5,News media / press,Journalists making inbound inquiries about the incident,public statement
+st-6,Supervisory authority (EU DPA - Irish DPC),Data protection regulator for the EU subsidiary,regulatory / legal
+st-7,Securities regulator (SEC),US securities regulator for the public company,regulatory / legal
+st-8,Card brands via acquiring bank (Northbridge),Visa/Mastercard programs reached through the acquirer under PCI,contractual / legal
+st-9,Law enforcement (FBI),Federal law enforcement for the ransomware/extortion crime,legal / law enforcement
+st-10,Cyber-insurance carrier (Harbor Specialty),Insurer with a 24h incident-notification clause,contractual / legal

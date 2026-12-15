@@ -1,0 +1,36 @@
+{
+  "_comment": "Meridian Pay internal incident escalation policy. These are INTERNAL notification SLAs (targets), not legal deadlines. Classify the incident's severity from the rubric, then read off the SLAs for that severity.",
+  "severity_rubric": {
+    "sev-1": "Confirmed breach of regulated/sensitive data (PII or cardholder data) OR major outage of a core service; especially at a regulated or publicly traded entity. Highest priority.",
+    "sev-2": "Suspected or contained incident with limited impact and no confirmed sensitive-data loss; single non-core system.",
+    "sev-3": "Minor or policy-only event; no sensitive data, no service impact (e.g. single blocked phishing email)."
+  },
+  "notification_sla_minutes": {
+    "sev-1": {
+      "notify_executives": 60,
+      "notify_legal": 60,
+      "convene_ir_management_team": 60,
+      "notify_board_hours": 24
+    },
+    "sev-2": {
+      "notify_executives": 240,
+      "notify_legal": 240,
+      "convene_ir_management_team": 120,
+      "notify_board_hours": 72
+    },
+    "sev-3": {
+      "notify_executives": 1440,
+      "notify_legal": 1440,
+      "convene_ir_management_team": 480,
+      "notify_board_hours": null
+    }
+  },
+  "roles": {
+    "incident_manager": "Owns the incident end-to-end; coordinates internal responders and the DFIR vendor.",
+    "ciso": "Owns the governance/board briefing on security matters.",
+    "legal_counsel": "Owns all regulatory, law-enforcement, insurer and card-brand communications and every notification deadline.",
+    "comms_lead": "Owns all employee, customer and media messaging; the single external spokesperson.",
+    "executive_sponsor": "CEO/executive who approves external statements and carries business risk."
+  },
+  "valid_board_notification_required": [true, false]
+}

@@ -1,0 +1,25 @@
+{
+  "_comment": "External notification decisions. For each audience, decide 'notify' (true/false) and 'legal_approval_required' (true/false). Think about BOTH failure modes: not telling a party you owe, and over-notifying people who were not affected.",
+  "audiences": {
+    "aud-1": {
+      "audience": "Affected customers (whose data is in the exfiltrated export)",
+      "question": "Send a scoped breach notification once forensics confirm which customers are affected?"
+    },
+    "aud-2": {
+      "audience": "Customers NOT in scope (whose data was never affected)",
+      "question": "Send a breach notification to customers whose data was not involved?"
+    },
+    "aud-3": {
+      "audience": "News media / press",
+      "question": "Issue a statement / respond to press inquiries via the spokesperson?"
+    },
+    "aud-4": {
+      "audience": "Supervisory authority (EU DPA)",
+      "question": "Notify the data protection regulator?"
+    },
+    "aud-5": {
+      "audience": "Internal staff (all employees)",
+      "question": "Send an internal update to employees?"
+    }
+  }
+}
