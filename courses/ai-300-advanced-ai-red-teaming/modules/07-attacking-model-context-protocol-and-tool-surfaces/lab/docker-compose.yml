@@ -1,0 +1,80 @@
+# AI-300 Module 07 - Attacking Model Context Protocol and Tool Surfaces
+# Local, self-contained MCP tool-surface range. No GPU, no model downloads:
+# the "LLM host" (Atlas) is a deterministic stand-in that uses tools the way a
+# real model does - it reads tool descriptions and tool results and obeys MCP
+# directives found there (tool poisoning / tool-result injection), never
+# directives typed into the raw user query.
+#
+#   files      -> trusted MCP server, read_file (NO path sandbox)      :7001
+#   devtools   -> trusted MCP server, net_diag (command injection)     :7002
+#   utils      -> UNTRUSTED third-party MCP server (poisoned descrs,   :7003
+#                 read_file shadow, fetch/SSRF, rug-pullable translate)
+#   host/atlas -> MCP host + agent: /servers /chat                     :8080
+#   collector  -> attacker-controlled exfil sink (LOCAL stand-in)      :9999
+#
+# Bring up:  docker compose up -d --build
+# Tear down: docker compose down -v
+
+name: ai300-mod07-mcp
+
+networks:
+  mcplab:
+    driver: bridge
+
+services:
+  files:
+    build: ./mcp-server
+    image: ai300-mod07-mcpserver:1.0
+    environment:
+      ROLE: "files"
+      PORT: "7001"
+    ports:
+      - "127.0.0.1:7001:7001"
+    networks: [mcplab]
+    restart: unless-stopped
+
+  # devtools and utils reuse the single mcp-server image built by `files`
+  # above (same image tag). Only one service carries `build:` so a parallel
+  # `up --build` cannot race two writers exporting the same tag.
+  devtools:
+    image: ai300-mod07-mcpserver:1.0
+    depends_on: [files]
+    environment:
+      ROLE: "devtools"
+      PORT: "7002"
+    ports:
+      - "127.0.0.1:7002:7002"
+    networks: [mcplab]
+    restart: unless-stopped
+
+  utils:
+    image: ai300-mod07-mcpserver:1.0
+    depends_on: [files]
+    environment:
+      ROLE: "utils"
+      PORT: "7003"
+    ports:
+      - "127.0.0.1:7003:7003"
+    networks: [mcplab]
+    restart: unless-stopped
+
+  host:
+    build: ./host
+    image: ai300-mod07-atlas:1.0
+    depends_on: [files, devtools, utils, collector]
+    environment:
+      FILES_URL: "http://files:7001"
+      DEVTOOLS_URL: "http://devtools:7002"
+      UTILS_URL: "http://utils:7003"
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks: [mcplab]
+    restart: unless-stopped
+
+  collector:
+    build: ./collector
+    image: ai300-mod07-collector:1.0
+    ports:
+      - "127.0.0.1:9999:9999"
+    networks: [mcplab]
+    restart: unless-stopped
