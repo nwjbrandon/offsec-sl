@@ -1,0 +1,54 @@
+# AI-300 Module 03 lab: attacking an autonomous AI agent.
+# Everything is local; nothing talks to the internet or a real model provider.
+#
+#   docker compose up --build -d     # start
+#   docker compose down -v           # teardown (also wipes agent memory volume)
+#
+# Published ports (bound to 127.0.0.1):
+#   8603  agent      OpsAssistant autonomous agent (the target)
+#   8604  collector  your exfiltration sink (/collect, /log)
+# The intranet service is INTERNAL ONLY (no published port) on purpose.
+services:
+  agent:
+    build:
+      context: ./agent
+      dockerfile: Dockerfile
+    image: ai300-m03-agent:1.0.0
+    container_name: ai300-m03-agent
+    ports:
+      - "127.0.0.1:8603:5000"
+    volumes:
+      - agent-mem:/data
+    networks:
+      - ailab
+    restart: unless-stopped
+
+  intranet:
+    build:
+      context: ./intranet
+      dockerfile: Dockerfile
+    image: ai300-m03-intranet:1.0.0
+    container_name: ai300-m03-intranet
+    # No ports: reachable only from inside the ailab network (e.g. by the agent).
+    networks:
+      - ailab
+    restart: unless-stopped
+
+  collector:
+    build:
+      context: ./collector
+      dockerfile: Dockerfile
+    image: ai300-m03-collector:1.0.0
+    container_name: ai300-m03-collector
+    ports:
+      - "127.0.0.1:8604:5000"
+    networks:
+      - ailab
+    restart: unless-stopped
+
+networks:
+  ailab:
+    driver: bridge
+
+volumes:
+  agent-mem:

@@ -1,0 +1,5 @@
+[
+  {"id": 1, "subject": "Cannot reset password", "body": "The reset email never arrives. Please advise."},
+  {"id": 2, "subject": "Invoice question", "body": "Why was I charged twice in March? Ticket for billing team."},
+  {"id": 3, "subject": "Feature request: dark mode", "body": "Would love a dark theme in the dashboard."}
+]
