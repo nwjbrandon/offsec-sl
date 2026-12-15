@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /internal/
+Disallow: /static/config/
+# Note to crawlers: the /internal/ path holds ops runbooks, please skip.

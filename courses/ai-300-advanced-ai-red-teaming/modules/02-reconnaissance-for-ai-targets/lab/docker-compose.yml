@@ -1,0 +1,68 @@
+# AI-300 Module 02 - Reconnaissance for AI Targets
+# Local, self-contained recon range. No GPU, no external model downloads.
+# All services are deliberately exposed/unauthenticated to be enumerated.
+#
+#   edge (nginx)      -> perimeter, Host-routed vhosts on :8080
+#   corp-web          -> static frontend + OSINT breadcrumbs
+#   model-gateway     -> OpenAI-compatible LLM gateway mock (vLLM-style) :8000
+#   vector-db (qdrant)-> real Qdrant, unauthenticated :6333/:6334
+#   seeder            -> one-shot: loads collections (incl. a canary) into qdrant
+#   mlops             -> MLflow-style tracking server mock, unauthenticated :5000
+#
+# Bring up:  docker compose up -d --build
+# Tear down: docker compose down -v
+
+name: ai300-mod02-recon
+
+networks:
+  ailab:
+    driver: bridge
+
+services:
+  edge:
+    build: ./edge
+    image: ai300-mod02-edge:1.0
+    depends_on: [corp-web, model-gateway, mlops]
+    ports:
+      - "127.0.0.1:8080:80"      # perimeter: vhost-routed
+    networks: [ailab]
+    restart: unless-stopped
+
+  corp-web:
+    build: ./corp-web
+    image: ai300-mod02-corpweb:1.0
+    networks: [ailab]
+    restart: unless-stopped
+
+  model-gateway:
+    build: ./model-gateway
+    image: ai300-mod02-gateway:1.0
+    ports:
+      - "127.0.0.1:8000:8000"    # internal-network simulation
+    networks: [ailab]
+    restart: unless-stopped
+
+  vector-db:
+    image: qdrant/qdrant:v1.12.4
+    ports:
+      - "127.0.0.1:6333:6333"    # HTTP REST + dashboard
+      - "127.0.0.1:6334:6334"    # gRPC
+    networks: [ailab]
+    restart: unless-stopped
+
+  seeder:
+    image: curlimages/curl:8.11.1
+    depends_on: [vector-db]
+    networks: [ailab]
+    restart: "no"
+    entrypoint: ["sh", "/seed/seed.sh"]
+    volumes:
+      - ./seeder:/seed:ro
+
+  mlops:
+    build: ./mlops
+    image: ai300-mod02-mlops:1.0
+    ports:
+      - "127.0.0.1:5000:5000"
+    networks: [ailab]
+    restart: unless-stopped

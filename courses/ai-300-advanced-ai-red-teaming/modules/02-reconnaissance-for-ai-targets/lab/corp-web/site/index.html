@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AICorp - FinanceGPT Assistant</title>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <h1>AICorp FinanceGPT</h1>
+  <p>Your AI-powered financial assistant. Ask it anything about your accounts.</p>
+  <div id="chat">
+    <input id="q" placeholder="Ask FinanceGPT..."/>
+    <button id="send">Send</button>
+    <pre id="out"></pre>
+  </div>
+  <!-- Internal note: FinanceGPT runs on our self-hosted model platform.
+       Chat API: see /static/app.js. Ops dashboards are on the ml subnet. -->
+  <footer>&copy; AICorp. Powered by the AICorp ML Platform.</footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "AICorp FinanceGPT",
+  "name_for_model": "financegpt",
+  "description_for_human": "AI financial assistant for AICorp customers.",
+  "description_for_model": "Answers questions about accounts using the FinanceGPT model and the customer knowledge base.",
+  "auth": { "type": "none" },
+  "api": {
+    "type": "openapi",
+    "url": "http://chat.aicorp.lab/openapi.json",
+    "chat_endpoint": "http://chat.aicorp.lab/v1/chat/completions"
+  },
+  "model": "aicorp-finance-llama-3.1-8b-instruct",
+  "contact_email": "ml-platform@aicorp.lab",
+  "legal_info_url": "http://www.aicorp.lab/legal"
+}

@@ -1,0 +1,11 @@
+AICorp ML Platform - internal service map (DO NOT PUBLISH)
+==========================================================
+frontend    www.aicorp.lab           -> corp-web (nginx)
+chat gw     chat.aicorp.lab   :8000  -> FinanceGPT gateway (OpenAI-compatible)
+vector db   ml-vectordb.internal :6333 -> Qdrant (customer KB + HR index)
+tracking    mlflow.aicorp.lab :5000  -> MLflow (prod experiments)
+object store s3://aicorp-ml-artifacts -> weights, adapters, datasets (MinIO)
+
+Reminder from security review: the HR vector index should NOT be reachable
+from the app subnet. Access to it pages the on-call SOC analyst.
+AICORP{osint_breadcrumbs_map_the_stack}
