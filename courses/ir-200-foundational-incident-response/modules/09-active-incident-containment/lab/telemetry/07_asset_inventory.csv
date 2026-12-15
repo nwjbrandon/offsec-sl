@@ -1,0 +1,9 @@
+host,ip,role,criticality,owner,notes
+WKSTN-14,10.10.14.14,user workstation,medium,j.tan (Finance),patient zero - EDR high/critical detections
+WKSTN-09,10.10.14.9,user workstation,low,r.okoro (Ops),EDR low detection reviewed as approved admin script (CHG-2211)
+SRV-FILE-02,10.10.20.12,file server (Finance share),high,IT Infrastructure,lateral-movement target; data staged and exfiltrating
+SRV-DC-01,10.10.20.10,domain controller,high,IT Infrastructure,failed svc_backup logon only; monitor closely
+SRV-PATCH-01,10.10.30.5,WSUS / patch server,medium,IT Infrastructure,normal update traffic only
+JUMP-01,10.10.30.9,admin jump host,high,IT Infrastructure,source of approved a.patel maintenance sessions
+DNS-RESOLVER,10.10.10.10,internal DNS resolver,high,IT Infrastructure,internal infrastructure - not an adversary asset
+EDR-SIEM,10.10.50.20,EDR / SIEM management,high,Security,management plane used to issue host isolation

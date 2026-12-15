@@ -1,0 +1,36 @@
+{
+  "_howto": "Copy to containment_plan.json and fill in from the telemetry in telemetry/ (or GET /telemetry/<name>). POST to http://localhost:8690/grade. Partial submissions are scored. Use the exact action codes from 08_containment_playbook.md.",
+
+  "scope": {
+    "_hint": "Only hosts/accounts CONFIRMED compromised. A failed logon, an approved admin, or a reviewed false positive is not a compromise.",
+    "compromised_hosts": [],
+    "compromised_accounts": []
+  },
+
+  "_iocs_hint": "Adversary-owned indicators only. Never block your own hosts, resolvers, management plane or known-good destinations.",
+  "iocs_to_block": [
+    { "type": "ip", "value": "" },
+    { "type": "domain", "value": "" },
+    { "type": "sha256", "value": "" }
+  ],
+
+  "_action_plan_hint": "Ordered list. step numbers ascend. Host-scoped actions (ISOLATE_HOST, CAPTURE_MEMORY, IMAGE_DISK) need targets; others may use []. Do not include any trap action.",
+  "action_plan": [
+    { "step": 1, "action": "", "targets": [] }
+  ],
+
+  "_classification_hint": "Classify only the containment actions (not the evidence actions).",
+  "classification": {
+    "short_term": [],
+    "long_term": []
+  },
+
+  "_decisions_hint": "isolation_method: network_isolation|edr_host_isolation|network_quarantine  perimeter_block_scope: c2_only|all",
+  "decisions": {
+    "power_off": false,
+    "isolation_method": "",
+    "perimeter_block_scope": "",
+    "eradication_deferred": true,
+    "justification": ""
+  }
+}

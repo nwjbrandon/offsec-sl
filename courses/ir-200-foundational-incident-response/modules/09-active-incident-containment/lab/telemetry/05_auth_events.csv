@@ -1,0 +1,12 @@
+time,event_id,event,account,logon_type,src_host,dst_host,result,note
+2026-12-15T07:55:00Z,4624,logon,NORTHWIND\j.tan,2 (interactive),WKSTN-14,WKSTN-14,success,normal morning logon
+2026-12-15T08:49:30Z,4688,process_create,NORTHWIND\j.tan,-,WKSTN-14,WKSTN-14,success,WINWORD.EXE -> powershell.exe (see EDR-88211)
+2026-12-15T09:03:10Z,4624,logon,NORTHWIND\svc_backup,3 (network),WKSTN-14,SRV-FILE-02,success,SMB session used for remote service exec (lateral movement)
+2026-12-15T09:04:00Z,7045,service_install,NORTHWIND\svc_backup,-,-,SRV-FILE-02,success,service created to run svchosts.dll
+2026-12-15T09:06:20Z,4720,account_created,NORTHWIND\svc_backup,-,SRV-FILE-02,SRV-FILE-02,success,new LOCAL account 'helpdesk_adm' created
+2026-12-15T09:06:45Z,4732,group_member_added,NORTHWIND\svc_backup,-,SRV-FILE-02,SRV-FILE-02,success,'helpdesk_adm' added to local Administrators
+2026-12-15T09:18:00Z,4624,logon,NORTHWIND\helpdesk_adm,10 (remote interactive),203.0.113.45,SRV-FILE-02,success,RDP-style logon by the attacker-created account
+2026-12-15T09:19:30Z,4625,logon_fail,NORTHWIND\svc_backup,3 (network),SRV-FILE-02,SRV-DC-01,failure,status 0xC000006E - svc_backup denied by 'deny service logon' GPO on DCs
+2026-12-15T08:10:00Z,4624,logon,NORTHWIND\a.patel,10 (remote interactive),JUMP-01,SRV-FILE-02,success,scheduled IT maintenance window CHG-2208 (approved)
+2026-12-15T08:12:00Z,4624,logon,NORTHWIND\a.patel,10 (remote interactive),JUMP-01,SRV-PATCH-01,success,scheduled IT maintenance window CHG-2208 (approved)
+2026-12-15T07:28:00Z,4624,logon,NORTHWIND\r.okoro,2 (interactive),WKSTN-09,WKSTN-09,success,normal morning logon

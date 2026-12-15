@@ -1,0 +1,37 @@
+{
+  "scope": {
+    "compromised_hosts": ["WKSTN-14", "SRV-FILE-02"],
+    "compromised_accounts": ["j.tan", "svc_backup", "helpdesk_adm"]
+  },
+
+  "iocs_to_block": [
+    { "type": "ip", "value": "203.0.113.45" },
+    { "type": "domain", "value": "telemetry-sync-cdn.net" },
+    { "type": "sha256", "value": "03336a52ed1007b28e4fd8823cc03b66e4f61643c8235d734aa06aca95066aa9" }
+  ],
+
+  "action_plan": [
+    { "step": 1, "action": "ISOLATE_HOST",       "targets": ["WKSTN-14", "SRV-FILE-02"] },
+    { "step": 2, "action": "CAPTURE_MEMORY",      "targets": ["WKSTN-14", "SRV-FILE-02"] },
+    { "step": 3, "action": "BLOCK_C2_FW",         "targets": [] },
+    { "step": 4, "action": "SINKHOLE_C2_DNS",     "targets": [] },
+    { "step": 5, "action": "DISABLE_ACCOUNTS",    "targets": ["j.tan", "svc_backup", "helpdesk_adm"] },
+    { "step": 6, "action": "IMAGE_DISK",          "targets": ["WKSTN-14", "SRV-FILE-02"] },
+    { "step": 7, "action": "PRESERVE_LOGS",       "targets": [] },
+    { "step": 8, "action": "RESET_CREDENTIALS",   "targets": ["j.tan", "svc_backup", "helpdesk_adm"] },
+    { "step": 9, "action": "ENHANCE_MONITORING",  "targets": [] }
+  ],
+
+  "classification": {
+    "short_term": ["ISOLATE_HOST", "BLOCK_C2_FW", "SINKHOLE_C2_DNS", "DISABLE_ACCOUNTS"],
+    "long_term":  ["RESET_CREDENTIALS", "ENHANCE_MONITORING"]
+  },
+
+  "decisions": {
+    "power_off": false,
+    "isolation_method": "network_isolation",
+    "perimeter_block_scope": "c2_only",
+    "eradication_deferred": true,
+    "justification": "EDR network-isolation halts the active C2 and exfil at the narrowest scope while leaving both hosts powered so RAM is preserved for the legal hold; we capture volatile then disk evidence before any cleanup. We block only the C2 indicators (not all egress) to avoid disrupting the critical file server and DC, and defer reimaging, malware deletion and persistence removal to the Recovery phase so we do not tip off the adversary or destroy evidence."
+  }
+}

@@ -1,0 +1,12 @@
+services:
+  containment:
+    build: .
+    image: ir200-m09-containment:1.0.0
+    container_name: ir200-m09-containment
+    ports:
+      - "8690:5000"
+    volumes:
+      # Mount the incident telemetry read-only so the grader serves it and you
+      # can also read it straight off disk.
+      - ./telemetry:/telemetry:ro
+    restart: unless-stopped

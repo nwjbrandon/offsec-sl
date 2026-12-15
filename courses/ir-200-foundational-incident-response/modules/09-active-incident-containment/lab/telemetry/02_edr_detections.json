@@ -1,0 +1,73 @@
+{
+  "_comment": "Northwind EDR detection export, console time UTC. Severity: info|low|medium|high|critical. 'disposition' is the SOC analyst's triage verdict.",
+  "exported_at": "2026-12-15T09:38:00Z",
+  "detections": [
+    {
+      "id": "EDR-88211",
+      "time": "2026-12-15T08:50:00Z",
+      "host": "WKSTN-14",
+      "host_ip": "10.10.14.14",
+      "user": "NORTHWIND\\j.tan",
+      "severity": "high",
+      "technique": "T1566.001 / T1204.002 Malicious document execution",
+      "detail": "WINWORD.EXE spawned powershell.exe with an encoded command that wrote and launched C:\\Users\\j.tan\\AppData\\Local\\Temp\\invoice_q4.docm.dropper -> svchosts.dll",
+      "artifact_sha256": "03336a52ed1007b28e4fd8823cc03b66e4f61643c8235d734aa06aca95066aa9",
+      "disposition": "true_positive"
+    },
+    {
+      "id": "EDR-88214",
+      "time": "2026-12-15T08:53:00Z",
+      "host": "WKSTN-14",
+      "host_ip": "10.10.14.14",
+      "user": "NORTHWIND\\j.tan",
+      "severity": "high",
+      "technique": "T1071.001 Application-layer C2 beacon",
+      "detail": "rundll32.exe loaded svchosts.dll and established a repeating TLS beacon to 203.0.113.45:443 (jittered 60s). Prior DNS lookup of telemetry-sync-cdn.net.",
+      "disposition": "true_positive"
+    },
+    {
+      "id": "EDR-88220",
+      "time": "2026-12-15T09:05:00Z",
+      "host": "WKSTN-14",
+      "host_ip": "10.10.14.14",
+      "user": "NORTHWIND\\j.tan",
+      "severity": "high",
+      "technique": "T1003.001 LSASS credential access",
+      "detail": "svchosts.dll opened a handle to lsass.exe and read process memory. Credentials cached on this host at the time: interactive user j.tan, and svc_backup (ran the nightly backup scheduled task here).",
+      "disposition": "true_positive"
+    },
+    {
+      "id": "EDR-88237",
+      "time": "2026-12-15T09:12:00Z",
+      "host": "SRV-FILE-02",
+      "host_ip": "10.10.20.12",
+      "user": "NORTHWIND\\svc_backup",
+      "severity": "critical",
+      "technique": "T1021.002 / T1570 Remote service execution (lateral movement)",
+      "detail": "Inbound SMB session from 10.10.14.14 created a service that ran svchosts.dll. New local administrator account 'helpdesk_adm' created shortly after (see host triage / auth log).",
+      "disposition": "true_positive"
+    },
+    {
+      "id": "EDR-88241",
+      "time": "2026-12-15T09:21:00Z",
+      "host": "SRV-FILE-02",
+      "host_ip": "10.10.20.12",
+      "user": "NORTHWIND\\svc_backup",
+      "severity": "critical",
+      "technique": "T1560.001 / T1041 Archive collected data and exfiltrate over C2",
+      "detail": "7-Zip archive C:\\Windows\\Temp\\bk.7z (~2.3 GB) assembled from the Finance share, then a sustained 203.0.113.45:443 upload began. Transfer still in progress at export time.",
+      "disposition": "true_positive"
+    },
+    {
+      "id": "EDR-88199",
+      "time": "2026-12-15T07:30:00Z",
+      "host": "WKSTN-09",
+      "host_ip": "10.10.14.9",
+      "user": "NORTHWIND\\r.okoro",
+      "severity": "low",
+      "technique": "T1059.001 PowerShell execution",
+      "detail": "powershell.exe ran a signed script \\\\SRV-FILE-02\\it-share\\scripts\\Inventory.ps1 (asset-inventory collection). Matches the IT standard-change window CHG-2211.",
+      "disposition": "false_positive (approved admin activity — reviewed and closed by SOC)"
+    }
+  ]
+}

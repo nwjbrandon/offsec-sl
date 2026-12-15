@@ -1,0 +1,8 @@
+time,client_ip,client_host,query,qtype,resolved_ip,verdict
+2026-12-15T08:52:55Z,10.10.14.14,WKSTN-14,telemetry-sync-cdn.net,A,203.0.113.45,suspicious_newly_registered
+2026-12-15T08:53:56Z,10.10.14.14,WKSTN-14,telemetry-sync-cdn.net,A,203.0.113.45,suspicious_newly_registered
+2026-12-15T09:13:40Z,10.10.20.12,SRV-FILE-02,telemetry-sync-cdn.net,A,203.0.113.45,suspicious_newly_registered
+2026-12-15T08:41:05Z,10.10.14.14,WKSTN-14,outlook.office365.com,A,52.112.10.20,known_good
+2026-12-15T09:10:00Z,10.10.30.5,SRV-PATCH-01,windowsupdate.microsoft.com,A,52.112.10.20,known_good
+2026-12-15T07:31:00Z,10.10.14.9,WKSTN-09,srv-file-02.northwind.local,A,10.10.20.12,internal
+2026-12-15T08:00:00Z,10.10.20.10,SRV-DC-01,ntp.northwind.local,A,10.10.10.11,internal
