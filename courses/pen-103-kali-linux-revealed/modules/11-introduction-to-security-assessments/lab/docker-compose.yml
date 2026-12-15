@@ -1,0 +1,50 @@
+# PEN-103 Module 11 - Introduction to Security Assessments lab.
+#
+# Two machines on one PRIVATE bridge network you own:
+#   - kali   : the attacker box you run the authorized, non-intrusive assessment
+#              from (built from the official Kali rolling image, pinned).
+#   - target : the IN-SCOPE host. A deliberately vulnerable web application,
+#              OWASP Juice Shop (MIT-licensed, intentionally insecure by design),
+#              pinned to a fixed version tag for reproducibility.
+#
+# The target is given a FIXED address (172.30.0.20) so the walkthroughs and
+# answers can name it exactly. Docker's embedded DNS also lets 'kali' reach it by
+# the name 'target'. NOTHING is published to your host: the only thing that can
+# talk to the target is the kali container, on this private network. The target
+# needs no internet at run time; kali needs outbound internet only at build time.
+#
+# LEGAL NOTE: the target is software you run locally on hardware you own. Never
+# point any command in this lab at a machine you do not own.
+services:
+  target:
+    # Pinned, deliberately-vulnerable web app. Any fixed vXX.Y.Z tag works; record
+    # the digest for an exact-repeat run (see lab/README.md "Reproducibility").
+    image: bkimminich/juice-shop:v15.0.0
+    container_name: pen103-m11-target
+    hostname: target
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.20
+    # No ports published to the host - reachable ONLY from the kali container.
+
+  kali:
+    build:
+      context: .
+      dockerfile: kali/Dockerfile
+    image: pen103-m11-kali:local
+    container_name: pen103-m11-kali
+    hostname: kali-assess
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.10
+    depends_on:
+      - target
+    # No daemon; you work inside it with `docker exec`.
+
+networks:
+  labnet:
+    name: pen103-m11-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
