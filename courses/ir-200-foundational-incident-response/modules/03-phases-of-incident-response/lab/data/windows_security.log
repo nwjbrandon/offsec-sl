@@ -1,0 +1,14 @@
+# Windows Security event log (exported, UTC). fields: timestamp host event_id description
+# 4624 logon / 4625 failed / 4672 special-priv / 4720 user-create / 4732 added-to-group / 7045 service-install / 4688 process-create
+2026-12-05T01:19:48Z ws-ops07 4688 process-create: cmd.exe -> whoami.exe (user DOMAIN\t.alvarez)
+2026-12-05T01:20:05Z ws-ops07 4688 process-create: cmd.exe -> net.exe group "Domain Admins" /domain
+2026-12-05T01:20:31Z ws-ops07 4688 process-create: cmd.exe -> nltest.exe /dclist:harborview
+2026-12-05T01:47:11Z fs01     4624 logon type 3 (network) DOMAIN\svc_sql from 10.0.40.37 (WS-OPS07)  -- svc_sql is a domain admin
+2026-12-05T01:47:12Z fs01     4672 special privileges assigned to new logon DOMAIN\svc_sql
+2026-12-05T01:47:19Z fs01     7045 service install: PSEXESVC (C:\Windows\PSEXESVC.exe)
+2026-12-05T01:48:26Z dc01     4624 logon type 3 (network) DOMAIN\svc_sql from 10.0.40.37 (WS-OPS07)
+2026-12-05T01:48:27Z dc01     4672 special privileges assigned to new logon DOMAIN\svc_sql
+2026-12-05T01:48:33Z dc01     7045 service install: PSEXESVC (C:\Windows\PSEXESVC.exe)
+2026-12-05T02:18:07Z fs01     4720 user account created: svc_backup2
+2026-12-05T02:18:10Z fs01     4732 member added to Administrators group: svc_backup2
+2026-12-05T03:02:44Z ws-hr03  4625 logon type 2 failed: DOMAIN\p.nkemdirim (bad password x1, then success 03:02:58)

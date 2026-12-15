@@ -1,0 +1,50 @@
+{
+  "_comment": "Fill in each block as you work the matching exercise. Delete the ??? placeholders. Partial submissions are fine - the grader scores whatever you send. Accepted tokens are in GET /reference.",
+
+  "preparation": {
+    "initial_access_enabler": "???",
+    "recovery_blocker": "???"
+  },
+
+  "detection": {
+    "source": "???",
+    "initial_access_technique": "???",
+    "patient_zero": "???",
+    "scope": ["???"]
+  },
+
+  "containment": {
+    "strategy": {
+      "ws-ops07": "???",
+      "fs01": "???",
+      "dc01": "???",
+      "ws-hr03": "???"
+    },
+    "evidence_risk_action": "???"
+  },
+
+  "eradication": {
+    "persistence": ["???"],
+    "credential_action": "???"
+  },
+
+  "recovery": {
+    "order": ["???", "???", "???"],
+    "reconnect_gate": "???"
+  },
+
+  "post_incident": {
+    "lifecycle": {
+      "act-1": "???",
+      "act-2": "???",
+      "act-3": "???",
+      "act-4": "???",
+      "act-5": "???",
+      "act-6": "???",
+      "act-7": "???",
+      "act-8": "???"
+    },
+    "dwell_time_minutes": 0,
+    "top_two_improvements": ["???", "???"]
+  }
+}

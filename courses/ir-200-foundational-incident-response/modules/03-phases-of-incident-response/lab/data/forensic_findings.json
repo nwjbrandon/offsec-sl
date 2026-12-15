@@ -1,0 +1,15 @@
+{
+  "description": "Artifacts the forensics team catalogued across the three compromised hosts. Some are attacker persistence or tooling that must be eradicated; some are legitimate and must be LEFT ALONE. Exercise 4 asks you to pick only the attacker-introduced persistence/footholds.",
+  "findings": [
+    {"id": "f1", "host": "ws-ops07", "artifact": "Scheduled task \\Microsoft\\Windows\\UpdateSync running C:\\ProgramData\\u.exe every 30 min as SYSTEM", "first_seen": "2026-12-05T02:27:33Z"},
+    {"id": "f2", "host": "fs01", "artifact": "Local account svc_backup2, added to Administrators", "first_seen": "2026-12-05T02:18:07Z"},
+    {"id": "f3", "host": "fs01", "artifact": "Service PSEXESVC + binary C:\\Windows\\PSEXESVC.exe", "first_seen": "2026-12-05T01:47:19Z"},
+    {"id": "f4", "host": "dc01", "artifact": "Service PSEXESVC + binary C:\\Windows\\PSEXESVC.exe", "first_seen": "2026-12-05T01:48:33Z"},
+    {"id": "f5", "host": "fs01", "artifact": "Dropped binaries C:\\ProgramData\\rclone.exe and C:\\ProgramData\\lock.exe", "first_seen": "2026-12-05T02:05:12Z"},
+    {"id": "f6", "host": "ws-ops07", "artifact": "Dropped binary C:\\ProgramData\\u.exe and dump file C:\\ProgramData\\l.bin", "first_seen": "2026-12-05T01:34:22Z"},
+    {"id": "f7", "host": "dc01", "artifact": "Domain account svc_sql, member of Domain Admins since 2024 (used by the attacker but a pre-existing, legitimate service account)", "first_seen": "2024-03-01T00:00:00Z"},
+    {"id": "f8", "host": "fs01", "artifact": "Scheduled task \\Microsoft\\Windows\\Defrag (built-in Windows maintenance)", "first_seen": "2022-01-01T00:00:00Z"},
+    {"id": "f9", "host": "ws-ops07", "artifact": "Service 'HarborEDR' (the deployed EDR agent)", "first_seen": "2025-06-10T00:00:00Z"},
+    {"id": "f10", "host": "bkp01", "artifact": "Service 'VeeamBackup' running the nightly job", "first_seen": "2022-01-01T00:00:00Z"}
+  ]
+}

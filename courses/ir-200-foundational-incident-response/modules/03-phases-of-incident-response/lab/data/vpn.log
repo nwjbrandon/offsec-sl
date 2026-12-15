@@ -1,0 +1,8 @@
+# Harborview SSL-VPN authentication log — 2026-12-04 to 2026-12-05 (UTC)
+# fields: timestamp user result src_ip src_asn geo mfa
+2026-12-04T17:40:11Z t.alvarez   success 198.18.4.21   AS-HARBOR-CORP   US-office   n/a
+2026-12-04T22:03:55Z p.nkemdirim success 198.18.4.21   AS-HARBOR-CORP   US-office   n/a
+2026-12-05T01:12:04Z t.alvarez   success 203.0.113.66  AS-64500-UNKNOWN XX-foreign  none
+2026-12-05T01:12:40Z t.alvarez   success 203.0.113.66  AS-64500-UNKNOWN XX-foreign  none
+2026-12-05T06:55:19Z r.okafor    success 198.18.4.21   AS-HARBOR-CORP   US-office   n/a
+2026-12-05T08:10:02Z t.alvarez   success 198.18.4.21   AS-HARBOR-CORP   US-office   n/a

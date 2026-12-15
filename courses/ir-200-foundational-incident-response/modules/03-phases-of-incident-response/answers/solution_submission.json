@@ -1,0 +1,43 @@
+{
+  "preparation": {
+    "initial_access_enabler": "vpn_mfa",
+    "recovery_blocker": "offline_backups"
+  },
+  "detection": {
+    "source": "edr",
+    "initial_access_technique": "T1078",
+    "patient_zero": "ws-ops07",
+    "scope": ["dc01", "fs01", "ws-ops07"]
+  },
+  "containment": {
+    "strategy": {
+      "ws-ops07": "isolate",
+      "fs01": "isolate",
+      "dc01": "isolate",
+      "ws-hr03": "monitor"
+    },
+    "evidence_risk_action": "power_off"
+  },
+  "eradication": {
+    "persistence": ["f1", "f2", "f3", "f4", "f5", "f6"],
+    "credential_action": "reset_krbtgt_twice"
+  },
+  "recovery": {
+    "order": ["dc01", "fs01", "ws-ops07"],
+    "reconnect_gate": "persistence_removed_and_credentials_reset"
+  },
+  "post_incident": {
+    "lifecycle": {
+      "act-1": "preparation",
+      "act-2": "detection_and_analysis",
+      "act-3": "detection_and_analysis",
+      "act-4": "containment_eradication_recovery",
+      "act-5": "containment_eradication_recovery",
+      "act-6": "containment_eradication_recovery",
+      "act-7": "post_incident_activity",
+      "act-8": "post_incident_activity"
+    },
+    "dwell_time_minutes": 81,
+    "top_two_improvements": ["offline_backups", "vpn_mfa"]
+  }
+}

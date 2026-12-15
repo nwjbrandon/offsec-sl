@@ -1,0 +1,19 @@
+{
+  "note": "Reference for the accepted answer tokens. The four NIST SP 800-61r2 phases and the activity detail this module drills. Values are the exact strings the grader accepts (case-insensitive, spaces folded to underscores).",
+  "nist_phases": {
+    "preparation": "Build capability before an incident: logging, EDR, IR plan, backups, MFA, inventory, training.",
+    "detection_and_analysis": "Notice something is wrong and work out what: detection source, scope, patient zero, vector, impact, timeline.",
+    "containment_eradication_recovery": "Stop the spread, remove the threat and all persistence, then restore to known-good and validate.",
+    "post_incident_activity": "Lessons learned, report, metrics, and feeding improvements back into Preparation."
+  },
+  "accepted_values": {
+    "detection_source": ["edr", "siem", "ids", "user_report", "threat_intel", "firewall", "av"],
+    "initial_access_technique": ["T1078", "T1566", "T1190", "T1133", "T1110"],
+    "containment_strategy": ["isolate", "monitor", "rebuild"],
+    "evidence_risk_action": ["power_off", "network_isolate", "edr_snapshot", "memory_capture"],
+    "credential_action": ["reset_affected_user_only", "reset_krbtgt_twice", "no_reset_needed"],
+    "recovery_reconnect_gate": ["as_soon_as_encryption_stops", "persistence_removed_and_credentials_reset", "after_business_hours", "once_backups_restore"],
+    "improvements": ["vpn_mfa", "offline_backups", "disable_powershell", "buy_new_edr", "longer_passwords", "network_segmentation"]
+  },
+  "hosts": ["dc01", "fs01", "bkp01", "ws-ops07", "ws-hr03"]
+}

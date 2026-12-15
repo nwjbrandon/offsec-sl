@@ -1,0 +1,6 @@
+host,ip,role,os,criticality,business_function,backups
+dc01,10.0.10.5,domain_controller,Windows Server 2022,critical,identity and authentication for the whole domain,none (rebuild from media)
+fs01,10.0.10.12,file_server,Windows Server 2022,high,shipping manifests and customer PII,bkp01 (online share)
+bkp01,10.0.10.30,backup_server,Windows Server 2022,high,nightly backups of fs01 and dc01,self (online only)
+ws-ops07,10.0.40.37,workstation,Windows 11,medium,operations desk - user t.alvarez,none
+ws-hr03,10.0.40.23,workstation,Windows 11,low,HR desk - user p.nkemdirim,none

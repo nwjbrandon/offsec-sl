@@ -1,0 +1,13 @@
+{
+  "description": "Eight things the Harborview team did (or will do) for this incident, in no particular order. Exercise 6 asks you to label each with its NIST SP 800-61 phase: preparation | detection_and_analysis | containment_eradication_recovery | post_incident_activity.",
+  "actions": [
+    {"id": "act-1", "text": "Ran the quarterly IR tabletop in October and refreshed the jump kit and on-call roster."},
+    {"id": "act-2", "text": "Triaged the EDR high-severity ransomware alert on FS01 and confirmed it was a true positive, not a test."},
+    {"id": "act-3", "text": "Reconstructed scope from Sysmon and Windows logs: WS-OPS07 as patient zero, FS01 and DC01 also compromised."},
+    {"id": "act-4", "text": "Network-isolated WS-OPS07 and FS01 through the EDR console, leaving both powered on."},
+    {"id": "act-5", "text": "Removed the UpdateSync scheduled task, deleted svc_backup2, uninstalled PSEXESVC, and reset krbtgt twice."},
+    {"id": "act-6", "text": "Reimaged WS-OPS07 and restored FS01 data from a backup that was first verified clean and offline."},
+    {"id": "act-7", "text": "Held the lessons-learned meeting and filed tickets to enforce VPN MFA and deploy immutable backups."},
+    {"id": "act-8", "text": "Wrote and deployed a new SIEM detection for comsvcs.dll MiniDump LSASS access to catch this sooner next time."}
+  ]
+}

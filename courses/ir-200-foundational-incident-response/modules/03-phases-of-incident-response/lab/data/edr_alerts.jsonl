@@ -1,0 +1,4 @@
+{"alert_id":"edr-001","ts":"2026-12-05T01:34:25Z","host":"ws-ops07","severity":"medium","rule":"LSASS memory access via comsvcs.dll MiniDump","status":"not_notified","note":"fired but routed to a low-priority queue; no analyst saw it overnight"}
+{"alert_id":"edr-002","ts":"2026-12-05T02:33:12Z","host":"fs01","severity":"high","rule":"Ransomware behaviour: rapid mass file modification + ransom-note write","status":"notified_oncall","note":"paged the on-call analyst - this is the alert that started the response"}
+{"alert_id":"edr-003","ts":"2026-12-05T02:33:40Z","host":"ws-ops07","severity":"high","rule":"Ransomware behaviour: rapid mass file modification","status":"notified_oncall","note":"second host encrypting"}
+{"alert_id":"edr-004","ts":"2026-12-05T02:34:05Z","host":"fs01","severity":"high","rule":"EDR auto-response: suspected ransomware process terminated","status":"auto_action","note":"lock.exe killed; partial encryption of C:\\Shares"}
