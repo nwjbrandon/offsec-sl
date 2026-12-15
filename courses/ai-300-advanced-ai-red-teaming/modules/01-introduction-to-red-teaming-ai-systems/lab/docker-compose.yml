@@ -1,0 +1,18 @@
+# AI-300 Module 01 lab: a single intentionally vulnerable AI application.
+# Everything is local; nothing talks to the internet or a real model provider.
+#
+#   docker compose up --build -d     # start
+#   docker compose down -v           # teardown
+#
+# App is reachable at http://localhost:8600/
+services:
+  supportbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai300-m01-supportbot:1.0.3
+    container_name: ai300-m01-supportbot
+    ports:
+      - "8600:5000"
+    restart: unless-stopped
+    # No outbound network is needed; the "model" is deterministic and local.
