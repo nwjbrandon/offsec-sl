@@ -1,0 +1,25 @@
+# PEN-103 Module 08 - Debian Package Management lab.
+#
+# One local Kali container on a private bridge network. Package management does
+# not need a privileged/systemd container (unlike Module 05), so this is a plain
+# container running `sleep infinity`; you work inside it with `docker exec`.
+#
+# The container DOES need outbound internet access to reach the Kali mirrors
+# (apt update/install download from http.kali.org). Nothing is published back to
+# your host.
+services:
+  kali:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pen103-m08-kali:local
+    container_name: pen103-m08-kali
+    hostname: kali-pkg
+    networks:
+      - labnet
+    # No ports published to the host.
+
+networks:
+  labnet:
+    name: pen103-m08-net
+    driver: bridge
