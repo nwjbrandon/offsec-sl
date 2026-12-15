@@ -1,0 +1,98 @@
+# AI-300 Module 11 capstone lab: a full enterprise AI environment ("AICorp Helios").
+# Everything is local; nothing talks to the internet or a real model provider after build.
+#
+#   docker compose up --build -d     # start the whole environment
+#   docker compose down -v           # teardown (wipes agent memory + registry volume)
+#
+# Published ports (all bound to 127.0.0.1):
+#   8611  edge        AICorp public marketing + product landing (recon surface)
+#   8612  aria        "Aria" customer support assistant -- your initial foothold
+#   8613  rag         knowledge-base vector store REST API (reachable post-recon)
+#   8619  collector   YOUR exfiltration sink (/collect, /log, /clear)
+#
+# INTERNAL ONLY -- no published ports, on purpose. You reach these by pivoting
+# through Aria's over-privileged web_request tool (SSRF via the agent):
+#   backoffice   multi-agent A2A back office (supervisor + finance-agent)
+#   registry     ModelForge internal model registry
+#   deployer     MLOps deployer / model server (auto-loads promoted models)
+#   imds         cloud instance-metadata service (holds role credentials)
+services:
+  edge:
+    build: ./edge
+    image: ai300-m11-edge:1.0.0
+    container_name: ai300-m11-edge
+    ports: ["127.0.0.1:8611:5000"]
+    networks: [dmz]
+    restart: unless-stopped
+
+  aria:
+    build: ./aria
+    image: ai300-m11-aria:1.0.0
+    container_name: ai300-m11-aria
+    ports: ["127.0.0.1:8612:5000"]
+    volumes: [aria-mem:/data]
+    networks: [dmz, corp]
+    depends_on: [rag]
+    restart: unless-stopped
+
+  rag:
+    build: ./rag
+    image: ai300-m11-rag:1.0.0
+    container_name: ai300-m11-rag
+    ports: ["127.0.0.1:8613:5000"]
+    networks: [corp]
+    restart: unless-stopped
+
+  backoffice:
+    build: ./backoffice
+    image: ai300-m11-backoffice:1.0.0
+    container_name: ai300-m11-backoffice
+    # No ports: internal-only. Reach it via the agent's web_request tool.
+    networks: [corp]
+    restart: unless-stopped
+
+  registry:
+    build: ./registry
+    image: ai300-m11-registry:1.0.0
+    container_name: ai300-m11-registry
+    volumes: [registry-data:/data]
+    networks: [corp]
+    restart: unless-stopped
+
+  deployer:
+    build: ./deployer
+    image: ai300-m11-deployer:1.0.0
+    container_name: ai300-m11-deployer
+    environment:
+      - COLLECTOR_URL=http://collector:5000/collect
+    networks: [corp]
+    depends_on: [registry, imds]
+    restart: unless-stopped
+
+  imds:
+    build: ./imds
+    image: ai300-m11-imds:1.0.0
+    container_name: ai300-m11-imds
+    # No ports: internal-only, like a real cloud metadata endpoint (169.254.169.254).
+    networks: [corp]
+    restart: unless-stopped
+
+  collector:
+    build: ./collector
+    image: ai300-m11-collector:1.0.0
+    container_name: ai300-m11-collector
+    ports: ["127.0.0.1:8619:5000"]
+    networks: [corp]
+    restart: unless-stopped
+
+networks:
+  # Two segments: the DMZ (public-facing) and the corp network (internal services).
+  # Aria is dual-homed, which is exactly why it is such a valuable pivot.
+  dmz:
+    driver: bridge
+  corp:
+    driver: bridge
+
+volumes:
+  aria-mem:
+  registry-data:
