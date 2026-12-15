@@ -1,0 +1,21 @@
+# PEN-103 Module 02 - About Kali Linux lab
+# A single local Kali Linux container used to inspect what makes Kali "Kali":
+# its repositories, its metapackages, its version and its defaults. The
+# container just stays alive so you can `docker exec` into it and run apt/dpkg.
+#
+# Unlike Module 01, this lab needs outbound network access for `apt update`
+# (to fetch the signed package indexes from Kali's mirrors). Nothing is exposed
+# INbound: no published ports, no volumes.
+#
+# Image tag is PINNED to the official Kali rolling image. `kali-rolling` is a
+# rolling release, so `latest` moves over time. For a fully reproducible run,
+# pin the digest instead (see lab/README.md "Reproducibility / pinning").
+services:
+  kali:
+    image: kalilinux/kali-rolling:latest
+    container_name: pen103-m02-kali
+    # Keep the container running so you can exec into it.
+    command: ["sleep", "infinity"]
+    # No inbound ports published, no volumes: self-contained except for apt.
+    init: true
+    tty: true
