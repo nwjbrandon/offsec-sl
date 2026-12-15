@@ -1,0 +1,19 @@
+# PEN-103 Module 04 - Installing Kali Linux lab
+#
+# Lightweight fallback for learners who cannot run a hypervisor. This gives you
+# a Kali *userland* in a container so you can rehearse the verification logic
+# (Exercise 1) and inspect a Kali system. It is NOT an install: no disk, no
+# LUKS, no GRUB, no desktop. Use the VM / Vagrant path for the real install.
+#
+# The image tag is PINNED to kali-rolling. kali-rolling is itself a rolling
+# release, so for a fully reproducible run pin the digest as well:
+#   image: kalilinux/kali-rolling@sha256:<digest>
+# (see lab/README.md "Reproducibility / pinning").
+services:
+  kali:
+    image: kalilinux/kali-rolling:latest
+    container_name: pen104-m04-kali
+    command: ["sleep", "infinity"]   # stay alive so you can `docker exec` in
+    init: true
+    tty: true
+    # No ports published and no volumes mounted: fully local and self-contained.

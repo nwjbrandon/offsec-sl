@@ -1,0 +1,46 @@
+# PEN-103 Module 04 - Installing Kali Linux lab
+#
+# Reproducible VM path. A full *graphical guided install* cannot be scripted in
+# a way that works on everyone's hypervisor, so this Vagrantfile instead brings
+# up a known, pinned, pre-installed Kali VM you can inspect and snapshot. It
+# reproduces the RESULT of an install reliably; it does not replace walking the
+# installer screens by hand (do that at least once - see Exercise 3).
+#
+# Provider: VirtualBox (default) or libvirt. Requires Vagrant + VirtualBox.
+#
+# Usage:
+#   vagrant up                # download + boot the Kali box (first run is large)
+#   vagrant ssh               # log into the VM
+#   vagrant snapshot save clean-install
+#   vagrant halt              # power off
+#   vagrant destroy -f        # TEARDOWN: remove the VM entirely
+#
+# The box is the official Kali rolling box published on Vagrant Cloud, PINNED to
+# a version. Bump `box_version` deliberately, not accidentally.
+
+Vagrant.configure("2") do |config|
+  config.vm.box         = "kalilinux/rolling"
+  config.vm.box_version = "2024.4.0"   # pinned; change deliberately
+  config.vm.hostname    = "kali-lab"
+
+  # Keep it local: a host-only private network, nothing bridged to the outside.
+  config.vm.network "private_network", type: "dhcp"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name   = "pen104-m04-kali"
+    vb.memory = 2048
+    vb.cpus   = 2
+    vb.gui    = false
+  end
+
+  # Confirm, on first boot, that this really is Kali and record a baseline.
+  config.vm.provision "shell", inline: <<-SHELL
+    echo "=== /etc/os-release ==="
+    cat /etc/os-release | grep -E 'PRETTY_NAME|VERSION'
+    echo "=== kernel ==="
+    uname -a
+    echo "=== block devices ==="
+    lsblk -f || true
+    echo "Baseline recorded. Run 'sudo apt update && sudo apt full-upgrade -y' next."
+  SHELL
+end
