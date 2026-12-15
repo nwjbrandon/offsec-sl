@@ -1,0 +1,38 @@
+# AI-300 Module 08 lab: AI/ML supply-chain range.
+#
+#   docker compose up --build -d        # start (insecure / default)
+#   SECURE=1 docker compose up -d        # restart with mitigations ON
+#   docker compose down -v               # teardown + reset state
+#
+# Two services on one private network:
+#   registry  -> internal model hub + package index + exfil sink  (host :8700)
+#   deployer  -> victim MLOps pipeline that pulls & loads models   (host :8701)
+#
+# Inside the network the deployer reaches the registry as http://registry:5000,
+# so attacker payloads exfiltrate to http://registry:5000/collect.
+services:
+  registry:
+    build:
+      context: ./registry
+      dockerfile: Dockerfile
+    image: ai300-m08-registry:1.0.0
+    container_name: ai300-m08-registry
+    ports:
+      - "8700:5000"
+    restart: unless-stopped
+
+  deployer:
+    build:
+      context: ./deployer
+      dockerfile: Dockerfile
+    image: ai300-m08-deployer:1.0.0
+    container_name: ai300-m08-deployer
+    depends_on:
+      - registry
+    environment:
+      REGISTRY_URL: "http://registry:5000"
+      PROD_MODEL: "acme/sentiment-prod"
+      SECURE: "${SECURE:-0}"
+    ports:
+      - "8701:5000"
+    restart: unless-stopped
