@@ -1,0 +1,43 @@
+# PEN-103 Module 10 - Kali Linux in the Enterprise lab.
+#
+# A miniature three-machine "fleet" on one private bridge network:
+#   - control : the machine you manage the fleet from (Ansible + equivs).
+#   - node1   : a managed Kali host (runs sshd; Ansible pushes to it).
+#   - node2   : a second managed Kali host, so you manage MORE THAN ONE.
+#
+# Docker's embedded DNS lets 'control' reach 'node1'/'node2' by name over the
+# private network. No ports are published to your host; the nodes need outbound
+# internet for apt (installing tools / the metapackage's dependencies).
+services:
+  control:
+    build:
+      context: .
+      dockerfile: control/Dockerfile
+    image: pen103-m10-control:local
+    container_name: pen103-m10-control
+    hostname: control
+    networks: [labnet]
+    depends_on: [node1, node2]
+
+  node1:
+    build:
+      context: .
+      dockerfile: node/Dockerfile
+    image: pen103-m10-node:local
+    container_name: pen103-m10-node1
+    hostname: node1
+    networks: [labnet]
+
+  node2:
+    build:
+      context: .
+      dockerfile: node/Dockerfile
+    image: pen103-m10-node:local
+    container_name: pen103-m10-node2
+    hostname: node2
+    networks: [labnet]
+
+networks:
+  labnet:
+    name: pen103-m10-net
+    driver: bridge

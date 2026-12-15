@@ -1,0 +1,35 @@
+---
+# PEN-103 Module 10 - the fleet baseline playbook.
+#
+# Describes the DESIRED STATE of every host in the [nodes] group. Each task uses
+# an idempotent module (apt / copy / file), so applying it twice leaves the hosts
+# unchanged the second time (changed=0) - that is the whole point of config
+# management. Apply with:  ansible-playbook site.yml
+- name: Standard Kali fleet baseline
+  hosts: nodes
+  become: true
+  vars:
+    banner: >-
+      AUTHORIZED USE ONLY. Activity on this host is logged and must remain
+      within the signed rules of engagement.
+  tasks:
+    - name: Ensure baseline recon tools are present
+      ansible.builtin.apt:
+        name:
+          - nmap
+          - tcpdump
+          - dnsutils
+        state: present
+        update_cache: true
+
+    - name: Deploy the authorization banner
+      ansible.builtin.copy:
+        content: "{{ banner }}\n"
+        dest: /etc/motd
+        mode: "0644"
+
+    - name: Ensure the engagements working directory exists
+      ansible.builtin.file:
+        path: /opt/engagements
+        state: directory
+        mode: "0750"
