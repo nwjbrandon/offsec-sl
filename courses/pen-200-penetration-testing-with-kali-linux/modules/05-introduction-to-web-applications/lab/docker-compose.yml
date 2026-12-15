@@ -1,0 +1,56 @@
+# PEN-200 Module 05 - Introduction to Web Applications lab
+#
+# A LOCAL, LEGAL, self-contained web range. Three containers on ONE private
+# bridge network:
+#   - kali   : pinned Kali attacker for CLI enumeration (curl/whatweb/gobuster/ffuf)
+#   - webapp : a small custom PHP/Apache portal built locally; carries the flags
+#   - juice  : OWASP Juice Shop (pinned), a realistic single-page app to map
+#
+# PUBLISHING: the two web targets are published to LOOPBACK ONLY (127.0.0.1),
+# so you can point a browser + intercepting proxy (Burp/ZAP) on YOUR OWN machine
+# at them. 127.0.0.1 is reachable only from this host - NOT from your LAN or the
+# internet. Do NOT change these to "0.0.0.0:" or a bare "PORT:PORT" mapping -
+# that would expose the deliberately vulnerable targets to your whole network.
+#
+# The webapp image builds FROM a DATE-PINNED Debian base (reproducible). The
+# Juice Shop image is pinned to a release tag; pin its digest for an exact run
+# (see README.md "Reproducibility / pinning"). Everything here is software you
+# run against yourself - never point these tools at a third-party site.
+services:
+  kali:
+    image: kalilinux/kali-rolling:latest
+    container_name: pen200-m05-kali
+    command: ["sleep", "infinity"]   # stay alive so you can `docker exec` in
+    init: true
+    tty: true
+    networks:
+      - web
+
+  webapp:
+    build:
+      context: ./webapp
+    image: pen200-m05-webapp:1.0
+    container_name: pen200-m05-webapp
+    hostname: portal
+    init: true
+    ports:
+      - "127.0.0.1:8081:80"   # loopback only: browser+proxy reach http://127.0.0.1:8081
+    networks:
+      web:
+        aliases:
+          - portal.acme.lab
+
+  juice:
+    # OWASP Juice Shop - freely licensed (MIT), intentionally vulnerable app.
+    image: bkimminich/juice-shop:v16.0.0
+    container_name: pen200-m05-juice
+    init: true
+    ports:
+      - "127.0.0.1:3000:3000" # loopback only: browser+proxy reach http://127.0.0.1:3000
+    networks:
+      - web
+
+networks:
+  web:
+    name: pen200-m05-web
+    driver: bridge
