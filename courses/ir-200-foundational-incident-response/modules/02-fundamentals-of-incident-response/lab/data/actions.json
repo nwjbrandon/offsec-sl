@@ -1,0 +1,37 @@
+{
+  "_note": "Responder actions taken/planned for VEGA-IR-2026-0147. For each action decide (1) its SANS PICERL step and (2) the role Responsible for executing it.",
+  "actions": [
+    {
+      "id": "act-1",
+      "description": "Keep the IR plan current, run quarterly tabletop exercises, and maintain the signed DFIR/MSSP forensic retainer so help is on contract before an incident."
+    },
+    {
+      "id": "act-2",
+      "description": "Triage SIEM alert A-5521 (new OAuth consent grant) and confirm it is a true positive rather than a sanctioned app."
+    },
+    {
+      "id": "act-3",
+      "description": "Pull the mailbox audit logs and sign-in logs and build the timeline of the consent grant, rule creation and anomalous sign-ins."
+    },
+    {
+      "id": "act-4",
+      "description": "Disable the compromised account and block/delete the malicious inbox forwarding rule to stop ongoing data loss."
+    },
+    {
+      "id": "act-5",
+      "description": "Revoke and remove the malicious 'Invoice Sync Pro' OAuth application and its tokens across the tenant so the attacker's access is gone."
+    },
+    {
+      "id": "act-6",
+      "description": "Re-enable the account with a forced password reset and re-enrolled MFA, restore the mailbox rules to a known-good state, and monitor for recurrence."
+    },
+    {
+      "id": "act-7",
+      "description": "Run the post-incident review and write the report capturing root cause, timeline and recommendations."
+    },
+    {
+      "id": "act-8",
+      "description": "Create and tune a detection rule that fires on new external-forwarding inbox rules so the next instance is caught in triage."
+    }
+  ]
+}

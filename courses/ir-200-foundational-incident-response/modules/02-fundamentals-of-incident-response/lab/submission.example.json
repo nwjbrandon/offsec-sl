@@ -1,0 +1,71 @@
+{
+  "_howto": "Copy this file to submission.json and fill it in as you work. Read /incident, /actions, /frameworks, /org, /escalation and /stakeholders first. POST to http://localhost:8620/grade.",
+
+  "_crosswalk_help": "For each SANS PICERL step, give the NIST phase and the CREST phase. Valid NIST: preparation | detection_and_analysis | containment_eradication_recovery | post_incident_activity. Valid CREST: prepare | respond | follow_up.",
+  "crosswalk": {
+    "sans_to_nist": {
+      "preparation": "",
+      "identification": "",
+      "containment": "",
+      "eradication": "",
+      "recovery": "",
+      "lessons_learned": ""
+    },
+    "sans_to_crest": {
+      "preparation": "",
+      "identification": "",
+      "containment": "",
+      "eradication": "",
+      "recovery": "",
+      "lessons_learned": ""
+    }
+  },
+
+  "_picerl_help": "For each action, give its SANS PICERL step: preparation | identification | containment | eradication | recovery | lessons_learned.",
+  "picerl": {
+    "act-1": "",
+    "act-2": "",
+    "act-3": "",
+    "act-4": "",
+    "act-5": "",
+    "act-6": "",
+    "act-7": "",
+    "act-8": ""
+  },
+
+  "_roles_help": "For each action, give the role Responsible for executing it. Choices: incident_manager | soc_analyst | forensic_analyst | threat_intel | system_admin | legal_counsel | comms_lead | executive_sponsor.",
+  "roles": {
+    "act-1": "",
+    "act-2": "",
+    "act-3": "",
+    "act-4": "",
+    "act-5": "",
+    "act-6": "",
+    "act-7": "",
+    "act-8": ""
+  },
+
+  "_team_help": "team_model: central | distributed | coordinating. staffing_model: fully_internal | partially_outsourced | fully_outsourced.",
+  "team_model": {
+    "team_model": "",
+    "staffing_model": ""
+  },
+
+  "escalation": {
+    "owners": {
+      "esc-1": "",
+      "esc-2": "",
+      "esc-3": "",
+      "esc-4": ""
+    },
+    "regulator_notification_required": false,
+    "notification_deadline_hours": 0
+  },
+
+  "activation": {
+    "activate": false,
+    "incident_commander": "",
+    "team_model": "",
+    "accountable_role": ""
+  }
+}

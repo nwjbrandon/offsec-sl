@@ -1,0 +1,9 @@
+role,title,named_contact,decision_authority
+incident_manager,CSIRT Lead,A. Rahimi,"Declares major incident; activates and coordinates the team; accountable for the incident overall"
+soc_analyst,SOC Tier-1/2 Analyst,SOC on-call,"Monitors and triages alerts; confirms true positives; tunes detections"
+forensic_analyst,DFIR Consultant (MSSP retainer),Vendor on-call,"Acquires and analyses evidence; builds timeline; removes persistence"
+threat_intel,Threat Intelligence Analyst,Vendor on-call,"Enriches IOCs; attributes TTPs"
+system_admin,IT / Identity Administrator,HQ IT Ops,"Executes changes: disable accounts, block rules, restore"
+legal_counsel,General Counsel,M. Dupont,"Owns breach-notification and regulatory decisions; evidentiary guidance"
+comms_lead,Head of Communications,S. Bianchi,"Owns all internal and external messaging"
+executive_sponsor,Chief Operating Officer,L. Nowak,"Authorises business-disruptive action; carries business risk"

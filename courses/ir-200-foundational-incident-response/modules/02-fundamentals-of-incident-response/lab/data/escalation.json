@@ -1,0 +1,27 @@
+{
+  "_note": "Decision points that arose during VEGA-IR-2026-0147. For each, name the single role that OWNS the decision. Then answer the regulatory questions from the facts in the ticket and org profile.",
+  "decisions": [
+    {
+      "id": "esc-1",
+      "description": "Formally declare this a major incident and activate the full IR team."
+    },
+    {
+      "id": "esc-2",
+      "description": "Approve emergency containment that would take the production ERP offline for several hours to isolate the finance systems."
+    },
+    {
+      "id": "esc-3",
+      "description": "Decide whether and how to notify affected customers and the data-protection regulator about the exposed PII."
+    },
+    {
+      "id": "esc-4",
+      "description": "Own and approve all media statements and customer-facing messaging about the incident."
+    }
+  ],
+  "regulatory_questions": {
+    "_regulator_required_choices": "true | false",
+    "regulator_notification_required": "",
+    "_deadline_hint": "If notification is required, how many hours from becoming aware?",
+    "notification_deadline_hours": ""
+  }
+}

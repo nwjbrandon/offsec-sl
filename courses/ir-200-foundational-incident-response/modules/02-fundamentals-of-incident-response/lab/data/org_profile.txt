@@ -1,0 +1,26 @@
+VEGA DYNAMICS — ORGANISATION PROFILE (for team/staffing model selection)
+=========================================================================
+
+Business:        Precision-manufacturing firm, ~1,200 employees.
+Sites:           One headquarters/plant (Manchester, GB) plus three small
+                 regional SALES offices (Munich, Lyon, Milan), 8-15 staff each.
+                 The sales offices have no IT security staff of their own.
+
+Security org:    A single internal Security Operations Centre of 4 analysts,
+                 based at HQ, covers ALL sites. There is one escalation chain
+                 and one IR plan for the whole company. The regional offices
+                 raise tickets to the same SOC.
+
+Specialist work: Deep-dive digital forensics and malware reverse engineering
+                 are NOT done in-house. They are provided by an external DFIR
+                 firm (MSSP) under a signed 24x7 incident-response retainer.
+
+In-house:        Legal counsel and corporate communications/PR are in-house
+                 functions and are named in the IR plan.
+
+Data:            Holds customer purchase orders with names, addresses and bank
+                 details. Customer base includes data subjects in the EU.
+
+Questions this profile answers:
+  - How many logical IR teams does the company run, and over how many sites?
+  - Where do the responders come from — employees, a provider, or both?

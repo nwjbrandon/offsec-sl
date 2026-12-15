@@ -1,0 +1,40 @@
+{
+  "_note": "Reference only. The three mainstream IR frameworks and their phases. Use this to build the crosswalk in Exercise 1.",
+  "nist_sp800_61": {
+    "phases": [
+      "preparation",
+      "detection_and_analysis",
+      "containment_eradication_recovery",
+      "post_incident_activity"
+    ]
+  },
+  "sans_picerl": {
+    "steps": [
+      "preparation",
+      "identification",
+      "containment",
+      "eradication",
+      "recovery",
+      "lessons_learned"
+    ]
+  },
+  "crest": {
+    "phases": [
+      "prepare",
+      "respond",
+      "follow_up"
+    ]
+  },
+  "team_model_choices": ["central", "distributed", "coordinating"],
+  "staffing_model_choices": ["fully_internal", "partially_outsourced", "fully_outsourced"],
+  "role_choices": [
+    "incident_manager",
+    "soc_analyst",
+    "forensic_analyst",
+    "threat_intel",
+    "system_admin",
+    "legal_counsel",
+    "comms_lead",
+    "executive_sponsor"
+  ]
+}

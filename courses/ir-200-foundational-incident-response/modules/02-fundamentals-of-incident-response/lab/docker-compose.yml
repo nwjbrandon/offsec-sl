@@ -1,0 +1,12 @@
+services:
+  triage:
+    build: .
+    image: ir200-m02-fundamentals:1.0.0
+    container_name: ir200-m02-fundamentals
+    ports:
+      - "8620:5000"
+    volumes:
+      # Mount the scenario artifacts read-only so the grader serves them and
+      # you can also read them straight off disk with cat/jq.
+      - ./data:/data:ro
+    restart: unless-stopped

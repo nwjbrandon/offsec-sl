@@ -1,0 +1,60 @@
+{
+  "crosswalk": {
+    "sans_to_nist": {
+      "preparation": "preparation",
+      "identification": "detection_and_analysis",
+      "containment": "containment_eradication_recovery",
+      "eradication": "containment_eradication_recovery",
+      "recovery": "containment_eradication_recovery",
+      "lessons_learned": "post_incident_activity"
+    },
+    "sans_to_crest": {
+      "preparation": "prepare",
+      "identification": "respond",
+      "containment": "respond",
+      "eradication": "respond",
+      "recovery": "respond",
+      "lessons_learned": "follow_up"
+    }
+  },
+  "picerl": {
+    "act-1": "preparation",
+    "act-2": "identification",
+    "act-3": "identification",
+    "act-4": "containment",
+    "act-5": "eradication",
+    "act-6": "recovery",
+    "act-7": "lessons_learned",
+    "act-8": "lessons_learned"
+  },
+  "roles": {
+    "act-1": "incident_manager",
+    "act-2": "soc_analyst",
+    "act-3": "forensic_analyst",
+    "act-4": "system_admin",
+    "act-5": "forensic_analyst",
+    "act-6": "system_admin",
+    "act-7": "incident_manager",
+    "act-8": "soc_analyst"
+  },
+  "team_model": {
+    "team_model": "central",
+    "staffing_model": "partially_outsourced"
+  },
+  "escalation": {
+    "owners": {
+      "esc-1": "incident_manager",
+      "esc-2": "executive_sponsor",
+      "esc-3": "legal_counsel",
+      "esc-4": "comms_lead"
+    },
+    "regulator_notification_required": true,
+    "notification_deadline_hours": 72
+  },
+  "activation": {
+    "activate": true,
+    "incident_commander": "incident_manager",
+    "team_model": "central",
+    "accountable_role": "incident_manager"
+  }
+}
