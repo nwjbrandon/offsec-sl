@@ -1,0 +1,40 @@
+# PEN-200 Module 01 - Introduction to Cybersecurity lab
+#
+# A LOCAL, LEGAL, self-contained engagement scaffold you will reuse all course:
+#   - attacker : a pinned Kali Linux container you drive the test from
+#   - target   : a local, freely-licensed, intentionally vulnerable web app
+#
+# Both sit on a PRIVATE user-defined bridge network. The attacker can reach the
+# target by name (pen200-m01-target); nothing outside Docker can. The target's
+# port is deliberately NOT published to the host, so it is never exposed on your
+# LAN or the internet. Do not add a host-side "ports:" mapping for the target.
+#
+# Image tags are PINNED. kali-rolling is a rolling release, so `latest` moves
+# over time; for a fully reproducible run, pin digests instead (see README.md
+# "Reproducibility / pinning").
+services:
+  kali:
+    image: kalilinux/kali-rolling:latest
+    container_name: pen200-m01-kali
+    command: ["sleep", "infinity"]   # stay alive so you can `docker exec` in
+    init: true
+    tty: true
+    networks:
+      - engagement
+
+  target:
+    # OWASP Juice Shop - MIT-licensed, intentionally vulnerable. Pinned tag.
+    image: bkimminich/juice-shop:v17.1.1
+    container_name: pen200-m01-target
+    init: true
+    # No host-side port mapping on purpose: reachable only from the attacker on
+    # the private network, as `target:3000`. Never publish this to the host.
+    expose:
+      - "3000"
+    networks:
+      - engagement
+
+networks:
+  engagement:
+    name: pen200-m01-engagement
+    driver: bridge
