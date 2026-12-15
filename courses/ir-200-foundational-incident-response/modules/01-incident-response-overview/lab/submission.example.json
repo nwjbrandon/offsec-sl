@@ -1,0 +1,55 @@
+{
+  "_howto": "Copy this file to submission.json and fill it in as you work. Read data/observations.json and data/responder_actions.json first; the evidence is in data/*.log and data/*.jsonl. POST to http://localhost:8610/grade.",
+
+  "classification": {
+    "obs-01": "incident_or_event",
+    "obs-02": "",
+    "obs-03": "",
+    "obs-04": "",
+    "obs-05": "",
+    "obs-06": "",
+    "obs-07": "",
+    "obs-08": "",
+    "obs-09": "",
+    "obs-10": ""
+  },
+
+  "_vector_choices": "external | attrition | web | email | impersonation | improper_usage | loss_or_theft | other",
+  "attack_vectors": {
+    "obs-01": "",
+    "obs-02": "",
+    "obs-03": "",
+    "obs-04": "",
+    "obs-05": "",
+    "obs-06": ""
+  },
+
+  "impact": {
+    "_functional_choices": "none | low | medium | high",
+    "functional_impact": "",
+    "_information_choices": "none | privacy_breach | proprietary_breach | integrity_loss",
+    "information_impact": "",
+    "_recoverability_choices": "regular | supplemented | extended | not_recoverable",
+    "recoverability": ""
+  },
+
+  "_phase_choices": "preparation | detection_and_analysis | containment_eradication_recovery | post_incident_activity",
+  "lifecycle": {
+    "act-1": "",
+    "act-2": "",
+    "act-3": "",
+    "act-4": "",
+    "act-5": "",
+    "act-6": ""
+  },
+
+  "timeline": {
+    "earliest_indicator": "",
+    "ordered": []
+  },
+
+  "declaration": {
+    "declare": false,
+    "highest_priority_host": ""
+  }
+}

@@ -1,0 +1,12 @@
+# Perimeter firewall — outbound connection log (excerpt, 2026-11-03)
+# fields: time  action  src_ip  src_host  dst_ip  dst_port  bytes_out  note
+08:47:14  ALLOW  10.0.30.21  WIN-FIN01  198.51.100.77  443  512     first callback
+08:57:14  ALLOW  10.0.30.21  WIN-FIN01  198.51.100.77  443  486     beacon (10 min interval)
+09:07:15  ALLOW  10.0.30.21  WIN-FIN01  198.51.100.77  443  501     beacon
+09:17:14  ALLOW  10.0.30.21  WIN-FIN01  198.51.100.77  443  498     beacon
+09:27:15  ALLOW  10.0.30.21  WIN-FIN01  198.51.100.77  443  505     beacon
+11:30:02  ALLOW  10.0.30.21  WIN-FIN01  198.51.100.77  443  2471933184   large outbound transfer (~2.3 GB)
+11:41:18  ALLOW  10.0.30.21  WIN-FIN01  198.51.100.77  443  512     beacon resumes
+# routine traffic for comparison:
+09:00:00  ALLOW  10.0.20.11  web01      151.101.0.223  443  18422   OS package mirror (apt update)
+10:00:00  ALLOW  10.0.10.9   backup01   10.0.10.50     9392  994221  nightly Veeam backup to on-prem repo (internal)

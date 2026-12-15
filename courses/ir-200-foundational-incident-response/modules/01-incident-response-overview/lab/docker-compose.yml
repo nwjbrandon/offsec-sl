@@ -1,0 +1,12 @@
+services:
+  triage:
+    build: .
+    image: ir200-m01-triage:1.0.0
+    container_name: ir200-m01-triage
+    ports:
+      - "8610:5000"
+    volumes:
+      # Mount the sample telemetry read-only so the grader serves it and you
+      # can also read it straight off disk with grep/jq.
+      - ./data:/data:ro
+    restart: unless-stopped

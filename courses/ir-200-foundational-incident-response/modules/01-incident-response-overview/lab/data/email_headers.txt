@@ -1,0 +1,31 @@
+### Mail gateway capture — message delivered to WIN-FIN01 user (2026-11-03)
+
+Return-Path: <billing@acc0unts-northwind.com>
+Received: from mail.acc0unts-northwind.com (unknown [185.220.101.9])
+          by mx.northwind-trading.com with ESMTP id 7F2A9
+          for <j.doe@northwind-trading.com>; Tue, 3 Nov 2026 02:14:07 +0000
+Authentication-Results: mx.northwind-trading.com;
+          spf=fail smtp.mailfrom=acc0unts-northwind.com;
+          dkim=none; dmarc=fail (p=none)
+From: "Accounts Payable" <billing@acc0unts-northwind.com>
+To: <j.doe@northwind-trading.com>
+Subject: OVERDUE Invoice #4471 - action required today
+Date: Tue, 3 Nov 2026 02:14:05 +0000
+X-Mailer: PHPMailer 6.9.1
+Content-Type: multipart/mixed; boundary="=_boundary_4471"
+
+--=_boundary_4471
+Content-Type: text/plain
+
+Please review the attached invoice and enable editing to see the payment details.
+
+--=_boundary_4471
+Content-Type: application/vnd.ms-excel; name="Invoice_4471.xls"
+Content-Disposition: attachment; filename="Invoice_4471.xls"
+Content-Transfer-Encoding: base64
+X-Attachment-SHA256: 9c1f...e77a   (flagged by sandbox: contains Auto_Open macro)
+
+--=_boundary_4471--
+
+### Note: lookalike sender domain (acc0unts-northwind.com, zero for 'o'); SPF/DKIM/DMARC all fail.
+### Legitimate company domain is northwind-trading.com.

@@ -1,0 +1,15 @@
+{
+  "_comment": "Triage worklist for Northwind Trading, 2026-11-03. Each item points at evidence in the log files. Decide: is it a benign EVENT or part of a confirmed INCIDENT? If an incident, which NIST SP 800-61 attack vector does it belong to?",
+  "observations": {
+    "obs-01": "web01 auth.log: ~220 failed SSH passwords for svc_deploy from 203.0.113.45 in under a minute (09:05).",
+    "obs-02": "web01 auth.log: Accepted password for svc_deploy from 203.0.113.45 at 09:12, immediately after the failures, followed by sudo to root.",
+    "obs-03": "web01 apache_access.log: gobuster scan, then SQLi POSTs to /login.php, then upload of logo.php.jpg and ?cmd= execution from 203.0.113.45 (09:20-09:32).",
+    "obs-04": "Mail gateway: email to j.doe with Invoice_4471.xls (Auto_Open macro) from lookalike domain acc0unts-northwind.com; SPF/DKIM/DMARC all fail (delivered 02:14).",
+    "obs-05": "WIN-FIN01 sysmon: EXCEL.EXE spawns hidden encoded powershell.exe, which runs rundll32 sync.dll and sets an HKCU Run key (08:47).",
+    "obs-06": "firewall.log: WIN-FIN01's first beacon to 198.51.100.77:443 at 08:47, repeating every 10 min, then a ~2.3 GB outbound transfer at 11:30.",
+    "obs-07": "web01 auth.log: m.smith one failed then accepted SSH password from internal 10.0.20.60 at 10:41.",
+    "obs-08": "firewall.log: backup01 nightly Veeam backup to internal repo 10.0.10.50 at 10:00.",
+    "obs-09": "WIN-FIN01 sysmon: services.exe launches MpCmdRun.exe -SignatureUpdate under SYSTEM at 09:15.",
+    "obs-10": "web01 apache_access.log: internal user 10.0.20.60 browses /index.php and /products.php during business hours."
+  }
+}

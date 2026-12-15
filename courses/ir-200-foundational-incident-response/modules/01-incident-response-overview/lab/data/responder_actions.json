@@ -1,0 +1,11 @@
+{
+  "_comment": "Map each responder action to the NIST SP 800-61 lifecycle phase it belongs to. Valid phase keys: preparation | detection_and_analysis | containment_eradication_recovery | post_incident_activity",
+  "actions": {
+    "act-1": "Six weeks before the incident, the SOC builds an asset inventory, deploys Sysmon with a tuned config, and assembles a jump kit.",
+    "act-2": "An analyst correlates the Sysmon Office-spawns-PowerShell alert with the firewall beacon log and confirms WIN-FIN01 is talking to a C2 server.",
+    "act-3": "Responders move WIN-FIN01 to a quarantine VLAN and add a perimeter block for 198.51.100.77 to stop the exfil.",
+    "act-4": "The team wipes and reimages WIN-FIN01, removes the HKCU Run-key persistence, resets j.doe's credentials, and restores files from a known-good backup.",
+    "act-5": "Two weeks later the team runs a lessons-learned meeting, writes a timeline report, and adds a DMARC-reject policy and a detection rule for Office-spawned encoded PowerShell.",
+    "act-6": "The analyst scopes the web01 compromise by searching all hosts for connections to 203.0.113.45 and reviewing the web shell's command history."
+  }
+}

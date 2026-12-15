@@ -1,0 +1,43 @@
+{
+  "classification": {
+    "obs-01": "incident",
+    "obs-02": "incident",
+    "obs-03": "incident",
+    "obs-04": "incident",
+    "obs-05": "incident",
+    "obs-06": "incident",
+    "obs-07": "event",
+    "obs-08": "event",
+    "obs-09": "event",
+    "obs-10": "event"
+  },
+  "attack_vectors": {
+    "obs-01": "attrition",
+    "obs-02": "attrition",
+    "obs-03": "web",
+    "obs-04": "email",
+    "obs-05": "email",
+    "obs-06": "email"
+  },
+  "impact": {
+    "functional_impact": "medium",
+    "information_impact": "proprietary_breach",
+    "recoverability": "supplemented"
+  },
+  "lifecycle": {
+    "act-1": "preparation",
+    "act-2": "detection_and_analysis",
+    "act-3": "containment_eradication_recovery",
+    "act-4": "containment_eradication_recovery",
+    "act-5": "post_incident_activity",
+    "act-6": "detection_and_analysis"
+  },
+  "timeline": {
+    "earliest_indicator": "obs-04",
+    "ordered": ["obs-04", "obs-05", "obs-06", "obs-01", "obs-02", "obs-03"]
+  },
+  "declaration": {
+    "declare": true,
+    "highest_priority_host": "WIN-FIN01"
+  }
+}
