@@ -1,0 +1,30 @@
+{
+  "_note": "Five unrelated alerts that landed in the Northwind queue the same week. For each, decide whether it is an OPPORTUNISTIC attack (untargeted, mass, whoever-is-reachable) or a TARGETED attack (chosen victim, custom pretext/infrastructure, hands-on operator). Only inc-2 is the campaign the rest of this lab analyses.",
+  "incidents": [
+    {
+      "id": "inc-1",
+      "summary": "Commodity loader (Qakbot-family) delivered by a malvertising drive-by. The same binary hash was reported across ~40,000 victims worldwide this week. Fully automated: it harvests the mailbox and auto-spreads via hijacked reply-chains. No hands-on-keyboard activity, nothing specific to Northwind.",
+      "intended_target": "any user who browsed the poisoned ad network"
+    },
+    {
+      "id": "inc-2",
+      "summary": "Spearphishing attachment addressed by name to three Northwind Finance staff, spoofing a real Northwind vendor's past-due invoice. An operator manually read a dumped credential, pivoted by RDP to the finance app server within the hour, planted persistence and beaconed out. Infrastructure and lure were built for Northwind.",
+      "intended_target": "named Northwind Finance employees"
+    },
+    {
+      "id": "inc-3",
+      "summary": "Credential-stuffing against the public VPN portal using a leaked combo-list, thousands of username/password pairs tried from a rented botnet. No customisation to Northwind; the same list was sprayed at hundreds of other portals simultaneously.",
+      "intended_target": "the VPN portal (and anyone else's)"
+    },
+    {
+      "id": "inc-4",
+      "summary": "A cryptominer was installed after an internet-exposed Redis instance with no authentication was discovered by mass internet-wide scanning. The payload is byte-for-byte identical to thousands of other victims and simply mines coins.",
+      "intended_target": "any exposed, unauthenticated Redis on the internet"
+    },
+    {
+      "id": "inc-5",
+      "summary": "A living-off-the-land intrusion using only built-in Windows tools, dwelling six weeks, enumerating one specific M&A deal folder and staging only those documents. The command-and-control domain was registered to closely mimic Northwind's own brand.",
+      "intended_target": "a specific Northwind M&A dataset"
+    }
+  ]
+}

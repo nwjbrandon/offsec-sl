@@ -1,0 +1,44 @@
+{
+  "_comment": "Fill in each block as you work the matching exercise. Delete the ??? placeholders. Partial submissions are fine - the grader scores whatever you send. Accepted tokens are in GET /reference. MITRE IDs are case-insensitive; use the most specific sub-technique the evidence supports.",
+
+  "triage": {
+    "inc-1": "???",
+    "inc-2": "???",
+    "inc-3": "???",
+    "inc-4": "???",
+    "inc-5": "???"
+  },
+
+  "initial_access": {
+    "technique": "???",
+    "delivery": "???",
+    "patient_zero": "???"
+  },
+
+  "credential_access": {
+    "technique": "???",
+    "target_host": "???",
+    "method": "???"
+  },
+
+  "lateral_and_persistence": {
+    "lateral_technique": "???",
+    "persistence": ["???", "???"]
+  },
+
+  "c2": {
+    "technique": "???",
+    "beacon_interval_seconds": 0,
+    "c2_domain": "???"
+  },
+
+  "exfil": {
+    "technique": "???",
+    "destination": "???"
+  },
+
+  "killchain": {
+    "order": ["???", "???", "???", "???", "???", "???"],
+    "campaign_classification": "???"
+  }
+}

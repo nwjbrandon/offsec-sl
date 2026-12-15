@@ -1,0 +1,12 @@
+services:
+  techniques:
+    build: .
+    image: ir200-m05-techniques:1.0.0
+    container_name: ir200-m05-techniques
+    ports:
+      - "8650:5000"
+    volumes:
+      # Mount the telemetry read-only so the grader serves it and you can also
+      # read it straight off disk with grep/jq.
+      - ./data:/data:ro
+    restart: unless-stopped

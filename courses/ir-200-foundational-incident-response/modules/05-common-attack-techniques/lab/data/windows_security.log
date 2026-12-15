@@ -1,0 +1,9 @@
+# Northwind Windows Security event log (selected events, 2026-11-18)
+# EID 4624 logon / 4625 failed logon / 4698 scheduled task created / 4688 process / 4720 account created
+2026-11-18T09:30:06Z host=ws-fin04 EID=4698 TaskName=\Microsoft\Windows\UpdateOrchestrator\SyncTask SubjectUser=j.okafor RunAs=SYSTEM Action="powershell -nop -w hidden -enc SQB..."
+2026-11-18T09:35:48Z host=srv-app01 EID=4624 LogonType=10 TargetUser=NORTHWIND\j.okafor SourceAddr=10.20.14.37 SourceHost=ws-fin04 AuthPackage=Negotiate Note="RemoteInteractive (RDP)"
+2026-11-18T10:01:55Z host=srv-app01 EID=4688 NewProcess=powershell.exe Parent=rdpclip.exe SubjectUser=NORTHWIND\j.okafor
+2026-11-18T08:20:11Z host=srv-app01 EID=4624 LogonType=3 TargetUser=NORTHWIND\svc_sql SourceAddr=10.20.10.9 AuthPackage=Kerberos Note="normal service logon"
+2026-11-18T09:55:03Z host=ws-fin02 EID=4625 LogonType=3 TargetUser=NORTHWIND\j.okafor SourceAddr=10.20.14.37 Status=0xC000006D Note="failed - wrong share"
+2026-11-18T07:58:40Z host=owa01 EID=4625 LogonType=3 TargetUser=administrator SourceAddr=198.51.100.23 Status=0xC000006A Note="single failed OWA login - unrelated scanner noise"
+2026-11-18T10:45:22Z host=dc01 EID=4624 LogonType=3 TargetUser=NORTHWIND\p.singh SourceAddr=10.20.14.51 AuthPackage=Kerberos Note="normal"

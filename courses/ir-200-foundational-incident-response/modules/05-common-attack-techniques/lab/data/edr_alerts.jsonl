@@ -1,0 +1,4 @@
+{"id":"edr-001","ts":"2026-11-18T08:51:45Z","host":"ws-fin04","severity":"medium","status":"not_notified","rule":"Office application spawned a scripting interpreter (WINWORD.EXE -> powershell.exe)","mitre":"T1204.002"}
+{"id":"edr-002","ts":"2026-11-18T09:20:16Z","host":"ws-fin04","severity":"high","status":"notified_oncall","rule":"Credential dumping: comsvcs.dll MiniDump against lsass.exe","mitre":"T1003.001"}
+{"id":"edr-003","ts":"2026-11-18T09:28:35Z","host":"ws-fin04","severity":"medium","status":"not_notified","rule":"Autostart registry Run key written by powershell","mitre":"T1547.001"}
+{"id":"edr-004","ts":"2026-11-18T11:10:30Z","host":"srv-app01","severity":"high","status":"notified_oncall","rule":"Large encrypted upload to unclassified external host","mitre":"T1567.002"}

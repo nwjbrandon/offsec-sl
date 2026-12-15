@@ -1,0 +1,42 @@
+{
+  "triage": {
+    "inc-1": "opportunistic",
+    "inc-2": "targeted",
+    "inc-3": "opportunistic",
+    "inc-4": "opportunistic",
+    "inc-5": "targeted"
+  },
+
+  "initial_access": {
+    "technique": "T1566.001",
+    "delivery": "attachment",
+    "patient_zero": "ws-fin04"
+  },
+
+  "credential_access": {
+    "technique": "T1003.001",
+    "target_host": "ws-fin04",
+    "method": "comsvcs_minidump"
+  },
+
+  "lateral_and_persistence": {
+    "lateral_technique": "T1021.001",
+    "persistence": ["T1547.001", "T1053.005"]
+  },
+
+  "c2": {
+    "technique": "T1071.001",
+    "beacon_interval_seconds": 60,
+    "c2_domain": "cdn-telemetry.example"
+  },
+
+  "exfil": {
+    "technique": "T1567.002",
+    "destination": "sync.filevault.example"
+  },
+
+  "killchain": {
+    "order": ["T1566.001", "T1071.001", "T1003.001", "T1547.001", "T1021.001", "T1567.002"],
+    "campaign_classification": "targeted"
+  }
+}

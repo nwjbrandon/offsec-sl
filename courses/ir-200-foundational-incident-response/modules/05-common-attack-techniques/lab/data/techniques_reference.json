@@ -1,0 +1,37 @@
+{
+  "_note": "Accepted answer tokens for the grader. Values are case-insensitive; spaces fold to underscores. MITRE ATT&CK IDs are accepted with or without the sub-technique (T1566 or T1566.001), but the lab wants the most specific ID that the evidence supports.",
+  "classification_values": ["opportunistic", "targeted"],
+  "mitre_catalogue": {
+    "T1566.001": "Phishing: Spearphishing Attachment",
+    "T1566.002": "Phishing: Spearphishing Link",
+    "T1110.003": "Brute Force: Password Spraying",
+    "T1003.001": "OS Credential Dumping: LSASS Memory",
+    "T1021.001": "Remote Services: Remote Desktop Protocol",
+    "T1021.002": "Remote Services: SMB/Windows Admin Shares",
+    "T1047": "Windows Management Instrumentation",
+    "T1547.001": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+    "T1053.005": "Scheduled Task/Job: Scheduled Task",
+    "T1543.003": "Create or Modify System Process: Windows Service",
+    "T1071.001": "Application Layer Protocol: Web Protocols",
+    "T1573": "Encrypted Channel",
+    "T1041": "Exfiltration Over C2 Channel",
+    "T1048": "Exfiltration Over Alternative Protocol",
+    "T1567.002": "Exfiltration to Cloud Storage"
+  },
+  "accepted_tokens": {
+    "initial_access.technique": ["T1566.001", "T1566"],
+    "initial_access.delivery": ["attachment", "link"],
+    "credential_access.technique": ["T1003.001", "T1003"],
+    "credential_access.method": ["comsvcs_minidump", "lsass_dump", "minidump"],
+    "lateral_and_persistence.lateral_technique": ["T1021.001", "T1021", "rdp"],
+    "lateral_and_persistence.persistence": ["T1547.001", "T1053.005"],
+    "c2.technique": ["T1071.001", "T1071"],
+    "c2.beacon_interval_seconds": "integer in the range 55-65",
+    "exfil.technique": ["T1567.002", "T1567"],
+    "killchain.campaign_classification": ["targeted", "opportunistic"]
+  },
+  "killchain_techniques_to_order": [
+    "T1566.001", "T1071.001", "T1003.001", "T1547.001", "T1021.001", "T1567.002"
+  ],
+  "killchain_order_hint": "Order the six technique IDs above by the time of their FIRST observation in the telemetry (earliest first)."
+}
