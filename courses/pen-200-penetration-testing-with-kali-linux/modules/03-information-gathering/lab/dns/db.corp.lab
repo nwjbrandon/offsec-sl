@@ -1,0 +1,24 @@
+$TTL    3600
+@       IN      SOA     ns1.corp.lab. helpdesk.corp.lab. (
+                        2026121601      ; Serial
+                        3600            ; Refresh
+                        600             ; Retry
+                        604800          ; Expire
+                        3600 )          ; Negative cache TTL
+;
+@               IN      NS      ns1.corp.lab.
+@               IN      MX  10  mail.corp.lab.
+@               IN      TXT     "v=spf1 mx -all"
+
+; --- Hosts an external observer could guess or find in the website footprint -
+ns1             IN      A       10.80.3.2
+www             IN      A       10.80.3.10
+intranet        IN      A       10.80.3.10
+appsrv01        IN      A       10.80.3.10
+mail            IN      A       10.80.3.11
+smb             IN      A       10.80.3.10
+
+; --- Records that are NOT linked anywhere and only a zone transfer reveals ----
+vpn-admin       IN      A       10.80.3.250
+dev-staging     IN      A       10.80.3.60
+flag            IN      TXT     "FLAG-DNS-e4480c93"

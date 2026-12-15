@@ -1,0 +1,8 @@
+CORP intranet - shift handover notes (staging copy)
+---------------------------------------------------
+- File server "appsrv01" exposes a //appsrv01/public share, guest readable.
+- Service account svc-backup is used by the nightly job.
+- Reminder: SNMP is still on with the default community across the estate.
+- Mail server answers VRFY; stop exposing it before launch.
+
+(No flag here - this file just corroborates what the other services leak.)

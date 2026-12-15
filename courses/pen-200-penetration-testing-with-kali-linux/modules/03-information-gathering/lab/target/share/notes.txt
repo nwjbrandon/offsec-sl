@@ -1,0 +1,11 @@
+PUBLIC SHARE - handover notes
+=============================
+Anyone on the network can read this share (guest access is on). That is the
+finding. A real file server should never let an anonymous session read staff
+material.
+
+Share flag: FLAG-SMB-3b8d41f0
+
+Reminder for staff:
+- Service account for the backup job: svc-backup
+- The "backups" share is restricted to svc-backup only.

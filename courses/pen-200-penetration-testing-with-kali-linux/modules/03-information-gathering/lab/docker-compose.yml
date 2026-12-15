@@ -1,0 +1,71 @@
+# PEN-200 Module 03 - Information Gathering lab
+#
+# A LOCAL, LEGAL, self-contained recon range. Three containers on ONE private
+# bridge network:
+#   - kali   : pinned Kali attacker you drive the enumeration from
+#   - target : a purpose-built multi-service box (web / SMTP / SMB / SNMP)
+#   - dns     : a small authoritative nameserver for the fake "corp.lab" zone
+#
+# NOTHING is published to the host. Every service is reachable only from the
+# attacker, on the private network, by container name. Do NOT add a host-side
+# "ports:" mapping to any service here - that would expose it on your LAN.
+#
+# The target and dns images are built locally from the Dockerfiles beside this
+# file, both FROM a DATE-PINNED Debian base, so a rebuild is reproducible. The
+# Kali tag is "latest" (a rolling release); pin its digest for an exact run -
+# see README.md "Reproducibility / pinning".
+services:
+  kali:
+    image: kalilinux/kali-rolling:latest
+    container_name: pen200-m03-kali
+    command: ["sleep", "infinity"]   # stay alive so you can `docker exec` in
+    init: true
+    tty: true
+    # Optional: give nmap raw-socket / SYN-scan capability from the attacker.
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    networks:
+      - recon
+
+  target:
+    build:
+      context: ./target
+    image: pen200-m03-target:1.0
+    container_name: pen200-m03-target
+    hostname: appsrv01
+    init: true
+    # tcp/25 smtp, tcp/80 http, tcp/139+445 smb, udp/161 snmp - NONE published.
+    expose:
+      - "25"
+      - "80"
+      - "139"
+      - "445"
+      - "161/udp"
+    networks:
+      recon:
+        aliases:
+          # Names the dns zone also points at, so lab stays consistent.
+          - appsrv01.corp.lab
+          - mail.corp.lab
+          - intranet.corp.lab
+
+  dns:
+    build:
+      context: ./dns
+    image: pen200-m03-dns:1.0
+    container_name: pen200-m03-dns
+    hostname: ns1
+    init: true
+    expose:
+      - "53"
+      - "53/udp"
+    networks:
+      recon:
+        aliases:
+          - ns1.corp.lab
+
+networks:
+  recon:
+    name: pen200-m03-recon
+    driver: bridge

@@ -1,0 +1,13 @@
+options {
+    directory "/var/cache/bind";
+
+    // Answer everything on the lab network (this is a closed, local lab).
+    listen-on { any; };
+    listen-on-v6 { none; };
+    allow-query { any; };
+
+    // No recursion: this box is authoritative only.
+    recursion no;
+
+    dnssec-validation no;
+};

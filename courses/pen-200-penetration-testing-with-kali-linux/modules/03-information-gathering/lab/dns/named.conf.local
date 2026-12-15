@@ -1,0 +1,7 @@
+// The corp.lab zone. NOTE the deliberate misconfiguration: allow-transfer is
+// open to any client, so a full AXFR zone transfer succeeds from anywhere.
+zone "corp.lab" {
+    type master;
+    file "/etc/bind/db.corp.lab";
+    allow-transfer { any; };   // MISCONFIG: should be limited to secondaries
+};
