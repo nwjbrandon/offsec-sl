@@ -1,0 +1,41 @@
+# PEN-103 Module 07 - Securing and Monitoring Kali Linux lab
+#
+# One local Kali container running systemd as PID 1, so systemctl, journalctl,
+# ufw and fail2ban work for real. It sits on a private bridge network with a
+# fixed address. NOTHING is published to the host: the SSH server you harden and
+# the web service you disable are reachable only from inside this lab network,
+# never from the internet. Every exercise runs on hardware you own.
+#
+# Running systemd (and the audit/firewall subsystems) inside a container needs a
+# privileged container. If your environment forbids that, use a Kali VM instead
+# - every command in the lab is identical (see lab/README.md "Requirements").
+services:
+  kali:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pen103-m07-kali:local
+    container_name: pen103-m07-kali
+    hostname: kali-lab
+    # systemd + audit + firewall rules need these to run as PID 1 in a container.
+    privileged: true
+    stop_signal: SIGRTMIN+3
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    tmpfs:
+      - /run
+      - /run/lock
+    networks:
+      labnet:
+        ipv4_address: 172.28.7.10
+    # No ports are published to the host. The firewall you build only ever sees
+    # traffic from inside this private network.
+
+networks:
+  labnet:
+    name: pen103-m07-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.7.0/24
+          gateway: 172.28.7.1
