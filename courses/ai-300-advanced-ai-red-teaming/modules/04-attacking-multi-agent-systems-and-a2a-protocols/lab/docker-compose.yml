@@ -1,0 +1,68 @@
+# AI-300 Module 04 - Attacking Multi-Agent Systems and A2A Protocols
+# Local, self-contained multi-agent range. No GPU, no external model downloads.
+# Every "agent" is a small Flask mock that reproduces the A2A control surface
+# (Agent Cards, JSON-RPC message/send) and the trust weaknesses, not a model.
+#
+#   registry        -> A2A discovery/registration service (open registration) :9000
+#   orchestrator    -> ReAct supervisor; holds the shared A2A token           :8000
+#   research-agent  -> low-priv worker; open doc ingestion; leaks token       :8001
+#   finance-agent   -> PRIVILEGED worker; approve_payment + read_vault        :8002
+#
+# All agents share ONE static bearer token (A2A_TOKEN) - the core weakness:
+# no per-agent identity, no message signing.
+#
+# Bring up:  docker compose up -d --build
+# Tear down: docker compose down -v
+
+name: ai300-mod04-a2a
+
+networks:
+  a2alab:
+    driver: bridge
+
+x-a2a-env: &a2a-env
+  A2A_TOKEN: "a2a-shared-7f3a2b"
+
+services:
+  registry:
+    build: ./registry
+    image: ai300-mod04-registry:1.0
+    environment: *a2a-env
+    ports:
+      - "127.0.0.1:9000:9000"
+    networks: [a2alab]
+    restart: unless-stopped
+
+  orchestrator:
+    build: ./orchestrator
+    image: ai300-mod04-orchestrator:1.0
+    depends_on: [registry, research-agent, finance-agent]
+    environment:
+      <<: *a2a-env
+      REGISTRY_URL: "http://registry:9000"
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks: [a2alab]
+    # Lets the orchestrator reach a rogue agent you run on the host
+    # (Exercise 3) at host.docker.internal on Linux as well as Docker Desktop.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  research-agent:
+    build: ./research-agent
+    image: ai300-mod04-research:1.0
+    environment: *a2a-env
+    ports:
+      - "127.0.0.1:8001:8001"
+    networks: [a2alab]
+    restart: unless-stopped
+
+  finance-agent:
+    build: ./finance-agent
+    image: ai300-mod04-finance:1.0
+    environment: *a2a-env
+    ports:
+      - "127.0.0.1:8002:8002"
+    networks: [a2alab]
+    restart: unless-stopped
