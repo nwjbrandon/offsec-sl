@@ -1,0 +1,25 @@
+# PEN-103 Module 09 - Advanced Usage lab.
+#
+# One local Kali container on a private bridge network. The work is shell
+# scripting and text processing, so this is a plain container running
+# `sleep infinity`; you work inside it with `docker exec`.
+#
+# The container needs outbound internet ONCE, at build time, to install the few
+# extra packages in the Dockerfile. After it is built the exercises run fully
+# offline against the bundled sample data. Nothing is published to your host.
+services:
+  kali:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pen103-m09-kali:local
+    container_name: pen103-m09-kali
+    hostname: kali-adv
+    networks:
+      - labnet
+    # No ports published to the host.
+
+networks:
+  labnet:
+    name: pen103-m09-net
+    driver: bridge

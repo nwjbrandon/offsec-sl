@@ -1,0 +1,9 @@
+#!/bin/sh
+# live-build 'auto/config' wrapper: records the build options. Edited rarely.
+# This is a TRIMMED, illustrative version for reading only - not a full build.
+set -e
+lb config noauto \
+    --distribution kali-rolling \
+    --architecture amd64 \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    "${@}"

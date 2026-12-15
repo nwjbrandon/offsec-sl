@@ -1,0 +1,4 @@
+#!/bin/sh
+# Hook: disable a service in the built image so it does not start on boot.
+set -e
+systemctl disable bluetooth.service || true

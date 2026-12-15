@@ -1,0 +1,11 @@
+Dec 16 08:10:01 kali sshd[1201]: Failed password for root from 203.0.113.9 port 50122 ssh2
+Dec 16 08:10:03 kali sshd[1201]: Failed password for root from 203.0.113.9 port 50124 ssh2
+Dec 16 08:10:05 kali sshd[1201]: Failed password for invalid user admin from 203.0.113.9 port 50130 ssh2
+Dec 16 08:10:07 kali sshd[1201]: Failed password for root from 203.0.113.9 port 50140 ssh2
+Dec 16 08:11:00 kali sshd[1250]: Accepted password for kali from 192.0.2.8 port 51002 ssh2
+Dec 16 08:12:01 kali sshd[1301]: Failed password for invalid user oracle from 198.51.100.4 port 40022 ssh2
+Dec 16 08:12:03 kali sshd[1301]: Failed password for invalid user postgres from 198.51.100.4 port 40024 ssh2
+Dec 16 08:13:10 kali sudo:     kali : TTY=pts/0 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/apt update
+Dec 16 08:14:01 kali sshd[1360]: Failed password for root from 203.0.113.9 port 50150 ssh2
+Dec 16 08:15:00 kali sshd[1402]: Accepted publickey for kali from 192.0.2.8 port 51010 ssh2
+Dec 16 08:16:22 kali sshd[1455]: Failed password for invalid user test from 198.51.100.99 port 42000 ssh2

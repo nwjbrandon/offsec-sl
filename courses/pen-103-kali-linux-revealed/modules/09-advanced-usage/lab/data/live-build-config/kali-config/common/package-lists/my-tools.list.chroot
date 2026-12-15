@@ -1,0 +1,9 @@
+# Packages to INCLUDE in the custom Kali image.
+# One package name per line; comments start with '#'.
+# live-build installs each of these into the image's root filesystem (chroot)
+# during the build, exactly as 'apt install' would on a running system.
+nmap
+tcpdump
+jq
+tmux
+git

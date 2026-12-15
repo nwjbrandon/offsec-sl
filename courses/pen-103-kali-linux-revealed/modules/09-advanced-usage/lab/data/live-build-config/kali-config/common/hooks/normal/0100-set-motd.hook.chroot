@@ -1,0 +1,10 @@
+#!/bin/sh
+# A live-build HOOK: a script run INSIDE the image's chroot during the build.
+# Whatever it changes becomes part of the finished ISO. This one writes a
+# custom message-of-the-day banner.
+set -e
+cat > /etc/motd <<'BANNER'
+================================================
+  Custom Kali build - authorised use only
+================================================
+BANNER
