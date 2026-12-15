@@ -1,0 +1,114 @@
+{
+  "metadata": {
+    "case_id": "IR-2026-0417",
+    "title": "Phishing-led intrusion and data exfiltration, WKSTN-07 / SRV-FILE01",
+    "severity": "high",
+    "category": "data_breach",
+    "handler": "r.santos",
+    "status": "closed",
+    "first_activity_at": "2026-12-09T14:02:00Z",
+    "detected_at": "2026-12-10T08:15:00Z",
+    "contained_at": "2026-12-10T11:00:00Z",
+    "resolved_at": "2026-12-11T15:00:00Z"
+  },
+  "evidence": [
+    {
+      "evidence_id": "E-001",
+      "description": "WKSTN-07 volatile memory image (WKSTN-07.mem)",
+      "source_host": "WKSTN-07",
+      "acquired_by": "d.okafor",
+      "acquired_at": "2026-12-10T09:35:00Z",
+      "method": "winpmem 4.0.rc2 (live RAM capture)",
+      "sha256": "5408f90e0bacf052983e25eb7339e83396b7d1443a44ad8b63994cf15344c40b",
+      "storage_location": "evidence-vault://meridian/IR-2026-0417/E-001",
+      "custody": [
+        { "at": "2026-12-10T09:35:00Z", "action": "acquired", "from": "WKSTN-07", "to": "d.okafor" },
+        { "at": "2026-12-10T10:20:00Z", "action": "transferred", "from": "d.okafor", "to": "evidence-vault" },
+        { "at": "2026-12-10T13:00:00Z", "action": "checked_out", "from": "evidence-vault", "to": "d.okafor" },
+        { "at": "2026-12-10T18:00:00Z", "action": "returned", "from": "d.okafor", "to": "evidence-vault" }
+      ]
+    },
+    {
+      "evidence_id": "E-002",
+      "description": "WKSTN-07 disk image (WKSTN-07.disk.E01)",
+      "source_host": "WKSTN-07",
+      "acquired_by": "d.okafor",
+      "acquired_at": "2026-12-10T10:30:00Z",
+      "method": "FTK Imager 4.7.1 via hardware write-blocker (E01)",
+      "sha256": "accbbf48034c76488bc359e32dfd9ae77fd35aae45c2a7667802e78994e9ac3a",
+      "storage_location": "evidence-vault://meridian/IR-2026-0417/E-002",
+      "custody": [
+        { "at": "2026-12-10T10:30:00Z", "action": "acquired", "from": "WKSTN-07", "to": "d.okafor" },
+        { "at": "2026-12-10T11:05:00Z", "action": "transferred", "from": "d.okafor", "to": "evidence-vault" }
+      ]
+    },
+    {
+      "evidence_id": "E-003",
+      "description": "EDR/Sysmon record export (edr_export.jsonl)",
+      "source_host": "SIEM/EDR",
+      "acquired_by": "a.chen",
+      "acquired_at": "2026-12-10T08:50:00Z",
+      "method": "EDR console signed export",
+      "sha256": "2836d0c90a6b229bead0a05023b0f56ba635748336134131b11397b0932689bc",
+      "storage_location": "evidence-vault://meridian/IR-2026-0417/E-003",
+      "custody": [
+        { "at": "2026-12-10T08:50:00Z", "action": "acquired", "from": "SIEM/EDR", "to": "a.chen" },
+        { "at": "2026-12-10T09:10:00Z", "action": "transferred", "from": "a.chen", "to": "evidence-vault" }
+      ]
+    },
+    {
+      "evidence_id": "E-004",
+      "description": "Finance staging archive (finance_staging.7z)",
+      "source_host": "SRV-FILE01",
+      "acquired_by": "d.okafor",
+      "acquired_at": "2026-12-10T13:20:00Z",
+      "method": "copied from \\Finance\\tmp via write-blocker",
+      "sha256": "620b65604deb2e21620ff4f08f3b01e161a91ccd3967be10f79e885020df3ea6",
+      "storage_location": "evidence-vault://meridian/IR-2026-0417/E-004",
+      "custody": [
+        { "at": "2026-12-10T13:20:00Z", "action": "acquired", "from": "SRV-FILE01", "to": "d.okafor" },
+        { "at": "2026-12-10T14:00:00Z", "action": "transferred", "from": "d.okafor", "to": "evidence-vault" }
+      ]
+    }
+  ],
+  "timeline": [
+    { "at": "2026-12-09T14:02:00Z", "event": "jmartin opened phishing attachment invoice_q4_remittance.docm on WKSTN-07 (T1566)", "evidence": "E-003 rec s-001", "actor": "jmartin / attacker" },
+    { "at": "2026-12-09T14:03:00Z", "event": "WINWORD spawned encoded PowerShell; C2 beacon to cdn-sync-update.net / 198.51.100.23:443 (T1059.001, T1071)", "evidence": "E-003 rec s-002/s-003", "actor": "attacker" },
+    { "at": "2026-12-09T14:05:00Z", "event": "Run-key persistence set (OneDriveSync -> svchost_update.exe) (T1547.001)", "evidence": "E-003 rec s-004", "actor": "attacker" },
+    { "at": "2026-12-09T14:20:00Z", "event": "LSASS memory dumped via comsvcs.dll MiniDump (T1003.001)", "evidence": "E-003 rec s-008", "actor": "attacker" },
+    { "at": "2026-12-09T16:45:00Z", "event": "Lateral movement via PsExec WKSTN-07 -> SRV-FILE01 as svc_fileadmin (T1021.002)", "evidence": "E-003 rec s-010/w-004", "actor": "attacker" },
+    { "at": "2026-12-09T17:10:00Z", "event": "Finance share accessed; 7z archive staged in \\Finance\\tmp", "evidence": "E-004", "actor": "attacker" },
+    { "at": "2026-12-09T22:30:00Z", "event": "~2.3 GB exfiltrated from WKSTN-07 to 198.51.100.23 (T1041)", "evidence": "E-003 rec n-004", "actor": "attacker" },
+    { "at": "2026-12-10T08:15:00Z", "event": "Incident confirmed by Tier-2 triage (detection point)", "evidence": "E-003 / SIEM alert", "actor": "a.chen" },
+    { "at": "2026-12-10T11:00:00Z", "event": "WKSTN-07 isolated from network (containment point)", "evidence": "ops chat TSK-03", "actor": "t.nguyen" },
+    { "at": "2026-12-10T12:30:00Z", "event": "svc_fileadmin disabled and reset; SRV-FILE01 isolated", "evidence": "ops chat TSK-04", "actor": "t.nguyen" },
+    { "at": "2026-12-11T15:00:00Z", "event": "Eradication/recovery complete; incident resolved and case closed", "evidence": "ops chat", "actor": "r.santos" }
+  ],
+  "iocs": [
+    { "type": "domain", "value": "cdn-sync-update.net" },
+    { "type": "ipv4", "value": "198.51.100.23" },
+    { "type": "sha256", "value": "e81dd9c8b9e5f785d65f280858eea5ac21c67eee1cb9f585e26b390c7962d5ce" },
+    { "type": "sha256", "value": "90c56ff0fc567c01e6551f751da76c5b8240087ebf2bc7956eb910d6537f5f1a" },
+    { "type": "registry", "value": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\OneDriveSync" }
+  ],
+  "tasks": [
+    { "id": "TSK-01", "description": "Acquire volatile memory from WKSTN-07", "owner": "d.okafor", "status": "done" },
+    { "id": "TSK-02", "description": "Acquire disk image of WKSTN-07", "owner": "d.okafor", "status": "done" },
+    { "id": "TSK-03", "description": "Isolate WKSTN-07 from the network", "owner": "t.nguyen", "status": "done" },
+    { "id": "TSK-04", "description": "Disable svc_fileadmin and force credential reset", "owner": "t.nguyen", "status": "done" },
+    { "id": "TSK-05", "description": "Block cdn-sync-update.net / 198.51.100.23 at proxy and firewall", "owner": "s.patel", "status": "done" },
+    { "id": "TSK-06", "description": "Notify stakeholders (legal + exec on-call) re: data breach", "owner": "r.santos", "status": "done" }
+  ],
+  "metrics": {
+    "mttd_minutes": 1093,
+    "time_to_contain_minutes": 165,
+    "mttr_minutes": 1845
+  },
+  "handoff": {
+    "receiving_team": "DFIR / post-mortem team",
+    "current_status": "closed",
+    "summary": "Phishing document opened by jmartin on WKSTN-07 led to encoded-PowerShell C2, LSASS credential theft, PsExec lateral movement to SRV-FILE01 using svc_fileadmin, and ~2.3 GB exfiltration of Finance data to 198.51.100.23. Contained by 11:00 UTC on 2026-12-10, resolved 2026-12-11 15:00 UTC.",
+    "outstanding_tasks": [],
+    "next_steps": "DFIR to produce the post-mortem report (Module 12); legal to complete breach-notification assessment; validate rebuilt WKSTN-07 and SRV-FILE01 in monitoring for 30 days; confirm svc_fileadmin rotation propagated."
+  }
+}

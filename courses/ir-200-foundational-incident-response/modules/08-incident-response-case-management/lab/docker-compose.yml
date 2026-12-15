@@ -1,0 +1,12 @@
+services:
+  casemgmt:
+    build: .
+    image: ir200-m08-casemgmt:1.0.0
+    container_name: ir200-m08-casemgmt
+    ports:
+      - "8680:5000"
+    volumes:
+      # Mount the arriving incident artifacts read-only so the grader serves them
+      # and you can also read them straight off disk.
+      - ./intake:/intake:ro
+    restart: unless-stopped

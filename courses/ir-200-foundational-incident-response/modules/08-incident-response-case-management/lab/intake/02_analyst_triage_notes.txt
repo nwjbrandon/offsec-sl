@@ -1,0 +1,25 @@
+a.chen - scratch triage notes - do not treat as final, IR to formalise into the case timeline
+all timestamps UTC unless noted. source = EDR export (evidence E-003) unless I say otherwise.
+
+INTRUSION (what the attacker did) - 2026-12-09
+  14:02  jmartin double-clicks invoice_q4_remittance.docm on WKSTN-07        [E-003 rec s-001]
+         - file sha256 e81dd9c8b9e5f785d65f280858eea5ac21c67eee1cb9f585e26b390c7962d5ce
+  14:03  WINWORD.EXE -> powershell.exe -enc ...  beacon to cdn-sync-update.net (198.51.100.23:443)
+                                                                              [E-003 rec s-002/s-003]
+  14:05  persistence: HKCU\Software\Microsoft\Windows\CurrentVersion\Run\OneDriveSync set
+         -> C:\Users\jmartin\AppData\Roaming\svchost_update.exe               [E-003 rec s-004]
+         - dropped loader sha256 90c56ff0fc567c01e6551f751da76c5b8240087ebf2bc7956eb910d6537f5f1a
+  14:20  LSASS dump via rundll32 comsvcs.dll MiniDump                         [E-003 rec s-008]
+  16:45  PsExec WKSTN-07 -> SRV-FILE01 (10.0.20.15), auth as svc_fileadmin    [E-003 rec s-010/w-004]
+  17:10  SRV-FILE01: Finance share accessed, 7z archive staged in \Finance\tmp  (not timeline-critical)
+  22:30  WKSTN-07 -> 198.51.100.23  ~2.3 GB outbound (exfil of staged archive) [E-003 rec n-004]
+
+RESPONSE (so far)
+  2026-12-10 08:15  I confirmed the incident (detection point)
+
+things I am NOT calling IOCs (leave them off the indicator list):
+  - 10.0.20.15  (SRV-FILE01) - that's our own file server, the victim, not an indicator
+  - 10.0.5.9    (SCAN01)     - authorised vuln scanner, noisy on 445 but benign
+  - 10.0.12.37  (WKSTN-07)   - patient zero, our asset, not an indicator
+
+ATT&CK I mapped: T1566 -> T1059.001 -> T1071 -> T1547.001 -> T1003.001 -> T1021.002 -> T1041

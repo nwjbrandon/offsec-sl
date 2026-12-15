@@ -1,0 +1,13 @@
+{
+  "_comment": "Raw observable export from the EDR console for WKSTN-07 / SRV-FILE01. This is a DUMP, not a curated IOC list. It mixes genuine attacker indicators with internal/benign observables. IR must curate: keep the attacker indicators, drop anything that is our own infrastructure or an authorised tool. Confidence is the console's guess, not a verdict.",
+  "observables": [
+    { "value": "cdn-sync-update.net", "kind": "domain", "note": "beacon destination, registered 2026-11-29, low reputation", "confidence": "high" },
+    { "value": "198.51.100.23", "kind": "ip", "note": "C2 IP behind cdn-sync-update.net, port 443", "confidence": "high" },
+    { "value": "e81dd9c8b9e5f785d65f280858eea5ac21c67eee1cb9f585e26b390c7962d5ce", "kind": "filehash-sha256", "note": "invoice_q4_remittance.docm (phishing attachment)", "confidence": "high" },
+    { "value": "90c56ff0fc567c01e6551f751da76c5b8240087ebf2bc7956eb910d6537f5f1a", "kind": "filehash-sha256", "note": "svchost_update.exe (dropped loader, Run-key persistence)", "confidence": "high" },
+    { "value": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\OneDriveSync", "kind": "registry", "note": "persistence Run key pointing at the loader", "confidence": "high" },
+    { "value": "10.0.20.15", "kind": "ip", "note": "SRV-FILE01 - internal file server that was accessed", "confidence": "low" },
+    { "value": "10.0.5.9", "kind": "ip", "note": "SCAN01 - lots of 445 traffic last night", "confidence": "low" },
+    { "value": "10.0.12.37", "kind": "ip", "note": "WKSTN-07 - the originating workstation", "confidence": "low" }
+  ]
+}

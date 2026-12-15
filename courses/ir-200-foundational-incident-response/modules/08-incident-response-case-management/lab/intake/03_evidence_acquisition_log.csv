@@ -1,0 +1,19 @@
+# Evidence acquisition log - Meridian Logistics IR - case IR-2026-0417
+# All timestamps UTC. "operator" = who performed the acquisition. Hashes are sha256 computed at acquisition.
+# Custody notes are free text below the table; IR must turn them into a proper chain of custody per item.
+evidence_id,item,source_host,operator,acquired_at,method,sha256,storage_location
+E-001,WKSTN-07 volatile memory image (WKSTN-07.mem),WKSTN-07,d.okafor,2026-12-10T09:35:00Z,winpmem 4.0.rc2 (live RAM capture),5408f90e0bacf052983e25eb7339e83396b7d1443a44ad8b63994cf15344c40b,evidence-vault://meridian/IR-2026-0417/E-001
+E-002,WKSTN-07 disk image (WKSTN-07.disk.E01),WKSTN-07,d.okafor,2026-12-10T10:30:00Z,FTK Imager 4.7.1 via hardware write-blocker (E01),accbbf48034c76488bc359e32dfd9ae77fd35aae45c2a7667802e78994e9ac3a,evidence-vault://meridian/IR-2026-0417/E-002
+E-003,EDR/Sysmon record export (edr_export.jsonl),SIEM/EDR,a.chen,2026-12-10T08:50:00Z,EDR console signed export,2836d0c90a6b229bead0a05023b0f56ba635748336134131b11397b0932689bc,evidence-vault://meridian/IR-2026-0417/E-003
+E-004,Finance staging archive (finance_staging.7z),SRV-FILE01,d.okafor,2026-12-10T13:20:00Z,copied from \Finance\tmp via write-blocker,620b65604deb2e21620ff4f08f3b01e161a91ccd3967be10f79e885020df3ea6,evidence-vault://meridian/IR-2026-0417/E-004
+
+# --- Custody notes (chronological, per item) ---
+# E-001: 09:35 d.okafor acquired from WKSTN-07; 10:20 d.okafor sealed & transferred to evidence-vault
+#        (hash re-verified, matches); 13:00 d.okafor checked it out of the vault for analysis;
+#        18:00 d.okafor returned it to the vault.
+# E-002: 10:30 d.okafor acquired from WKSTN-07; 11:05 d.okafor transferred to evidence-vault (hash verified).
+# E-003: 08:50 a.chen acquired (exported) from the EDR console; 09:10 a.chen transferred to evidence-vault.
+# E-004: 13:20 d.okafor acquired from SRV-FILE01; 14:00 d.okafor transferred to evidence-vault.
+#
+# Reminder: a chain of custody must START at acquisition and END back in the vault (current storage),
+# each handoff's "from" must equal the previous handoff's "to", and times only move forward.

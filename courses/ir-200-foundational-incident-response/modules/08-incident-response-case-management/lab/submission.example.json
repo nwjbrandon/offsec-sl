@@ -1,0 +1,64 @@
+{
+  "_howto": "Copy to case.json and fill in as you work, reading the artifacts in intake/ (or GET /intake/<name>). POST to http://localhost:8680/grade. Partial submissions are scored. All timestamps are UTC ISO-8601 (trailing Z).",
+
+  "_metadata_choices": "severity: low|medium|high|critical  category: malware|unauthorized_access|data_breach|dos|policy_violation  status: open|investigating|contained|eradicated|closed",
+  "metadata": {
+    "case_id": "",
+    "title": "",
+    "severity": "",
+    "category": "",
+    "handler": "",
+    "status": "",
+    "first_activity_at": "",
+    "detected_at": "",
+    "contained_at": "",
+    "resolved_at": ""
+  },
+
+  "_evidence_howto": "One object per item (E-001..E-004). custody is a list of {at, action, from, to}; it must start with an acquisition, times strictly increase, each from == previous to, and it must end back at evidence-vault.",
+  "evidence": [
+    {
+      "evidence_id": "E-001",
+      "description": "",
+      "source_host": "",
+      "acquired_by": "",
+      "acquired_at": "",
+      "method": "",
+      "sha256": "",
+      "storage_location": "",
+      "custody": [
+        { "at": "", "action": "acquired", "from": "", "to": "" }
+      ]
+    }
+  ],
+
+  "_timeline_howto": "One object per event. Cite the evidence that proves it. List entries in ascending time order.",
+  "timeline": [
+    { "at": "", "event": "", "evidence": "", "actor": "" }
+  ],
+
+  "_iocs_howto": "Attacker indicators only. Do NOT list your own hosts, the victim server, or the authorised scanner.",
+  "iocs": [
+    { "type": "domain", "value": "" }
+  ],
+
+  "_tasks_choices": "status: open|in_progress|blocked|done",
+  "tasks": [
+    { "id": "TSK-01", "description": "", "owner": "", "status": "" }
+  ],
+
+  "_metrics_howto": "Integers in minutes, computed from the four metadata timestamps.",
+  "metrics": {
+    "mttd_minutes": 0,
+    "time_to_contain_minutes": 0,
+    "mttr_minutes": 0
+  },
+
+  "handoff": {
+    "receiving_team": "",
+    "current_status": "",
+    "summary": "",
+    "outstanding_tasks": [],
+    "next_steps": ""
+  }
+}
