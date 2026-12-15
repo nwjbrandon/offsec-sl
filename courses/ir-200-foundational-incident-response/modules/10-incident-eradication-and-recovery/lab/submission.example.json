@@ -1,0 +1,50 @@
+{
+  "_howto": "Copy to remediation_plan.json and fill it in from the telemetry in intake/ (or GET /intake/<name>). POST to http://localhost:8690/grade. Partial submissions are scored. Use the exact token values from 20_remediation_catalog.md.",
+
+  "_footholds_howto": "One object per persistence mechanism / foothold. 'locator' is the concrete path or account name. You assign 'id' (F1, F2, ...) and reuse it below. List ONLY malicious items — do not include legitimate jobs, units, accounts, keys or SUID binaries.",
+  "footholds": [
+    { "id": "F1", "type": "webshell", "locator": "", "evidence": "" },
+    { "id": "F2", "type": "cron", "locator": "", "evidence": "" },
+    { "id": "F3", "type": "systemd_service", "locator": "", "evidence": "" },
+    { "id": "F4", "type": "systemd_timer", "locator": "", "evidence": "" },
+    { "id": "F5", "type": "account", "locator": "", "evidence": "" },
+    { "id": "F6", "type": "ssh_key", "locator": "", "evidence": "" },
+    { "id": "F7", "type": "suid_backdoor", "locator": "", "evidence": "" },
+    { "id": "F8", "type": "loader_rootkit", "locator": "", "evidence": "" }
+  ],
+
+  "_root_cause_howto": "The initial-access vector and the specific vulnerability (see 18_app_and_patch_state.txt).",
+  "root_cause": {
+    "initial_vector": "",
+    "cve": "",
+    "fixed_version": "",
+    "remediation": ""
+  },
+
+  "_eradication_howto": "One action per foothold. Reference the foothold by its id. action is one of: delete_file, remove_unit, delete_account, remove_ssh_key, patch_software, rotate_credential, rebuild_host, restore_from_backup.",
+  "eradication": [
+    { "foothold": "F1", "action": "", "target": "" }
+  ],
+
+  "_recovery_howto": "An ORDERED list of recovery phases. Order matters — the grader enforces safe sequencing.",
+  "recovery_plan": [
+    "preserve_evidence",
+    "eradicate_footholds",
+    "remediate_root_cause",
+    "rotate_credentials",
+    "enhanced_monitoring",
+    "validate_eradication",
+    "restore_connectivity",
+    "close_incident"
+  ],
+
+  "_validation_howto": "One check per foothold proving it is gone. Reference the foothold by its id; method is how you prove absence (ideally from outside the suspect OS).",
+  "validation": [
+    { "foothold": "F1", "method": "" }
+  ],
+
+  "_capstone_howto": "Decide rebuild vs clean, and define when the incident can be closed.",
+  "rebuild_decision": { "decision": "", "rationale": "" },
+  "exit_criteria": [],
+  "monitoring": []
+}

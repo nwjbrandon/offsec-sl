@@ -1,0 +1,12 @@
+services:
+  eradication:
+    build: .
+    image: ir200-m10-eradication:1.0.0
+    container_name: ir200-m10-eradication
+    ports:
+      - "8690:5000"
+    volumes:
+      # Mount the contained host's telemetry read-only so the grader serves it and you
+      # can also read it straight off disk.
+      - ./intake:/intake:ro
+    restart: unless-stopped

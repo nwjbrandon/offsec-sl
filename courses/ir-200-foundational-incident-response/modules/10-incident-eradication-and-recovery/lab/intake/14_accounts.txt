@@ -1,0 +1,26 @@
+# Account state on WEB01 (captured 2026-12-14T09:30Z)
+
+### awk -F: '($3==0){print $1}' /etc/passwd    # every UID-0 account
+root
+ftpadmin        # <-- SECOND UID-0 account. There must be exactly one UID-0 account (root).
+
+### tail of /etc/passwd  (newest service-looking accounts last)
+mysql:x:114:120:MariaDB Server,,,:/nonexistent:/bin/false
+deploy:x:1000:1000:Deploy Admin:/home/deploy:/bin/bash          # legitimate admin (created at build)
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin            # legitimate web user
+ftpadmin:x:0:0:ftp admin:/home/ftpadmin:/bin/bash               # <-- ROGUE: UID 0, GID 0, shell, added Dec 11
+
+### grep ftpadmin /etc/shadow
+ftpadmin:$6$Zt9...REDACTED...:20068:0:99999:7:::                 # has a password hash — interactive login
+
+### /etc/sudoers and /etc/sudoers.d/
+%sudo   ALL=(ALL:ALL) ALL                                        # stock
+deploy  ALL=(ALL:ALL) NOPASSWD: /usr/bin/apt, /bin/systemctl     # legitimate scoped admin rights
+# (no rogue sudoers entries — the attacker used the UID-0 account instead)
+
+### group membership of note
+sudo:x:27:deploy
+# www-data is NOT in sudo/admin groups (as expected for a web user).
+
+# Only root should have UID 0. ftpadmin is a rogue account and a backdoor; its presence (a UID-0
+# account the attacker can log into directly) is part of what makes this a ROOT-level compromise.

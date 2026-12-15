@@ -1,0 +1,44 @@
+# Application + patch state on WEB01 (captured 2026-12-14T09:30Z)  -- ROOT CAUSE evidence
+
+### cat /var/www/html/VERSION
+ParcelTrack 2.3.1
+
+### dpkg -l | grep -i parceltrack
+ii  parceltrack   2.3.1-1   all   ParcelTrack customer parcel-tracking portal
+
+### apache2 -v
+Server version: Apache/2.4.52 (Ubuntu)      # current on 22.04; not the entry vector
+
+### Vendor advisory on file (security mailing-list archive, saved by the IR team)
+-------------------------------------------------------------------------------
+PARCELTRACK SECURITY ADVISORY  PT-SA-2026-0007   /   CVE-2026-48155
+Title:    Unauthenticated arbitrary file upload in the parcel-photo endpoint
+Affected: ParcelTrack <= 2.3.3
+Fixed in: 2.3.4
+Summary:  POST /upload.php accepts attacker-controlled filenames and does not validate file type or
+          extension, allowing an unauthenticated user to write a .php file into the web-served
+          uploads/ directory and achieve remote code execution as the web-server user.
+Fix:      Upgrade to 2.3.4 (adds server-side MIME + extension allow-listing and renames stored files),
+          or as interim mitigation disable the /upload.php endpoint and configure the web server to
+          refuse to execute PHP under uploads/.
+-------------------------------------------------------------------------------
+
+### Access-log correlation (from E-001 disk image)
+203.0.113.66 - - [11/Dec/2026:03:14:02 +0000] "POST /upload.php HTTP/1.1" 200 "-" ...
+203.0.113.66 - - [11/Dec/2026:03:14:55 +0000] "GET /uploads/thumb.php?c=id HTTP/1.1" 200 ...
+
+### ParcelTrack DB credentials in the app config (SECRETS the attacker-as-www-data could read)
+### cat /var/www/html/app/config.php
+<?php
+return [
+  'db_host' => '127.0.0.1',
+  'db_name' => 'parceltrack',
+  'db_user' => 'pt_app',
+  'db_pass' => 'S3cr3t-App-Pw-2024',          # <-- must be rotated: attacker had read access to this file
+];
+
+# ROOT CAUSE: ParcelTrack 2.3.1 is vulnerable to CVE-2026-48155 (unauthenticated arbitrary file upload).
+# That flaw is WHY the web shell could be planted. Deleting the web shell without upgrading to 2.3.4
+# (or removing the upload capability) leaves the door open — the host is re-owned in minutes once it
+# faces the internet again. The DB password (and the deploy SSH key, and the root password) are all
+# considered compromised because the attacker reached root and could read every secret on the host.

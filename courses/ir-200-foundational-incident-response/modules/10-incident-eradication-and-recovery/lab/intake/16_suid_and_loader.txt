@@ -1,0 +1,32 @@
+# SUID-root binaries and loader state on WEB01 (captured 2026-12-14T09:30Z)
+
+### find / -xdev -perm -4000 -type f 2>/dev/null
+/usr/bin/sudo           # stock, expected
+/usr/bin/passwd         # stock, expected
+/usr/bin/chsh           # stock, expected
+/usr/bin/chfn           # stock, expected
+/usr/bin/newgrp         # stock, expected
+/usr/bin/gpasswd        # stock, expected
+/usr/bin/mount          # stock, expected
+/usr/bin/umount         # stock, expected
+/usr/bin/su             # stock, expected
+/usr/bin/ping           # stock (older images), expected
+/usr/lib/openssh/ssh-keysign    # stock, expected
+/usr/local/sbin/.sysd   # <-- NOT on the Ubuntu SUID baseline; hidden (dot) name, in /usr/local/sbin,
+                        #     created Dec 11. SUID-root => any user who runs it gets a root shell.
+
+### cat /etc/ld.so.preload
+/usr/lib/x86_64-linux-gnu/libncurse.so
+# NOTE: this file did not exist in the golden image. ANY library listed in /etc/ld.so.preload is
+# force-loaded into EVERY dynamically linked process on the host. "libncurse.so" is a typo-squat of the
+# real "libncurses.so.6" and is an attacker-planted userland ROOTKIT that hooks libc calls (readdir,
+# open, etc.) to hide the attacker's files, processes and the 48213/tcp socket from standard tools.
+# Implication: commands run ON this host can no longer be trusted. This finding alone forces a REBUILD
+# and means validation must be done from OUTSIDE the suspect OS (mount the E-001 disk image read-only).
+
+### recently-modified / unexpected files under /usr/lib (ls -la --time-style=+%Y-%m-%dT%H:%MZ)
+-rwxr-xr-x 1 root root  28160 2026-12-11T03:22Z /usr/lib/x86_64-linux-gnu/libncurse.so   # rootkit lib
+
+### debsums -c   (system files whose checksum no longer matches the package)
+# (reported no stock package files altered — the attacker added files rather than patching binaries;
+#  but debsums runs on this host and could itself be lied to by the preload hook. Confirm off-host.)

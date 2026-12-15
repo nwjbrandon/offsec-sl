@@ -1,0 +1,78 @@
+{
+  "_note": "Complete key for IR-200 Module 10. Submit to see all six flags: curl -s http://localhost:8690/grade -H 'Content-Type: application/json' --data-binary @../answers/solution_submission.json | jq .",
+
+  "footholds": [
+    { "id": "F1", "type": "webshell", "locator": "/var/www/html/uploads/thumb.php", "evidence": "17_webroot.txt" },
+    { "id": "F2", "type": "cron", "locator": "/etc/cron.d/certbot-renew", "evidence": "12_cron_sources.txt" },
+    { "id": "F3", "type": "systemd_service", "locator": "/etc/systemd/system/netcheck.service", "evidence": "13_systemd_units.txt" },
+    { "id": "F4", "type": "systemd_timer", "locator": "/etc/systemd/system/netcheck.timer", "evidence": "13_systemd_units.txt" },
+    { "id": "F5", "type": "account", "locator": "ftpadmin", "evidence": "14_accounts.txt" },
+    { "id": "F6", "type": "ssh_key", "locator": "/root/.ssh/authorized_keys", "evidence": "15_ssh_authorized_keys.txt" },
+    { "id": "F7", "type": "suid_backdoor", "locator": "/usr/local/sbin/.sysd", "evidence": "16_suid_and_loader.txt" },
+    { "id": "F8", "type": "loader_rootkit", "locator": "/etc/ld.so.preload", "evidence": "16_suid_and_loader.txt" }
+  ],
+
+  "root_cause": {
+    "initial_vector": "Unauthenticated arbitrary file upload via POST /upload.php (ParcelTrack parcel-photo endpoint), used to write thumb.php into the web-served uploads/ directory and gain RCE as www-data",
+    "cve": "CVE-2026-48155",
+    "fixed_version": "2.3.4",
+    "remediation": "Upgrade ParcelTrack 2.3.1 -> 2.3.4 (server-side MIME/extension allow-listing, stored-file renaming); interim: disable /upload.php and configure the web server to refuse PHP execution under uploads/"
+  },
+
+  "eradication": [
+    { "foothold": "F1", "action": "delete_file", "target": "/var/www/html/uploads/thumb.php" },
+    { "foothold": "F2", "action": "delete_file", "target": "/etc/cron.d/certbot-renew" },
+    { "foothold": "F3", "action": "remove_unit", "target": "netcheck.service" },
+    { "foothold": "F4", "action": "remove_unit", "target": "netcheck.timer" },
+    { "foothold": "F5", "action": "delete_account", "target": "ftpadmin (userdel -r; remove home, cron, keys)" },
+    { "foothold": "F6", "action": "remove_ssh_key", "target": "/root/.ssh/authorized_keys (attacker ed25519 'm@kali')" },
+    { "foothold": "F7", "action": "delete_file", "target": "/usr/local/sbin/.sysd" },
+    { "foothold": "F8", "action": "delete_file", "target": "/etc/ld.so.preload and /usr/lib/x86_64-linux-gnu/libncurse.so" },
+    { "foothold": "root_cause", "action": "patch_software", "target": "ParcelTrack 2.3.4" },
+    { "foothold": "secrets", "action": "rotate_credential", "target": "pt_app DB password, deploy SSH key, root password" },
+    { "foothold": "host", "action": "rebuild_host", "target": "WEB01 from golden image + restore pre-2026-12-11 data" }
+  ],
+
+  "recovery_plan": [
+    "preserve_evidence",
+    "eradicate_footholds",
+    "remediate_root_cause",
+    "rotate_credentials",
+    "validate_eradication",
+    "enhanced_monitoring",
+    "restore_connectivity",
+    "close_incident"
+  ],
+
+  "validation": [
+    { "foothold": "F1", "method": "Mount E-001 disk image read-only off-host; confirm no .php under /var/www/html/uploads and no eval/system web-shell signatures in the web root" },
+    { "foothold": "F2", "method": "On the rebuilt host /etc/cron.d/certbot-renew is absent; no cron source references 203.0.113.66; certbot is not installed" },
+    { "foothold": "F3", "method": "systemctl list-unit-files has no netcheck.service; the unit file is gone and daemon-reload done" },
+    { "foothold": "F4", "method": "systemctl list-timers --all shows no netcheck.timer; the timer unit file is gone" },
+    { "foothold": "F5", "method": "awk -F: '$3==0' /etc/passwd returns only root; no ftpadmin in passwd/shadow and no residual home/cron/keys" },
+    { "foothold": "F6", "method": "/root/.ssh/authorized_keys does not contain the 'm@kali' key (empty/expected on rebuilt host)" },
+    { "foothold": "F7", "method": "find / -xdev -perm -4000 matches the distro SUID baseline; /usr/local/sbin/.sysd absent; port 48213/tcp not listening (ss -tlnp)" },
+    { "foothold": "F8", "method": "/etc/ld.so.preload absent (off-host check); libncurse.so gone; integrity baseline (AIDE/debsums) clean on the rebuilt image" }
+  ],
+
+  "rebuild_decision": {
+    "decision": "rebuild",
+    "rationale": "The attacker reached root (UID-0 ftpadmin account + SUID-root .sysd) and installed an /etc/ld.so.preload userland rootkit, so commands run on the host cannot be trusted and scope cannot be proven complete. Integrity is unrecoverable by cleaning; rebuild WEB01 from a known-good golden image, patch to 2.3.4 before it faces the network, and restore only data from before 2026-12-11."
+  },
+
+  "exit_criteria": [
+    "All 8 footholds removed and each validated absent from outside the suspect OS (or on the rebuilt image)",
+    "Root cause remediated: ParcelTrack upgraded to 2.3.4 (or /upload.php disabled) and verified not vulnerable",
+    "All burned credentials rotated: pt_app DB password, deploy SSH key, root password",
+    "Enhanced monitoring deployed and confirmed firing on the incident IOCs/persistence paths",
+    "WEB01 restored to production in phases and stable, with no beacon to 203.0.113.66",
+    "No recurrence observed over a 14-30 day watch window"
+  ],
+
+  "monitoring": [
+    "Alert on any outbound connection to 203.0.113.66 or DNS for cdn-metrics-sync.net",
+    "File-integrity alerts on new files in /etc/cron.d, /etc/systemd/system, and on any /etc/ld.so.preload change",
+    "Alert on creation of any UID-0 account or changes to any authorized_keys file",
+    "Block/alert on the artifact hashes from 19_artifact_hashes.csv and any new SUID-root binary"
+  ]
+}

@@ -1,0 +1,11 @@
+# ss -tlnp  (captured 2026-12-14T09:30Z on contained host WEB01)
+
+State   Recv-Q  Send-Q   Local Address:Port   Peer Address:Port  Process
+LISTEN  0       128      0.0.0.0:22           0.0.0.0:*          users:(("sshd",pid=688))
+LISTEN  0       511      0.0.0.0:80           0.0.0.0:*          users:(("apache2",pid=921))
+LISTEN  0       511      0.0.0.0:443          0.0.0.0:*          users:(("apache2",pid=921))
+LISTEN  0       80       127.0.0.1:3306       0.0.0.0:*          users:(("mariadbd",pid=1033))
+# ---- not part of a clean baseline ----
+LISTEN  0       5        0.0.0.0:48213        0.0.0.0:*          users:(("\.sysd",pid=8991))
+# 48213/tcp is a bind backdoor opened by the SUID-root binary /usr/local/sbin/.sysd.
+# Containment (quarantine VLAN) blocks external reach, but the listener is still a foothold.

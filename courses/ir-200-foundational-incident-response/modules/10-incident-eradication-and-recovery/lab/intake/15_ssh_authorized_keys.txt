@@ -1,0 +1,21 @@
+# authorized_keys for every user on WEB01 (captured 2026-12-14T09:30Z)
+# for h in /root /home/*; do echo "== $h =="; cat "$h/.ssh/authorized_keys"; done
+
+== /root/.ssh/authorized_keys ==
+# File MODIFIED 2026-12-11T03:24Z (during the intrusion). Root should normally have NO keys on WEB01 —
+# admins log in as 'deploy' and sudo. This single entry is a backdoor key:
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK9fakeFAKEattackerkeyMATERIALxyz0123456789abcd m@kali
+
+== /home/deploy/.ssh/authorized_keys ==
+# LEGITIMATE — this is the admin's key, present since the host was built (2024). Do NOT flag it.
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQClegitDEPLOYadminkeyMATERIAL...snip...9Qp deploy@jumpbox
+
+== /home/ftpadmin/.ssh/authorized_keys ==
+# ftpadmin is itself the rogue account (see 14_accounts.txt); its key material is part of that foothold.
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK9fakeFAKEattackerkeyMATERIALxyz0123456789abcd m@kali
+
+== /var/www/.ssh/authorized_keys ==
+# (no such file — www-data has no SSH keys, as expected)
+
+# The backdoor key in /root/.ssh/authorized_keys lets the attacker log in as root even after every
+# password is changed. Removing the key is a distinct eradication action from deleting the rogue account.

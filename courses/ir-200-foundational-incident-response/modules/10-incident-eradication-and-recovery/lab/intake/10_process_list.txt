@@ -1,0 +1,19 @@
+# ps auxww  (captured 2026-12-14T09:30Z on contained host WEB01)
+# Trimmed to the interesting lines plus a representative sample of normal daemons.
+
+USER       PID  %CPU %MEM    VSZ   RSS TTY   STAT START   TIME COMMAND
+root         1   0.0  0.1 168120 11840 ?     Ss   Dec11   0:14 /sbin/init
+root       412   0.0  0.2  98000 16220 ?     Ss   Dec11   0:03 /lib/systemd/systemd-journald
+root       688   0.0  0.1  15840  7320 ?     Ss   Dec11   0:00 /usr/sbin/sshd -D
+root       921   0.0  0.3 221400 24880 ?     Ss   Dec11   0:21 /usr/sbin/apache2 -k start
+www-data  1544   0.0  0.3 223880 26110 ?     S    Dec11   0:05 /usr/sbin/apache2 -k start
+www-data  1545   0.0  0.3 223880 26050 ?     S    Dec11   0:05 /usr/sbin/apache2 -k start
+mysql      1033   0.1  4.1 1820440 331200 ?  Ssl  Dec11   3:40 /usr/sbin/mariadbd
+root      1210   0.0  0.1  13260  6140 ?      Ss   Dec11   0:00 /usr/sbin/cron -f
+# ---- the following are NOT part of a clean WEB01 baseline ----
+www-data  8822   0.0  0.1   8540  3220 ?     S    Dec11   0:02 /bin/sh -c /usr/local/bin/netcheck.sh
+www-data  8991   0.0  0.0   4260  1980 ?     S    09:20  0:00 /usr/local/sbin/.sysd -q
+root      9044   0.0  0.0   7640  2100 ?      Ss   09:21  0:00 bash -i          # spawned via .sysd (SUID root)
+# Note: with /etc/ld.so.preload active, `ps` on the box may be UNDER-reporting attacker processes.
+# This listing was cross-checked against the memory image (E-002); trust the disk/memory image over
+# live commands on this host.
