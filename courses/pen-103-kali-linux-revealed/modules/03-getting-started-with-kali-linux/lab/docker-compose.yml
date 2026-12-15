@@ -1,0 +1,17 @@
+# PEN-103 Module 03 - Getting Started with Kali Linux lab
+# A single local Kali Linux container to practise the command line in. Nothing
+# is exposed to the network; the container just stays alive so you can
+# `docker exec` into it.
+#
+# Image tag is PINNED to the official Kali rolling image. `kali-rolling` is a
+# rolling release, so `latest` moves over time. For a fully reproducible run,
+# pin the digest instead (see lab/README.md "Reproducibility / pinning").
+services:
+  kali:
+    image: kalilinux/kali-rolling:latest
+    container_name: pen103-m03-kali
+    # Keep the container running with no tools or network needed.
+    command: ["sleep", "infinity"]
+    # No ports published, no volumes: fully local and self-contained.
+    init: true
+    tty: true
