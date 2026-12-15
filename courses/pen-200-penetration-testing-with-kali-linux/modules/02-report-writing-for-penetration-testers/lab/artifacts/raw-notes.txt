@@ -1,0 +1,40 @@
+raw engagement notes - PEN-200 M02 practice - app.local (tcp/8080)
+format: [time] target -- what I did -> what I saw   (evidence: file)
+these are DELIBERATELY messy. your job is to turn them into a finding + report section.
+==================================================================================
+
+[09:07] app.local:8080 -- curl http://app.local:8080/ -> landing page "Acme Ops Console",
+        footer says "Ops Console v1.3". login link top-right. (evidence: none)
+
+[09:15] app.local:8080 -- browsed around. found /diag page linked from footer "network tools".
+        page has a box "Ping a host" that takes a hostname and shows ping output. no login asked.
+        interesting - output looks like raw command output, not parsed.
+
+[09:22] app.local:8080 -- tried the ping box with 127.0.0.1 -> got normal ping output back in the
+        page. so it runs ping on the server with my input. smells like command injection.
+
+[09:26] app.local:8080 -- tried GET directly:
+        curl -s "http://app.local:8080/diag/ping?host=127.0.0.1"
+        -> returns ping output in the response body. no auth header needed. anonymous.
+
+[09:31] app.local:8080 -- INJECTION CONFIRMED. sent:
+        curl -s "http://app.local:8080/diag/ping?host=127.0.0.1;id"
+        -> response body ended with: uid=0(root) gid=0(root) groups=0(root)
+        so the host param is concatenated into a shell command and ";id" ran as root.
+        saved req + resp. (evidence: req-ping-injection.txt, resp-ping-injection.txt)
+
+[09:38] app.local:8080 -- confirmed it's really the server, not me:
+        curl -s "http://app.local:8080/diag/ping?host=127.0.0.1;hostname;uname -a"
+        -> hostname = pen200-m02-target, uname shows Linux ... (ran as root). stopped there,
+        did NOT read sensitive files or go further than PoC per scope.
+
+[09:44] app.local:8080 -- reachability: this is over HTTP, no creds, no user click needed. one request.
+        attacker just needs network access to tcp/8080.
+
+------ separate smaller thing, note for the report ------
+[10:02] app.local:8080 -- login page /login accepts admin/admin (default creds). lands on /admin
+        "settings" page. didn't chain it to anything; the /diag injection is already root so this
+        is a lesser issue on its own. worth a short finding / mention. (evidence: screenshot-admin.png)
+
+[10:20] app.local:8080 -- things I did NOT test (time): no TLS review (service is plain HTTP),
+        no fuzzing of other params, no auth testing beyond the default-cred check. note as limitations.

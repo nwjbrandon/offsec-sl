@@ -1,0 +1,15 @@
+ENGAGEMENT SCOPE  (self-study lab, all systems owned by the tester)
+====================================================================
+Engagement : PEN-200 Module 02 - practice web assessment (self-study)
+Client      : (self; local lab only)
+Tester      : <your name>
+Window      : 2026-12-16 09:00 - 17:00 local
+
+In scope    : app.local  (single host, local Docker container "pen200-m02-target")
+              - HTTP service on tcp/8080
+Out of scope: the Docker host, the tester LAN, the internet, any public IP.
+Allowed     : enumeration, HTTP requests, proof-of-concept command execution
+              limited to non-destructive commands (id, hostname, uname).
+Forbidden   : denial of service, destructive commands, pivoting off-host,
+              anything touching an address not listed In scope.
+Stop        : on any effect outside the container, abort and reset the lab.
