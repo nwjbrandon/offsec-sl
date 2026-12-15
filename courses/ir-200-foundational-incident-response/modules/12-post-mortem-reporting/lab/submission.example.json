@@ -1,0 +1,64 @@
+{
+  "_howto": "Copy to postmortem.json and fill it in from the closed-incident artifacts in intake/ (or GET /intake/<name>). POST to http://localhost:8691/grade. Partial submissions are scored. Use the controlled vocabulary in 08_postmortem_catalog.md.",
+
+  "metadata": {
+    "incident_id": "IR-2026-0455",
+    "classification": "",
+    "author": "",
+    "date": "",
+    "status": ""
+  },
+
+  "_executive_summary_howto": "One tight paragraph a non-technical leader can read: what happened to which asset, how it was exploited, the impact, and the current status/outcome. Name WEB01 and what was exploited (ParcelTrack / the upload flaw / CVE-2026-48155). >= 200 chars.",
+  "executive_summary": "",
+
+  "_timeline_howto": "Ordered oldest-first. One object per event with an ISO-8601 'time' and an 'event'. Must include initial access (2026-12-11T03:14), detection (2026-12-14T08:40) and containment (2026-12-14T09:05); add eradication, recovery and closure events. 'phase' is optional.",
+  "timeline": [
+    { "time": "", "event": "", "phase": "" }
+  ],
+
+  "_root_cause_howto": "A 5-whys chain (>=4 steps) from the observed symptom down to the true cause. Fill 'symptom' (the web shell / the beacon), the 'whys' ladder, and 'root_cause' (the unauthenticated upload flaw tied to the unpatched version).",
+  "root_cause_analysis": {
+    "method": "5-whys",
+    "symptom": "",
+    "whys": [
+      { "q": "", "a": "" }
+    ],
+    "root_cause": ""
+  },
+
+  "_impact_howto": "Quantify the business/technical impact across confidentiality, integrity and availability. Free-form strings or an object keyed by dimension — the grader reads the text.",
+  "impact": {
+    "confidentiality": "",
+    "integrity": "",
+    "availability": "",
+    "business": ""
+  },
+
+  "_metrics_howto": "Compute from the timestamps in 05_metrics_inputs.md. dwell = first malicious activity -> detection; time_to_contain = detection -> containment.",
+  "metrics": {
+    "dwell_time_hours": "",
+    "time_to_detect_hours": "",
+    "time_to_contain_minutes": "",
+    "time_to_recover_hours": ""
+  },
+
+  "_what_worked_howto": "At least 2 things the response did well.",
+  "what_worked": [],
+
+  "_what_didnt_howto": "At least 2 gaps or failures. BLAMELESS — describe process/system gaps, never individuals ('no file-integrity monitoring', not 'X forgot to ...').",
+  "what_didnt": [],
+
+  "_remediation_howto": "At least 4 prioritised, owned actions mapped to the incident. Each: action, owner (a role), priority (P1/P2/P3 or critical/high/medium/low), category (root_cause|detection|prevention|process|recovery|hardening), addresses (which finding/gap it fixes), due (target date). Must include a root_cause fix, a detection improvement, and a preventive/process/hardening control.",
+  "remediation_plan": [
+    { "id": "R1", "action": "", "owner": "", "priority": "", "category": "", "addresses": "", "due": "" }
+  ],
+
+  "_lessons_howto": "At least 2 durable lessons that outlive this one host.",
+  "lessons_learned": [],
+
+  "_distribution_howto": "Who receives the report and in what form. At least 2 audiences, reaching BOTH leadership and a technical audience.",
+  "distribution": [
+    { "audience": "", "format": "" }
+  ]
+}

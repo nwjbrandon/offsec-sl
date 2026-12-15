@@ -1,0 +1,9 @@
+artifact,path_or_value,sha256,notes
+web_shell,/var/www/html/uploads/thumb.php,d5619aa3bf040c8a7717cb8a3a9b36b4f8f8e407cdc465117c375b04b66cb54f,initial-access foothold (RCE as www-data)
+suid_backdoor,/usr/local/sbin/.sysd,4daea09e262bb0f5cb8071f3f4e5fe8e654101eca6f79286f98221e44278c20a,SUID-root backdoor + bind shell on 48213/tcp
+rootkit_lib,/usr/lib/x86_64-linux-gnu/libncurse.so,babf4233641afbd41f86ee01a42cde83b06f0328a189c55d6797922e007be70b,userland rootkit loaded via /etc/ld.so.preload
+beacon_script,/usr/local/bin/netcheck.sh,704fbd75cfff94754bcd3a56ff1b4ecfae63a8b12128f7b976413d517ebd3135,C2 beacon run by netcheck.service/.timer
+cron_payload,http://203.0.113.66/u.sh,737f93574b3034925db01fc718261162d0e97ecea00d07797dba9d2e959135bb,payload fetched every 10 min by /etc/cron.d/certbot-renew
+c2_ip,203.0.113.66,n/a,command-and-control (documentation-range address)
+c2_domain,cdn-metrics-sync.net,n/a,resolved to 203.0.113.66 during the intrusion
+cve,CVE-2026-48155,n/a,ParcelTrack <=2.3.3 unauthenticated arbitrary file upload; fixed in 2.3.4

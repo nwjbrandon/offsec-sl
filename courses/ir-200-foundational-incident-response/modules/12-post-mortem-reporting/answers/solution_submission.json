@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "incident_id": "IR-2026-0455",
+    "classification": "malware / unauthorized access (public web-server compromise)",
+    "author": "IR Lead (Calder Shipping CSIRT)",
+    "date": "2026-12-16",
+    "status": "Recovered — in post-incident phase (14-day recurrence watch window open)"
+  },
+
+  "executive_summary": "Between 11 and 14 December 2026, an external attacker compromised WEB01, Calder Shipping's public-facing ParcelTrack customer portal. They exploited an unpatched, unauthenticated file-upload flaw (CVE-2026-48155) in ParcelTrack 2.3.1 to upload a web shell, escalated to root, and installed persistent backdoors that beaconed to an external server every ten minutes. The activity went undetected for about three days before the SOC correlated the beacon with an unexpected file and contained the host within 25 minutes. Approximately 48,000 customer records (names, addresses, tracking numbers; no payment data) were reachable and are treated as at risk, though no mass exfiltration was confirmed. WEB01 was rebuilt from a clean image, patched to ParcelTrack 2.3.4, had all secrets rotated, and was restored to production on 16 December after roughly 48 hours of planned downtime. The root cause was an internet-facing application left outside the patch-management inventory; the remediation plan closes that gap and adds detection the incident showed was missing.",
+
+  "timeline": [
+    { "time": "2026-12-11T03:14:02Z", "event": "Initial access: POST /upload.php from 203.0.113.66 writes web shell thumb.php (CVE-2026-48155)", "phase": "initial_access" },
+    { "time": "2026-12-11T03:14:55Z", "event": "Web shell executed (GET thumb.php?c=id) — RCE as www-data", "phase": "execution" },
+    { "time": "2026-12-11T03:22:10Z", "event": "Privilege escalation to root", "phase": "privilege_escalation" },
+    { "time": "2026-12-11T03:41:37Z", "event": "Eight redundant persistence mechanisms planted (cron beacon, systemd service+timer, UID-0 ftpadmin, root SSH key, SUID .sysd, ld.so.preload rootkit)", "phase": "persistence" },
+    { "time": "2026-12-11T03:50:00Z", "event": "C2 beaconing to 203.0.113.66 begins on a 10-minute cadence", "phase": "command_and_control" },
+    { "time": "2026-12-14T08:40:00Z", "event": "Detection: SOC correlates the beacon with the unexpected PHP file; case IR-2026-0455 opened", "phase": "detection" },
+    { "time": "2026-12-14T09:05:00Z", "event": "Containment: WEB01 moved to isolated quarantine VLAN; C2 severed", "phase": "containment" },
+    { "time": "2026-12-14T09:30:00Z", "event": "Disk (E-001) and memory (E-002) imaged with verified hashes and chain of custody", "phase": "evidence" },
+    { "time": "2026-12-15T10:00:00Z", "event": "WEB01 rebuilt from golden image; ParcelTrack upgraded 2.3.1 -> 2.3.4 before network exposure", "phase": "eradication" },
+    { "time": "2026-12-15T14:00:00Z", "event": "All burned secrets rotated (DB password, deploy SSH key, root password)", "phase": "recovery" },
+    { "time": "2026-12-15T16:30:00Z", "event": "Rebuild validated off-host; recurrence detections deployed and confirmed firing", "phase": "validation" },
+    { "time": "2026-12-16T09:00:00Z", "event": "Containment lifted in phases; WEB01 restored to production and stable", "phase": "recovery" },
+    { "time": "2026-12-16T12:00:00Z", "event": "14-day recurrence watch window opened; post-mortem drafted", "phase": "post_incident" }
+  ],
+
+  "root_cause_analysis": {
+    "method": "5-whys",
+    "symptom": "A web shell (thumb.php) was found in the upload directory and WEB01 was beaconing to a C2 server every 10 minutes.",
+    "whys": [
+      { "q": "Why was WEB01 beaconing to an external C2?", "a": "An attacker had planted persistence and a web shell on it after gaining remote code execution." },
+      { "q": "Why did the attacker have remote code execution?", "a": "They wrote an executable .php file (thumb.php) into a web-served directory and ran it." },
+      { "q": "Why could an unauthenticated user write an executable file into the web root?", "a": "POST /upload.php accepted an attacker-controlled filename with no file-type or extension validation (CVE-2026-48155)." },
+      { "q": "Why was that vulnerable endpoint live?", "a": "WEB01 was running ParcelTrack 2.3.1, which is vulnerable to CVE-2026-48155; the fixed release 2.3.4 was available but not installed." },
+      { "q": "Why was the host left unpatched on a known-vulnerable version?", "a": "ParcelTrack on this DMZ host was not in the asset/patch-management inventory, so no one tracked its security releases." }
+    ],
+    "root_cause": "An internet-facing application (ParcelTrack 2.3.1) with an unauthenticated arbitrary-file-upload vulnerability (CVE-2026-48155) was left unpatched because the DMZ host was outside the asset and patch-management inventory; upgrading to 2.3.4 closes the flaw."
+  },
+
+  "impact": {
+    "confidentiality": "~48,000 customer records (names, addresses, tracking numbers; no payment-card data) in the ParcelTrack database were reachable with the burned pt_app credential; on-host secrets (DB password, deploy SSH key) were readable by the root-level attacker. Treated as at risk; no confirmed mass exfiltration (only a low-bandwidth C2 beacon was observed).",
+    "integrity": "WEB01's operating-system integrity was destroyed by a userland rootkit and root-level persistence; the host could no longer be trusted and required a full rebuild from a golden image.",
+    "availability": "The ParcelTrack portal was taken offline for containment and rebuild from 2026-12-14T09:05Z to 2026-12-16T09:00Z — roughly 48 hours of planned downtime, with a maintenance page served to customers.",
+    "business": "Potential breach-notification exposure if PII loss is later confirmed; evidence preserved under legal hold. No confirmed financial loss; cost was IR labour, ~48h downtime and the rebuild."
+  },
+
+  "metrics": {
+    "dwell_time_hours": 77.4,
+    "time_to_detect_hours": 77.4,
+    "time_to_contain_minutes": 25,
+    "time_to_recover_hours": 48.3
+  },
+
+  "what_worked": [
+    "Triage-to-containment took 25 minutes: the M09 containment playbook and EDR host-isolation worked as drilled.",
+    "Evidence handling was clean — disk and memory imaged before any eradication, hashes verified, chain of custody intact, legal hold never at risk.",
+    "The rebuild-vs-clean decision was made correctly and quickly: the rootkit plus root compromise made a full rebuild the obvious call, and only pre-intrusion data was restored.",
+    "The communications plan was ready, so the ~48h downtime was covered by a prepared maintenance page and holding statement rather than an improvised message."
+  ],
+
+  "what_didnt": [
+    "Detection was slow — about 77 hours of dwell. There was no detection for low-and-slow outbound beaconing and no file-integrity monitoring on the web root, so only behavioural correlation eventually caught the activity.",
+    "An internet-facing application was outside the asset and patch-management inventory, so a known security release (ParcelTrack 2.3.4) went uninstalled for weeks.",
+    "No pre-built golden image existed for DMZ hosts, so the rebuild had to be assembled partly by hand, slowing recovery.",
+    "Backups were not marked with a last-known-good point, so time was spent confirming which restore point predated the intrusion.",
+    "The wider fleet was not checked for other vulnerable ParcelTrack instances during the incident."
+  ],
+
+  "remediation_plan": [
+    { "id": "R1", "action": "Upgrade all ParcelTrack instances to 2.3.4 (fixes CVE-2026-48155); confirm the upload endpoint rejects non-image files", "owner": "App Owner (ParcelTrack)", "priority": "P1", "category": "root_cause", "addresses": "Root cause: unpatched unauthenticated file-upload flaw in ParcelTrack 2.3.1", "due": "2026-12-18" },
+    { "id": "R2", "action": "Inventory every internet-facing application and place it under a DMZ patch SLA (security releases applied within 7 days)", "owner": "IT Asset / Patch Management", "priority": "P1", "category": "process", "addresses": "Organisational gap: the DMZ host was outside the patch/asset inventory", "due": "2027-01-15" },
+    { "id": "R3", "action": "Deploy egress-beaconing detection (periodic low-volume outbound to rare destinations) and alert on the incident IOCs in 09_artifact_iocs.csv", "owner": "SOC Lead", "priority": "P1", "category": "detection", "addresses": "Gap: 77h dwell because low-and-slow C2 beaconing was not detected", "due": "2026-12-22" },
+    { "id": "R4", "action": "Enable file-integrity monitoring (FIM/AIDE) on web roots, cron/systemd directories and /etc/ld.so.preload, alerting on new executables at write time", "owner": "Platform Team", "priority": "P2", "category": "detection", "addresses": "Gap: a new .php web shell in uploads/ raised no alert", "due": "2027-01-10" },
+    { "id": "R5", "action": "Build and maintain golden images for DMZ hosts and keep a tested restore pipeline so rebuilds are fast and repeatable", "owner": "Platform Team", "priority": "P2", "category": "recovery", "addresses": "Gap: no pre-built known-good image slowed the WEB01 rebuild", "due": "2027-02-01" },
+    { "id": "R6", "action": "Harden upload handling fleet-wide: refuse PHP execution under upload directories and front ParcelTrack with a WAF upload policy", "owner": "Platform Team", "priority": "P2", "category": "hardening", "addresses": "Defence-in-depth against the exploited file-upload class", "due": "2027-01-20" }
+  ],
+
+  "lessons_learned": [
+    "Internet-facing applications must be inventoried and patch-managed on a stricter SLA than internal systems — an unpatched DMZ app is the whole ball game.",
+    "Containment speed was excellent but detection speed was the weak link; investment should go into detection coverage (beaconing + file integrity), which is where dwell time is lost.",
+    "Pre-built golden images and marked last-known-good backups turn recovery from an improvised effort into a routine, fast operation.",
+    "Converting an incident's IOCs and persistence paths into lasting detections before restore is what underwrites the recurrence watch window."
+  ],
+
+  "distribution": [
+    { "audience": "Executive leadership (CIO/CISO)", "format": "Executive summary + metrics + remediation owners and due dates (1 page)" },
+    { "audience": "SOC and IR team / security engineers", "format": "Full technical report with timeline, root-cause analysis, IOCs and detection logic" },
+    { "audience": "ParcelTrack application and platform owners", "format": "Root cause, impact and the remediation items assigned to them" },
+    { "audience": "Legal / compliance", "format": "Impact and scope section, evidence/chain-of-custody status, breach-notification assessment" }
+  ]
+}
