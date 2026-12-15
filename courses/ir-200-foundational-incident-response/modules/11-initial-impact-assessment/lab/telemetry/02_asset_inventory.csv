@@ -1,0 +1,9 @@
+host,ip,role,segment,criticality,is_data_store,owner,notes
+APP-WEB-01,10.20.10.11,patient-portal web front end,dmz,high,no,Platform Eng,initial access - deserialization RCE; web shell dropped; now isolated
+DB-PATIENTS-01,10.20.30.21,patient records database,data-tier,critical,yes,Clinical Data,holds patient health records; audit-log gap 02:10-02:55Z
+DB-ANALYTICS-01,10.20.30.24,analytics / reporting database,data-tier,medium,yes,Analytics,de-identified aggregate metrics only (see data-flow notes)
+DB-BILLING-01,10.20.40.31,billing database,pci-tier,high,yes,Finance,card tokens + billing refs; PAN held in PCI-VAULT; reachable only from billing app
+PCI-VAULT,10.20.40.32,tokenization / PAN vault,pci-tier,critical,yes,Finance,stores primary account numbers; isolated to the billing app only
+FS-HR-01,10.20.50.12,HR file server,corp,medium,yes,People Ops,employee PII (contracts/payroll); corp segment
+DB-DC-01,10.20.30.9,data-tier directory services,data-tier,high,no,Platform Eng,auth for the data tier
+BKP-01,10.20.60.15,backup server,backup,high,no,Platform Eng,nightly backups of the DB tier

@@ -1,0 +1,52 @@
+{
+  "_howto": "Copy to impact_assessment.json and fill in from the telemetry in telemetry/ (or GET /telemetry/<name>). POST to http://localhost:8691/grade. Partial submissions are scored. See 08_submission_schema.md for tokens and 06_severity_rubric.md / 07_notification_matrix.md for the scoring and obligation rules.",
+
+  "_scope_hint": "accessed_systems = every system the attacker REACHED (not blocked, not a bare probe). compromised_data_stores = only the store(s) with CONFIRMED sensitive-data exposure.",
+  "scope": {
+    "accessed_systems": [],
+    "compromised_data_stores": [],
+    "affected_record_count": 0,
+    "eu_data_subjects_affected": 0
+  },
+
+  "_data_exposure_hint": "List only data CONFIRMED exposed. De-identified data and un-reached stores are not exposure.",
+  "data_exposure": {
+    "classifications_exposed": [],
+    "frameworks_in_scope": []
+  },
+
+  "_cia_hint": "Rate 0-4 on evidence (06_severity_rubric.md). Read-only with no proven change is Low integrity, not None.",
+  "cia_impact": {
+    "confidentiality": 0,
+    "integrity": 0,
+    "availability": 0
+  },
+
+  "_severity_hint": "data_sensitivity = highest class exposed; scope_factor = affected count band. score = 2*max(C,I,A) + 1.5*S + 1.5*N.",
+  "data_sensitivity": 0,
+  "scope_factor": 0,
+  "severity": {
+    "score": 0,
+    "band": ""
+  },
+
+  "_notification_hint": "One boolean per row of 07_notification_matrix.md. Trigger only what the confirmed exposure supports.",
+  "notification_triggers": {
+    "hipaa_breach_notification": false,
+    "hipaa_media_notice": false,
+    "gdpr_art33_authority": false,
+    "gdpr_art34_data_subjects": false,
+    "us_state_breach_law": false,
+    "pci_card_brand": false,
+    "contractual_customer_notice": false
+  },
+
+  "_escalation_hint": "Scores only after sections 1-5 pass. notify must include executive, legal, privacy_officer.",
+  "escalation": {
+    "declare_major_incident": false,
+    "severity_band": "",
+    "notify": [],
+    "regulatory_clock": { "gdpr_72h_started": false, "awareness_timestamp": "" },
+    "justification": ""
+  }
+}

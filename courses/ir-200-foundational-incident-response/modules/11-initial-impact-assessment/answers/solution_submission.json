@@ -1,0 +1,44 @@
+{
+  "scope": {
+    "accessed_systems": ["APP-WEB-01", "DB-PATIENTS-01", "DB-ANALYTICS-01"],
+    "compromised_data_stores": ["DB-PATIENTS-01"],
+    "affected_record_count": 42000,
+    "eu_data_subjects_affected": 6500
+  },
+
+  "data_exposure": {
+    "classifications_exposed": ["PHI", "PII"],
+    "frameworks_in_scope": ["HIPAA", "GDPR", "US_STATE_BREACH"]
+  },
+
+  "cia_impact": {
+    "confidentiality": 4,
+    "integrity": 1,
+    "availability": 1
+  },
+
+  "data_sensitivity": 4,
+  "scope_factor": 4,
+  "severity": {
+    "score": 20,
+    "band": "Critical"
+  },
+
+  "notification_triggers": {
+    "hipaa_breach_notification": true,
+    "hipaa_media_notice": true,
+    "gdpr_art33_authority": true,
+    "gdpr_art34_data_subjects": true,
+    "us_state_breach_law": true,
+    "pci_card_brand": false,
+    "contractual_customer_notice": true
+  },
+
+  "escalation": {
+    "declare_major_incident": true,
+    "severity_band": "Critical",
+    "notify": ["executive", "legal", "privacy_officer", "affected_individuals", "affected_customers", "regulators"],
+    "regulatory_clock": { "gdpr_72h_started": true, "awareness_timestamp": "2026-12-16T07:30:00Z" },
+    "justification": "Confirmed exfiltration of all 42,000 patient records (special-category PHI, incl. 6,500 EU subjects) sets confidentiality to Severe and the score to 20/Critical. Scope is limited to DB-PATIENTS-01: analytics access was de-identified only, the billing DB was blocked and HR was a bare probe. The 02:10-02:55Z audit-log gap leaves residual integrity uncertainty (rated Low, not None), but netflow shows no further egress, so confirmed scope is unchanged while the GDPR 72h clock is started from awareness on confirmed exposure."
+  }
+}

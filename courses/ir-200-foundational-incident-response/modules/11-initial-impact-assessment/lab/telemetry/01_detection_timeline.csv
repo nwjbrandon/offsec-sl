@@ -1,0 +1,12 @@
+detection_id,timestamp_utc,source,host,summary,disposition
+DET-5501,2026-12-15T01:48:12Z,WAF,APP-WEB-01,Anomalous serialized payload to /portal/api/import (deserialization),confirmed_true_positive
+DET-5502,2026-12-15T01:49:40Z,EDR,APP-WEB-01,Web process spawned /bin/sh; web shell written to /var/www/portal/tmp,confirmed_true_positive
+DET-5503,2026-12-15T01:55:03Z,DB-Audit,DB-PATIENTS-01,New DB session from APP-WEB-01 app account; bulk SELECT on patients table,confirmed_true_positive
+DET-5504,2026-12-15T02:02:31Z,Netflow,APP-WEB-01,Large outbound transfer to 203.0.113.77 (~5.1 GB over TLS),confirmed_true_positive
+DET-5505,2026-12-15T02:14:50Z,DB-Audit,DB-ANALYTICS-01,New DB session from APP-WEB-01; SELECT on aggregate_metrics views,confirmed_true_positive
+DET-5506,2026-12-15T02:21:09Z,Firewall,DB-BILLING-01,DENY: APP-WEB-01 -> DB-BILLING-01:5432 blocked by segmentation ACL (x3),confirmed_true_positive
+DET-5507,2026-12-15T02:33:18Z,EDR,FS-HR-01,SMB/445 port probe from APP-WEB-01; no authentication attempt,confirmed_true_positive
+DET-5508,2026-12-15T02:40:55Z,IDS,DB-DC-01,ICMP sweep observed on data-tier subnet,benign_scan_noise
+DET-5509,2026-12-15T03:07:22Z,EDR,WKSTN-22,User opened phishing attachment; blocked by EDR before execution,reviewed_false_positive
+DET-5510,2026-12-15T08:10:00Z,Backup,BKP-01,Scheduled nightly backup job completed normally,benign
+DET-5511,2026-12-16T07:12:00Z,EDR,APP-WEB-01,Host network-isolated (containment, case LD-2026-0098),informational

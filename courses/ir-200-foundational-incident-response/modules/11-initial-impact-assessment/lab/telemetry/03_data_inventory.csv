@@ -1,0 +1,6 @@
+data_store,classification,frameworks,record_count,contains_eu_subjects,eu_subject_count,data_elements
+DB-PATIENTS-01,PHI,HIPAA;GDPR,42000,yes,6500,"name, DOB, address, insurance_id, diagnosis_codes, test_results"
+DB-ANALYTICS-01,DEIDENTIFIED,none,n/a,no,0,"aggregate counts, de-identified cohort metrics (no direct or indirect identifiers)"
+DB-BILLING-01,CHD,PCI_DSS,38000,yes,5900,"card_token (format-preserving), billing_ref, last4; NO PAN (PAN in PCI-VAULT)"
+PCI-VAULT,CHD,PCI_DSS,38000,yes,5900,"primary_account_number (PAN), card_expiry"
+FS-HR-01,EMPLOYEE_PII,US_STATE_BREACH;GDPR,850,yes,120,"employee name, SSN, bank details, contracts"

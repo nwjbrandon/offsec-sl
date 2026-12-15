@@ -1,0 +1,12 @@
+services:
+  impact:
+    build: .
+    image: ir200-m11-impact:1.0.0
+    container_name: ir200-m11-impact
+    ports:
+      - "8691:5000"
+    volumes:
+      # Mount the incident telemetry read-only so the grader serves it and you
+      # can also read it straight off disk.
+      - ./telemetry:/telemetry:ro
+    restart: unless-stopped

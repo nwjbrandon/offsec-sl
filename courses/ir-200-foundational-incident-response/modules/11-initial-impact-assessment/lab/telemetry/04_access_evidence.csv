@@ -1,0 +1,10 @@
+event_id,timestamp_utc,source,target,action,result,bytes_out,notes
+ACC-01,2026-12-15T01:49:00Z,203.0.113.77,APP-WEB-01,exploit + web shell,success,,initial access; attacker controls the app host
+ACC-02,2026-12-15T01:55:00Z,APP-WEB-01,DB-PATIENTS-01,"SELECT * FROM patients (bulk)",success,,DB audit shows full-table read by the app account
+ACC-03,2026-12-15T02:02:00Z,APP-WEB-01,203.0.113.77,outbound TLS upload,success,5120000000,"~5.1 GB egress - matches a full patients-table export (42000 rows)"
+ACC-04,2026-12-15T02:14:00Z,APP-WEB-01,DB-ANALYTICS-01,"SELECT on aggregate_metrics",success,,returned de-identified aggregate rows only (see data-flow notes)
+ACC-05,2026-12-15T02:16:00Z,APP-WEB-01,203.0.113.77,outbound TLS upload,success,840000,"~0.8 MB egress - consistent with the small de-identified result set"
+ACC-06,2026-12-15T02:21:00Z,APP-WEB-01,DB-BILLING-01,TCP connect :5432,blocked,,"segmentation ACL denied all 3 attempts; no session established"
+ACC-07,2026-12-15T02:33:00Z,APP-WEB-01,FS-HR-01,SMB port probe,no_access,,"port 445 probe only; no authentication, no session, no file access"
+ACC-08,2026-12-15T02:10:00Z,,DB-PATIENTS-01,DB audit log unavailable,unknown,,"log-rotation gap 02:10-02:55Z; netflow shows NO further large egress in this window"
+ACC-09,2026-12-15T04:00:00Z,APP-WEB-01,203.0.113.77,beacon,success,2200,low-volume C2 keepalive until containment
