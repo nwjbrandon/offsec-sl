@@ -1,0 +1,25 @@
+# PEN-210 Module 12 - local captive-portal lab.
+# Fully local and offline: two small services, standard-library Python only.
+#   portal : the weak captive-portal gateway (HTTP)  -> http://localhost:8080
+#   dns    : the walled-garden resolver (DNS)         -> udp 127.0.0.1:15353
+#
+#   docker compose up -d --build     # start
+#   docker compose down              # stop
+#   docker compose restart portal    # reset the in-memory allow-table
+services:
+  portal:
+    build: ./portal
+    image: pen210-m12-portal:1.0
+    container_name: pen210-m12-portal
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  dns:
+    build: ./dns
+    image: pen210-m12-dns:1.0
+    container_name: pen210-m12-dns
+    ports:
+      # host port 15353 avoids clashing with mDNS (udp/5353) on some systems
+      - "15353:5353/udp"
+    restart: unless-stopped
