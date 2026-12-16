@@ -1,0 +1,47 @@
+# SOC-200 Module 11 - OPTIONAL self-contained lab (defensive, offline).
+#
+# This compose file stands up an ISOLATED, INTERNET-DISCONNECTED analysis box on a
+# private RFC1918 network. It does NOT generate live covert traffic or contact any
+# host. It simply gives you a pinned Python to (re)generate the synthetic Zeek-style
+# logs and run the detection scripts, so the whole lab is reproducible without
+# touching your host toolchain. The synthetic logs in ../logs/ are the primary path;
+# this container is a convenience.
+#
+#   docker compose -f docker/docker-compose.yml run --rm analyst
+#   # inside: python3 -I scripts/gen_zeek_logs.py
+#   #         python3 -I scripts/beacon_analyzer.py logs/conn.log
+#   #         python3 -I scripts/dns_entropy.py   logs/dns.log
+#
+# ADVANCED (live-capture path, NOT required and NOT identical to the snapshot):
+# if you want to see a real Zeek parse, capture a PCAP of BENIGN traffic you
+# generate on a lab network YOU OWN and mount it for the pinned Zeek image
+# `zeek/zeek:6.0.3`:  zeek -r yourcapture.pcap  (uncomment the `zeek` service).
+# Be honest in your notes about which results came from the snapshot vs. live Zeek.
+
+name: soc200-mod11
+
+services:
+  analyst:
+    image: python:3.12.7-alpine3.20     # pinned; stdlib only, no extra packages
+    working_dir: /lab
+    volumes:
+      - ..:/lab                          # mounts lab/ (scripts + logs) read-write
+    networks:
+      - labnet
+    command: ["sh", "-c", "python3 -I scripts/gen_zeek_logs.py && python3 -I scripts/beacon_analyzer.py logs/conn.log && python3 -I scripts/dns_entropy.py logs/dns.log"]
+
+  # zeek:
+  #   image: zeek/zeek:6.0.3             # pinned Zeek for the optional live-PCAP path
+  #   working_dir: /pcap
+  #   volumes:
+  #     - ./pcap:/pcap                   # drop your own benign capture here
+  #   networks: [labnet]
+  #   command: ["zeek", "-r", "/pcap/benign.pcap"]
+
+networks:
+  labnet:
+    driver: bridge
+    internal: true                       # no route off the host; fully offline
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24          # RFC1918 private range only

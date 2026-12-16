@@ -1,0 +1,45 @@
+#separator \x09
+#path	http
+#fields	ts	uid	id.orig_h	id.resp_h	id.resp_p	method	host	uri	user_agent	status_code
+1731925815.000000	CyFG2jKc8jjUU	10.10.10.30	198.51.100.10	80	GET	www.example.com	/page0.html	Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/121.0	200
+1731925850.000000	CcoP3ZgDR6lJz	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731925862.753529	CLMz8UTpXvjtc	10.10.10.30	198.51.100.10	80	GET	www.example.com	/page1.html	Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/121.0	200
+1731925869.214862	CD9cD7NVrUVuz	10.10.10.30	198.51.100.10	80	GET	www.example.com	/page2.html	Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/121.0	200
+1731925870.000000	CHEJ1QUeV3Jas	10.10.10.25	198.51.100.200	443	GET	secret-c2.evil-tun.example	/beacon	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731925908.641922	CjQhn33XLv5ht	10.10.10.30	198.51.100.10	80	GET	www.example.com	/page3.html	Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/121.0	200
+1731925918.578811	C3lmuHLpKJyWf	10.10.10.30	198.51.100.10	80	GET	www.example.com	/page4.html	Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/121.0	200
+1731925931.653937	Cc54FyoGOh20M	10.10.10.30	198.51.100.10	80	GET	www.example.com	/page5.html	Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/121.0	200
+1731925961.533334	CytbSwBWksmmJ	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731925994.389141	CJsdDrU7GLOR1	10.10.10.30	198.51.100.10	80	GET	www.example.com	/page6.html	Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/121.0	200
+1731926014.153100	CxILRPampXmnN	10.10.10.30	198.51.100.10	80	GET	www.example.com	/page7.html	Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/121.0	200
+1731926078.137277	C14HsiqYipyLT	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731926098.211630	C7YvSnVNwc6za	10.10.10.30	198.51.100.10	80	GET	www.example.com	/page8.html	Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/121.0	200
+1731926141.257322	C73fVBafVmN60	10.10.10.30	198.51.100.10	80	GET	www.example.com	/page9.html	Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/121.0	200
+1731926185.912377	CHfXn8e44u1UH	10.10.10.25	198.51.100.200	443	GET	secret-c2.evil-tun.example	/beacon	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731926200.350945	CNe3nFyBResA1	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731926221.089282	C5uN9bfnA13vj	10.10.10.30	198.51.100.10	80	GET	www.example.com	/page10.html	Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/121.0	200
+1731926284.133365	CCQCdSPCQ7ABu	10.10.10.30	198.51.100.10	80	GET	www.example.com	/page11.html	Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/121.0	200
+1731926317.284946	CyYAGbNPrgvKc	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731926445.893276	CoWPD5vEx8wOJ	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731926468.578617	C5DZ9yh2b7CCj	10.10.10.25	198.51.100.200	443	GET	secret-c2.evil-tun.example	/beacon	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731926570.750665	Ci4dVPof3WybE	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731926688.262447	C8C9rC9LV3CYi	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731926771.087967	CtgwCxQsVw9dv	10.10.10.25	198.51.100.200	443	GET	secret-c2.evil-tun.example	/beacon	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731926814.015678	CLl0UHx6LEgpA	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731926935.762811	ChSTMO2Pb9wDy	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731927049.469108	Cj4nTSSiNUXbC	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731927074.283823	CDB6fgSHOZ8Wb	10.10.10.25	198.51.100.200	443	GET	secret-c2.evil-tun.example	/beacon	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731927175.317418	CjADqLSqkbadK	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731927294.221132	CmjnVhOWQvekR	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731927373.831622	CInoQDgg7TiUN	10.10.10.25	198.51.100.200	443	GET	secret-c2.evil-tun.example	/beacon	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731927421.855095	C0Qgzy97NiDHj	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731927534.582980	Ct84BPX1C8wxX	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731927645.044260	CvmBv2HgkIJzC	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731927674.932982	C6u3Iul9mjpBl	10.10.10.25	198.51.100.200	443	GET	secret-c2.evil-tun.example	/beacon	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731927755.636702	CbJdOAMwsvpH7	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731927866.193705	Cs7bOcI4YDsT7	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731927992.738280	CvsiFiuZxH5UD	10.10.10.25	198.51.100.200	443	GET	secret-c2.evil-tun.example	/beacon	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731927994.068587	CPEZtgSDoRasR	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731928105.477381	C6UjNQ9eEkDdO	10.10.10.25	203.0.113.60	443	POST	cdn.good-cloud.example	/api/v1/updates	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731928302.585725	CCobrSa5LKYQm	10.10.10.25	198.51.100.200	443	GET	secret-c2.evil-tun.example	/beacon	Mozilla/4.0 (compatible; MSIE 6.0)	200
+1731928597.794556	CLc44gM5UGgil	10.10.10.25	198.51.100.200	443	GET	secret-c2.evil-tun.example	/beacon	Mozilla/4.0 (compatible; MSIE 6.0)	200
