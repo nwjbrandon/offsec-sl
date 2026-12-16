@@ -1,0 +1,34 @@
+# Copy this file to answers.txt and fill it in, then run:  python3 check.py answers.txt
+# Use only the role tokens listed in scenario.md. One value per line.
+# Lines beginning with # and blank lines are ignored.
+
+[tasks]
+T01 =
+T02 =
+T03 =
+T04 =
+T05 =
+T06 =
+T07 =
+T08 =
+T09 =
+T10 =
+T11 =
+T12 =
+
+[lanes]
+# lane tokens: operational | engineering | governance
+soc =
+dfir =
+threat-hunting =
+detection-engineering =
+appsec =
+security-engineering =
+grc =
+ciso =
+risk-management =
+
+[incident]
+# List one role token per line for every role involved in the Part C incident.
+# Example (not an answer):
+#   soc
