@@ -1,0 +1,8 @@
+$ wpa_cli -i wlan0 status
+bssid=00:00:00:00:00:00
+freq=0
+ssid=PEN210-LAB
+id=0
+mode=station
+wpa_state=DISCONNECTED
+address=02:00:5e:c1:1e:07

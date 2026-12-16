@@ -1,0 +1,10 @@
+$ sudo dhclient -v wlan0
+Internet Systems Consortium DHCP Client 4.4.3-P1
+Listening on LPF/wlan0/02:00:5e:c1:1e:07
+Sending on   LPF/wlan0/02:00:5e:c1:1e:07
+Sending on   Socket/fallback
+DHCPDISCOVER on wlan0 to 255.255.255.255 port 67 interval 4
+DHCPOFFER of 192.168.50.42 from 192.168.50.1
+DHCPREQUEST for 192.168.50.42 on wlan0 to 255.255.255.255 port 67
+DHCPACK of 192.168.50.42 from 192.168.50.1
+bound to 192.168.50.42 -- renewal in 1627 seconds.

@@ -1,0 +1,8 @@
+$ journalctl -u wpa_supplicant --no-pager -n 14
+Dec 16 00:01:40 lab wpa_supplicant[1442]: wlan0: SME: Trying to authenticate with 24:a4:3c:10:20:30 (SSID='PEN210-LAB' freq=2437 MHz)
+Dec 16 00:01:40 lab wpa_supplicant[1442]: wlan0: Trying to associate with 24:a4:3c:10:20:30 (SSID='PEN210-LAB' freq=2437 MHz)
+Dec 16 00:01:40 lab wpa_supplicant[1442]: wlan0: Associated with 24:a4:3c:10:20:30
+Dec 16 00:01:41 lab wpa_supplicant[1442]: wlan0: WPA: 4-Way Handshake failed - pre-shared key may be incorrect
+Dec 16 00:01:41 lab wpa_supplicant[1442]: wlan0: CTRL-EVENT-SSID-TEMP-DISABLED id=0 ssid="PEN210-LAB" auth_failures=1 duration=10 reason=WRONG_KEY
+Dec 16 00:01:44 lab wpa_supplicant[1442]: wlan0: CTRL-EVENT-DISCONNECTED bssid=24:a4:3c:10:20:30 reason=15
+Dec 16 00:01:44 lab wpa_supplicant[1442]: wlan0: CTRL-EVENT-SCAN-STARTED

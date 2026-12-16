@@ -1,0 +1,12 @@
+$ iw dev wlan0 link
+Connected to 24:a4:3c:10:20:30 (on wlan0)
+	SSID: PEN210-LAB
+	freq: 2437
+	RX: 184320 bytes (512 packets)
+	TX: 20480 bytes (128 packets)
+	signal: -47 dBm
+	rx bitrate: 72.2 MBit/s
+	tx bitrate: 65.0 MBit/s
+	bss flags:	short-preamble short-slot-time
+	dtim period:	1
+	beacon int:	100

@@ -1,0 +1,11 @@
+$ wpa_cli -i wlan0 status
+bssid=24:a4:3c:10:20:30
+freq=2437
+ssid=PEN210-LAB
+id=0
+mode=station
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=WPA2-PSK
+wpa_state=ASSOCIATING
+address=02:00:5e:c1:1e:07

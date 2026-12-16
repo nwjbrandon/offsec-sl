@@ -1,0 +1,10 @@
+$ journalctl -u wpa_supplicant --no-pager -n 12
+Dec 16 00:00:00 lab wpa_supplicant[1442]: Successfully initialized wpa_supplicant
+Dec 16 00:00:00 lab wpa_supplicant[1442]: wlan0: Reading configuration file '/etc/wpa_supplicant/wpa_supplicant-wlan0.conf'
+Dec 16 00:00:00 lab wpa_supplicant[1442]: wlan0: CTRL-EVENT-SCAN-STARTED
+Dec 16 00:00:00 lab wpa_supplicant[1442]: wlan0: SME: Trying to authenticate with 24:a4:3c:10:20:30 (SSID='PEN210-LAB' freq=2437 MHz)
+Dec 16 00:00:00 lab wpa_supplicant[1442]: wlan0: Trying to associate with 24:a4:3c:10:20:30 (SSID='PEN210-LAB' freq=2437 MHz)
+Dec 16 00:00:00 lab wpa_supplicant[1442]: wlan0: Associated with 24:a4:3c:10:20:30
+Dec 16 00:00:00 lab wpa_supplicant[1442]: wlan0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+Dec 16 00:00:00 lab wpa_supplicant[1442]: wlan0: WPA: Key negotiation completed with 24:a4:3c:10:20:30 [PTK=CCMP GTK=CCMP]
+Dec 16 00:00:00 lab wpa_supplicant[1442]: wlan0: CTRL-EVENT-CONNECTED - Connection to 24:a4:3c:10:20:30 completed [id=0 id_str=]

@@ -1,0 +1,6 @@
+$ iw event -t
+1734300000.100000: wlan0 (phy #0): scan started
+1734300000.640000: wlan0 (phy #0): scan finished: 2412 2417 2422 2427 2432 2437 2442 2447 2452 2457 2462
+1734300000.705000: wlan0 (phy #0): auth 02:00:5e:c1:1e:07 -> 24:a4:3c:10:20:30 status: 0: Successful
+1734300000.712000: wlan0 (phy #0): assoc 02:00:5e:c1:1e:07 -> 24:a4:3c:10:20:30 status: 0: Successful
+1734300000.740000: wlan0 (phy #0): connected to 24:a4:3c:10:20:30
