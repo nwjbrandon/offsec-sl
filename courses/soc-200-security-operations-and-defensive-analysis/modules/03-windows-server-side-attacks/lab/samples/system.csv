@@ -1,0 +1,6 @@
+TimeCreated,EventID,Channel,Computer,Provider,ServiceName,Message
+2026-11-03T08:05:00,7036,System,WIN-SRV01,Service Control Manager,Windows Update,The Windows Update service entered the running state.
+2026-11-03T10:30:01,7031,System,WIN-SRV01,Service Control Manager,AcmeSyncSvc,The AcmeSyncSvc service terminated unexpectedly. It has done this 1 time(s). The following corrective action will be taken in 5000 milliseconds: Restart the service.
+2026-11-03T10:30:02,1000,System,WIN-SRV01,Application Error,acmesyncsvc.exe,"Faulting application name: acmesyncsvc.exe, faulting module name: ntdll.dll, exception code: 0xc0000005 (access violation)."
+2026-11-03T10:30:06,7036,System,WIN-SRV01,Service Control Manager,AcmeSyncSvc,The AcmeSyncSvc service entered the running state.
+2026-11-03T10:31:15,7045,System,WIN-SRV01,Service Control Manager,SysUpdate,A new service was installed. Service Name: SysUpdate  Image Path: C:\Windows\Temp\su.exe  Service Type: user mode service  Start Type: auto start  Account: LocalSystem
