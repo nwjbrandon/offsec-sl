@@ -1,0 +1,27 @@
+{
+  "name": "HUNT-2026-018 coverage (STARTER — complete me)",
+  "versions": {
+    "attack": "15",
+    "navigator": "5.0.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "TH-200 M03 lab. Scoring convention: 3=found/confirmed, 2=hunted-not-found, 1=data-gap/could-not-hunt. SYNTHETIC exercise data, not real coverage.",
+  "sorting": 0,
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1053.005",
+      "score": 0,
+      "comment": "TODO: set score and comment from your findings",
+      "enabled": true,
+      "color": ""
+    }
+  ],
+  "gradientHasCustomColors": true,
+  "legendItems": [
+    { "label": "3 = found / confirmed", "color": "#e60d0d" },
+    { "label": "2 = hunted, not found", "color": "#8ec843" },
+    { "label": "1 = data gap / could not hunt", "color": "#fff3b0" }
+  ]
+}

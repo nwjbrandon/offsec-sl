@@ -1,0 +1,25 @@
+# SYNTHETIC Zeek dns.log excerpt — generated for TH-200 Module 03. NOT a real capture.
+# Tab-ish columns shown as key=value for readability. Times UTC. Egress sensor on 10.20.5.0/24.
+# The full log has thousands of normal rows; shown here are the beacon rows plus a baseline sample.
+
+# ---- Beacon: FIN-WS-04 (10.20.5.44) -> cdn-msedge-update.example-cdn.net ----
+# Regular ~5-minute interval, low jitter, tiny response — classic DNS-based beacon.
+ts=2026-11-18T14:33:00Z  id.orig_h=10.20.5.44  query=cdn-msedge-update.example-cdn.net  qtype=A  answers=198.51.100.77
+ts=2026-11-18T14:38:01Z  id.orig_h=10.20.5.44  query=cdn-msedge-update.example-cdn.net  qtype=A  answers=198.51.100.77
+ts=2026-11-18T14:43:00Z  id.orig_h=10.20.5.44  query=cdn-msedge-update.example-cdn.net  qtype=A  answers=198.51.100.77
+ts=2026-11-18T14:48:02Z  id.orig_h=10.20.5.44  query=cdn-msedge-update.example-cdn.net  qtype=A  answers=198.51.100.77
+# ... (112 queries total from 10.20.5.44, 14:33Z-23:50Z, mean interval 300s, stddev 7s)
+
+# ---- Beacon: FIN-WS-07 (10.20.5.47) -> same domain -------------------------
+ts=2026-11-18T16:11:00Z  id.orig_h=10.20.5.47  query=cdn-msedge-update.example-cdn.net  qtype=A  answers=198.51.100.77
+ts=2026-11-18T16:16:01Z  id.orig_h=10.20.5.47  query=cdn-msedge-update.example-cdn.net  qtype=A  answers=198.51.100.77
+# ... (41 queries total from 10.20.5.47, 16:11Z-19:35Z, same interval signature)
+
+# ---- Baseline: normal finance-subnet DNS for contrast ----------------------
+ts=2026-11-18T14:31:10Z  id.orig_h=10.20.5.42  query=update.acme-updater.example.com  qtype=A  answers=203.0.113.9
+ts=2026-11-18T14:35:48Z  id.orig_h=10.20.5.44  query=outlook.office365.example.com  qtype=A  answers=203.0.113.20
+ts=2026-11-18T14:40:12Z  id.orig_h=10.20.5.47  query=teams.microsoft.example.com  qtype=A  answers=203.0.113.21
+ts=2026-11-18T14:41:05Z  id.orig_h=10.20.5.10  query=windowsupdate.example.com  qtype=A  answers=203.0.113.30
+# Note: the legitimate "cdn.msedge.net" Microsoft Edge domain is a real, single-label-CDN host;
+# the beacon domain "cdn-msedge-update.example-cdn.net" is a LOOK-ALIKE on an unrelated base
+# domain (example-cdn.net), matching the CRIMSON TARPON *-msedge-update[.]* pattern.
