@@ -1,0 +1,8 @@
+Host Name:                 WKSTN-07
+OS Name:                   Microsoft Windows 11 Pro
+OS Version:                10.0.22631 N/A Build 22631
+System Type:               x64-based PC
+Domain:                    corp.local
+Logon Server:              \\DC01
+Hotfix(s):                 4 Hotfix(s) Installed. (last: KB5041585, 2026-08-14)
+Network Card(s):           Ethernet: 10.10.20.17/24

@@ -1,0 +1,30 @@
+ Volume in drive C has no label.
+ Volume Serial Number is 9C4E-7A1F
+
+ Directory of C:\Users\jdoe\Downloads
+
+11/03/2026  09:41 AM    <DIR>          .
+11/03/2026  09:41 AM    <DIR>          ..
+11/01/2026  04:18 PM           182,344 invoice.pdf
+                                    118 invoice.pdf:payload.ps1:$DATA
+11/02/2026  11:07 AM            24,900 quarterly_report.xlsx
+11/03/2026  02:16 AM             1,045 notes.txt
+                                     61 notes.txt:Zone.Identifier:$DATA
+               3 File(s)        208,289 bytes
+
+ Directory of C:\Windows\Temp
+
+11/03/2026  02:17 AM            96,256 svc_update.exe
+               1 File(s)         96,256 bytes
+
+               Total Files Listed:
+               4 File(s)        304,545 bytes
+               4 Dir(s)  18,273,456,128 bytes free
+
+; --- Stream contents captured with: more < "file:stream" ---
+; invoice.pdf:payload.ps1
+;   IEX (gc $env:APPDATA\upd.ps1 -Raw)  # SEC100-WIN{hidden_in_ads_9c4e}
+; notes.txt:Zone.Identifier
+;   [ZoneTransfer]
+;   ZoneId=3
+;   ReferrerUrl=http://10.10.14.22/

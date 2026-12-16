@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4624</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:10:11.000Z"/>
+      <EventRecordID>4101</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">jdoe</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="LogonType">2</Data>
+      <Data Name="LogonProcessName">User32</Data>
+      <Data Name="IpAddress">-</Data>
+      <Data Name="WorkstationName">WKSTN-07</Data>
+      <Data Name="TargetLogonId">0x1a0f2</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>An account was successfully logged on. (console / normal morning login)</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:14:02.000Z"/>
+      <EventRecordID>4102</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">jdoe</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="LogonType">10</Data>
+      <Data Name="IpAddress">10.10.14.22</Data>
+      <Data Name="WorkstationName">KALI</Data>
+      <Data Name="FailureReason">%%2313</Data>
+      <Data Name="Status">0xC000006D</Data>
+      <Data Name="SubStatus">0xC000006A</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>An account failed to log on. (bad password)</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:14:09.000Z"/>
+      <EventRecordID>4103</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">jdoe</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="LogonType">10</Data>
+      <Data Name="IpAddress">10.10.14.22</Data>
+      <Data Name="WorkstationName">KALI</Data>
+      <Data Name="FailureReason">%%2313</Data>
+      <Data Name="Status">0xC000006D</Data>
+      <Data Name="SubStatus">0xC000006A</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>An account failed to log on. (bad password)</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:14:15.000Z"/>
+      <EventRecordID>4104</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">jdoe</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="LogonType">10</Data>
+      <Data Name="IpAddress">10.10.14.22</Data>
+      <Data Name="WorkstationName">KALI</Data>
+      <Data Name="FailureReason">%%2313</Data>
+      <Data Name="Status">0xC000006D</Data>
+      <Data Name="SubStatus">0xC000006A</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>An account failed to log on. (bad password)</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:14:22.000Z"/>
+      <EventRecordID>4105</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">jdoe</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="LogonType">10</Data>
+      <Data Name="IpAddress">10.10.14.22</Data>
+      <Data Name="WorkstationName">KALI</Data>
+      <Data Name="FailureReason">%%2313</Data>
+      <Data Name="Status">0xC000006D</Data>
+      <Data Name="SubStatus">0xC000006A</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>An account failed to log on. (bad password)</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:14:29.000Z"/>
+      <EventRecordID>4106</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">jdoe</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="LogonType">10</Data>
+      <Data Name="IpAddress">10.10.14.22</Data>
+      <Data Name="WorkstationName">KALI</Data>
+      <Data Name="FailureReason">%%2313</Data>
+      <Data Name="Status">0xC000006D</Data>
+      <Data Name="SubStatus">0xC000006A</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>An account failed to log on. (bad password)</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:14:36.000Z"/>
+      <EventRecordID>4107</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">jdoe</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="LogonType">10</Data>
+      <Data Name="IpAddress">10.10.14.22</Data>
+      <Data Name="WorkstationName">KALI</Data>
+      <Data Name="FailureReason">%%2313</Data>
+      <Data Name="Status">0xC000006D</Data>
+      <Data Name="SubStatus">0xC000006A</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>An account failed to log on. (bad password)</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:14:43.000Z"/>
+      <EventRecordID>4108</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">jdoe</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="LogonType">10</Data>
+      <Data Name="IpAddress">10.10.14.22</Data>
+      <Data Name="WorkstationName">KALI</Data>
+      <Data Name="FailureReason">%%2313</Data>
+      <Data Name="Status">0xC000006D</Data>
+      <Data Name="SubStatus">0xC000006A</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>An account failed to log on. (bad password)</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:14:50.000Z"/>
+      <EventRecordID>4109</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">jdoe</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="LogonType">10</Data>
+      <Data Name="IpAddress">10.10.14.22</Data>
+      <Data Name="WorkstationName">KALI</Data>
+      <Data Name="FailureReason">%%2313</Data>
+      <Data Name="Status">0xC000006D</Data>
+      <Data Name="SubStatus">0xC000006A</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>An account failed to log on. (bad password)</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4624</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:15:03.000Z"/>
+      <EventRecordID>4110</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">jdoe</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="LogonType">10</Data>
+      <Data Name="AuthenticationPackageName">Negotiate</Data>
+      <Data Name="LogonProcessName">User32</Data>
+      <Data Name="IpAddress">10.10.14.22</Data>
+      <Data Name="WorkstationName">KALI</Data>
+      <Data Name="TargetLogonId">0x3a5f21</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>An account was successfully logged on. (RDP from 10.10.14.22)</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4688</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:16:10.000Z"/>
+      <EventRecordID>4111</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">jdoe</Data>
+      <Data Name="SubjectDomainName">CORP</Data>
+      <Data Name="NewProcessId">0x15b4</Data>
+      <Data Name="NewProcessName">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Data>
+      <Data Name="ParentProcessName">C:\Windows\explorer.exe</Data>
+      <Data Name="TokenElevationType">%%1936</Data>
+      <Data Name="CommandLine">powershell.exe -nop -w hidden -enc SUVYIChOZXctT2JqZWN0IE5ldC5XZWJDbGllbnQpLkRvd25sb2FkU3RyaW5nKCdodHRwOi8vMTAuMTAuMTQuMjIvdScpOyAjIFNFQzEwMC1XSU57ZW5jMGRlZF9wMHdlcnNoZWxsfQ==</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>A new process has been created.</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Service Control Manager"/>
+      <EventID>7045</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:17:45.000Z"/>
+      <EventRecordID>4112</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="ServiceName">WinDefendUpd</Data>
+      <Data Name="ImagePath">C:\Windows\Temp\svc_update.exe</Data>
+      <Data Name="ServiceType">user mode service</Data>
+      <Data Name="StartType">auto start</Data>
+      <Data Name="AccountName">LocalSystem</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>A new service was installed in the system.</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4720</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:18:30.000Z"/>
+      <EventRecordID>4113</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">jdoe</Data>
+      <Data Name="SubjectDomainName">CORP</Data>
+      <Data Name="TargetUserName">support_adm</Data>
+      <Data Name="TargetDomainName">WKSTN-07</Data>
+      <Data Name="SamAccountName">support_adm</Data>
+      <Data Name="DisplayName">Support Admin</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>A user account was created.</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4732</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:18:34.000Z"/>
+      <EventRecordID>4114</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">jdoe</Data>
+      <Data Name="SubjectDomainName">CORP</Data>
+      <Data Name="TargetUserName">Administrators</Data>
+      <Data Name="MemberName">WKSTN-07\support_adm</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>A member was added to a security-enabled local group. (Administrators)</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Eventlog"/>
+      <EventID>1102</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T02:21:00.000Z"/>
+      <EventRecordID>4115</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">support_adm</Data>
+      <Data Name="SubjectDomainName">WKSTN-07</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>The audit log was cleared. (attacker covering tracks)</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4624</EventID>
+      <Level>4</Level>
+      <Channel>Security</Channel>
+      <Computer>WKSTN-07.corp.local</Computer>
+      <TimeCreated SystemTime="2026-11-03T06:02:11.000Z"/>
+      <EventRecordID>4116</EventRecordID>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">svc_backup</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="LogonType">4</Data>
+      <Data Name="LogonProcessName">Advapi</Data>
+      <Data Name="IpAddress">-</Data>
+      <Data Name="TargetLogonId">0x7bb10</Data>
+    </EventData>
+    <RenderingInfo Culture="en-US"><Message>An account was successfully logged on. (scheduled backup task)</Message><Level>Information</Level></RenderingInfo>
+  </Event>
+</Events>
