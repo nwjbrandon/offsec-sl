@@ -1,0 +1,60 @@
+# SYNTHETIC LDAP query sample — generated for SOC-200 Module 12. NOT a real capture.
+# Two sources of the SAME searches: (1) Microsoft-Windows-LDAP-Client/Operational ETW on the
+# SOURCE host WS01, and (2) the DC01 "expensive/inefficient search" log (event 1644, enabled via
+# the 15 Field Engineering diagnostic). All times UTC, 2026-12-16. Shows the RAW filters behind the
+# 4662 burst in security-ad-enum.log — the breadth/attribute-greed that separates recon from baseline.
+
+# ============================================================================
+# LDAP-Client/Operational (ETW) on WS01 (10.10.10.21) — process powershell.exe PID 7044 (the foothold)
+# ============================================================================
+
+UTC=2026-12-16T10:30:03Z  Host=WS01  Provider=LDAP-Client  ProcessId=7044  Image=powershell.exe
+  Operation=Search  Server=dc01.corp.local:389  BaseDN="DC=corp,DC=local"  Scope=subtree
+  Filter="(&(objectCategory=person)(objectClass=user))"
+  Attributes="sAMAccountName;memberOf;adminCount;description;userAccountControl;servicePrincipalName;pwdLastSet"
+  Result=success  Entries=640
+
+UTC=2026-12-16T10:30:18Z  Host=WS01  Provider=LDAP-Client  ProcessId=7044  Image=powershell.exe
+  Operation=Search  Server=dc01.corp.local:389  BaseDN="DC=corp,DC=local"  Scope=subtree
+  Filter="(objectClass=group)"  Attributes="cn;member;memberOf;adminCount"  Result=success  Entries=210
+
+UTC=2026-12-16T10:30:36Z  Host=WS01  Provider=LDAP-Client  ProcessId=7044  Image=powershell.exe
+  Operation=Search  Server=dc01.corp.local:389  BaseDN="DC=corp,DC=local"  Scope=subtree
+  Filter="(objectClass=computer)"  Attributes="dNSHostName;operatingSystem;lastLogonTimestamp"  Entries=128
+
+# SPN SCANNING — the filter keys on servicePrincipalName (service accounts / Kerberoast prep).
+UTC=2026-12-16T10:31:54Z  Host=WS01  Provider=LDAP-Client  ProcessId=7044  Image=powershell.exe
+  Operation=Search  Server=dc01.corp.local:389  BaseDN="DC=corp,DC=local"  Scope=subtree
+  Filter="(&(objectClass=user)(servicePrincipalName=*))"
+  Attributes="sAMAccountName;servicePrincipalName"  Result=success  Entries=4
+  # returned: svc_sql, svc_web, svc_backup_decoy (HONEY), MSOL_...   <- honey SPN read == tripwire
+
+# TRUST / GPO enumeration (low volume, corroborates the campaign).
+UTC=2026-12-16T10:32:19Z  Host=WS01  Provider=LDAP-Client  ProcessId=7044  Image=powershell.exe
+  Operation=Search  Server=dc01.corp.local:389  BaseDN="CN=System,DC=corp,DC=local"  Scope=onelevel
+  Filter="(objectClass=trustedDomain)"  Attributes="trustPartner;trustDirection;trustType"  Entries=2
+
+# ============================================================================
+# DC01 (10.10.10.10) event 1644 — expensive/inefficient LDAP searches (same queries, DC vantage)
+# ============================================================================
+
+EID=1644 UTC=2026-12-16T10:30:03Z  Host=DC01  "Internal event: inefficient/expensive LDAP search"
+  Client=10.10.10.21  Starting node="DC=corp,DC=local"  Scope=subtree
+  Filter="(&(objectCategory=person)(objectClass=user))"
+  Visited=11234  Returned=640  Index=none  Time=312ms   # unindexed, large result => expensive
+
+EID=1644 UTC=2026-12-16T10:31:54Z  Host=DC01
+  Client=10.10.10.21  Starting node="DC=corp,DC=local"  Scope=subtree
+  Filter="(&(objectClass=user)(servicePrincipalName=*))"
+  Visited=9980  Returned=4  Index=none  Time=201ms
+
+# ============================================================================
+# BENIGN BASELINE — the Azure AD Connect sync account makes the SAME broad user read,
+# but from the sync server and on its regular schedule. Allowlist by (account + source).
+# ============================================================================
+
+UTC=2026-12-16T10:00:02Z  Host=ADSYNC01  Provider=LDAP-Client  ProcessId=4180  Image=miiserver.exe
+  Operation=Search  Server=dc01.corp.local:389  BaseDN="DC=corp,DC=local"  Scope=subtree
+  Filter="(&(objectCategory=person)(objectClass=user))"
+  Attributes="sAMAccountName;proxyAddresses;mail;objectGUID"  Result=success  Entries=640
+  # SubjectUser=CORP\svc_adsync  (directory-sync service account — benign, recurring)
