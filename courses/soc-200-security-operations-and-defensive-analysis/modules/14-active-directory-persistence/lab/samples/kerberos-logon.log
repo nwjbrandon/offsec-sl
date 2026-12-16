@@ -1,0 +1,56 @@
+# SYNTHETIC Windows Security log (Kerberos + Logon events) — generated for SOC-200 Module 14.
+# NOT a real capture. DC01 (10.10.10.10) logs 4768/4769/4770; FS01 (10.10.10.30) logs 4624. Domain CORP.LOCAL.
+# All times UTC. Scenario date 2026-12-16. Fields trimmed to what matters for triage.
+# Ticket encryption types:  0x12 = AES256 (domain default),  0x11 = AES128,  0x17 = RC4-HMAC (legacy/downgrade).
+#
+# The domain's Kerberos BASELINE is AES (0x12). Watch for: a 4769 with no matching 4768 (forged TGT),
+# an RC4 downgrade, a principal that does not resolve, or a service logon with no DC ticket request.
+
+# ============================================================================
+# BENIGN BASELINE — a normal user, full AS-REQ -> TGS-REQ, AES throughout.
+# ============================================================================
+
+EID=4768 UTC=2026-12-16T08:11:02Z  "A Kerberos authentication ticket (TGT) was requested."  [DC01]
+  TargetUserName=alice   TargetDomainName=CORP.LOCAL
+  TicketEncryptionType=0x12  (AES256-CTS-HMAC-SHA1-96)
+  IpAddress=10.10.10.55   PreAuthType=2   Result=0x0 (success)
+
+EID=4769 UTC=2026-12-16T08:11:05Z  "A Kerberos service ticket was requested."  [DC01]
+  TargetUserName=alice@CORP.LOCAL   ServiceName=cifs/FS01   ServiceSid=...
+  TicketEncryptionType=0x12  IpAddress=10.10.10.55  Result=0x0
+
+EID=4624 UTC=2026-12-16T08:11:06Z  "An account was successfully logged on."  [FS01]
+  TargetUserName=alice   LogonType=3   AuthenticationPackageName=Kerberos   IpAddress=10.10.10.55
+  # this 4624 HAS a matching 4769 above -> normal
+
+# Benign: a computer account renewing its TGT (AES). Normal machine behaviour.
+EID=4770 UTC=2026-12-16T08:30:00Z  "A Kerberos service ticket was renewed."  [DC01]
+  TargetUserName=WS02$   ServiceName=krbtgt   TicketEncryptionType=0x12   IpAddress=10.10.10.22
+
+# ============================================================================
+# TICKET-FORGERY ANOMALIES — continuing the CORP dominance burst from jsmith/WS01.
+# ============================================================================
+
+# -- (H) GOLDEN TICKET tell: a TGS request (4769) with NO preceding 4768 for this principal,
+#         RC4 downgrade, and a principal that does not exist in AD. --
+EID=4769 UTC=2026-12-16T10:30:44Z  "A Kerberos service ticket was requested."  [DC01]
+  TargetUserName=sqlsvc-admin@CORP.LOCAL                  <-- no such account exists in the directory
+  ServiceName=cifs/DC01
+  TicketEncryptionType=0x17  (RC4-HMAC)                   <-- downgrade; domain baseline is AES (0x12)
+  IpAddress=10.10.10.21  (WS01)   Result=0x0
+  # SEARCH the log: there is NO 4768 (AS-REQ) for sqlsvc-admin anywhere -> the TGT was forged offline
+
+# -- (I) The golden ticket is then used to reach a service; logon has no normal AS-REQ lineage --
+EID=4624 UTC=2026-12-16T10:30:46Z  "An account was successfully logged on."  [DC01]
+  TargetUserName=sqlsvc-admin   LogonType=3   AuthenticationPackageName=Kerberos   IpAddress=10.10.10.21
+
+# -- (J) SILVER TICKET tell: a Kerberos service logon on FS01 with NO corresponding 4769 on DC01. --
+EID=4624 UTC=2026-12-16T10:35:12Z  "An account was successfully logged on."  [FS01]
+  TargetUserName=Administrator   LogonType=3   AuthenticationPackageName=Kerberos   IpAddress=10.10.10.21
+  # SEARCH DC01's log: there is NO 4769 for cifs/FS01 by Administrator around 10:35 -> forged TGS (silver)
+
+# -- (K) Supporting tell: an abnormally long-lived ticket (far beyond domain policy of 10h/7d). --
+EID=4769 UTC=2026-12-16T10:36:00Z  "A Kerberos service ticket was requested."  [DC01]
+  TargetUserName=sqlsvc-admin@CORP.LOCAL   ServiceName=ldap/DC01
+  TicketEncryptionType=0x17   IpAddress=10.10.10.21
+  TicketOptions=0x40810010   # renewable; observed TGT end-date ~10 years out (legacy forger default)

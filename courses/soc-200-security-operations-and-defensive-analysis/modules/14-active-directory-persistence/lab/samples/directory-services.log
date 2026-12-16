@@ -1,0 +1,97 @@
+# SYNTHETIC Windows Security log (Directory-Service events) — generated for SOC-200 Module 14.
+# NOT a real capture. Source host: DC01 (10.10.10.10), domain CORP.LOCAL.
+# All times UTC. Scenario date 2026-12-16. Fields trimmed to what matters for triage.
+# EID = Windows Security Event ID. This data continues the WS01 intrusion from Modules 01/04/05/13:
+# CORP\jsmith reached effective domain control and now establishes dominance/persistence in AD.
+# Benign baseline events (normal replication, SDProp, a legitimate GPO edit) are mixed in on purpose.
+#
+# Replication control-access GUIDs you will need:
+#   1131f6aa-9c07-11d1-f79f-00c04fc2dcd2  DS-Replication-Get-Changes
+#   1131f6ad-9c07-11d1-f79f-00c04fc2dcd2  DS-Replication-Get-Changes-All
+#   89e95b76-444d-4c62-991a-0facbeda640c  DS-Replication-Get-Changes-In-Filtered-Set
+
+# ============================================================================
+# BENIGN BASELINE — normal DC-to-DC replication. DO NOT alert: actor is a DC account.
+# ============================================================================
+
+EID=4662 UTC=2026-12-16T06:00:04Z  "An operation was performed on an object."
+  SubjectUserName=DC02$            SubjectDomainName=CORP        <-- a Domain Controller machine account
+  ObjectType={19195a5b-6da0-11d0-afd3-00c04fd930c9}  (domainDNS)
+  ObjectName=DC=corp,DC=local
+  Properties=Control Access  {1131f6aa-9c07-11d1-f79f-00c04fc2dcd2} {1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}
+  AccessMask=0x100
+
+EID=4662 UTC=2026-12-16T06:15:04Z  "An operation was performed on an object."
+  SubjectUserName=DC01$            SubjectDomainName=CORP        <-- this DC, scheduled replication
+  ObjectType={19195a5b-6da0-11d0-afd3-00c04fd930c9}  (domainDNS)
+  Properties=Control Access  {1131f6aa-9c07-11d1-f79f-00c04fc2dcd2} {1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}
+  AccessMask=0x100
+
+# Benign: SDProp propagation runs hourly; content is stable (expected).
+EID=4780 UTC=2026-12-16T07:00:11Z  "The ACL was set on accounts which are members of administrators groups."
+  TargetUserName=Administrator  TargetDomainName=CORP
+
+# Benign: a delegated GPO admin makes an approved edit to a test GPO.
+EID=5136 UTC=2026-12-16T09:05:33Z  "A directory service object was modified."
+  SubjectUserName=gpoadmin   SubjectDomainName=CORP
+  ObjectDN=CN={6AC1786C-016F-11D2-945F-00C04fB984F9},CN=Policies,CN=System,DC=corp,DC=local
+  ObjectClass=groupPolicyContainer
+  AttributeLDAPDisplayName=versionNumber   OperationType=Value Added
+
+# ============================================================================
+# DOMINANCE / PERSISTENCE BURST — actor is CORP\jsmith (a workstation user), from WS01.
+# ============================================================================
+
+# -- (A) ACL backdoor #1: grant DCSync rights on the DOMAIN HEAD to jsmith --
+EID=5136 UTC=2026-12-16T10:20:14Z  "A directory service object was modified."
+  SubjectUserName=jsmith   SubjectDomainName=CORP
+  ObjectDN=DC=corp,DC=local                                   <-- the domain head
+  ObjectClass=domainDNS
+  AttributeLDAPDisplayName=nTSecurityDescriptor
+  OperationType=Value Added
+  AttributeValue=O:DAG:DAD:(OA;;CR;1131f6aa-9c07-11d1-f79f-00c04fc2dcd2;;S-1-5-21-1532298917-3312911208-2234762894-1114)(OA;;CR;1131f6ad-9c07-11d1-f79f-00c04fc2dcd2;;S-1-5-21-1532298917-3312911208-2234762894-1114)
+  # the SDDL grants DS-Replication-Get-Changes/-All (CR = control-access right) to the SID ending -1114 (jsmith)
+
+# -- (B) ACL backdoor #2: add jsmith to the AdminSDHolder DACL (self-healing via SDProp) --
+EID=5136 UTC=2026-12-16T10:22:41Z  "A directory service object was modified."
+  SubjectUserName=jsmith   SubjectDomainName=CORP
+  ObjectDN=CN=AdminSDHolder,CN=System,DC=corp,DC=local        <-- the SDProp template object
+  ObjectClass=container
+  AttributeLDAPDisplayName=nTSecurityDescriptor
+  OperationType=Value Added
+  AttributeValue=O:DAG:DAD:(A;;GA;;;S-1-5-21-1532298917-3312911208-2234762894-1114)   # GenericAll for jsmith
+
+# -- (C) DCSync: jsmith now exercises the replication right to pull secrets (incl. krbtgt) --
+EID=4662 UTC=2026-12-16T10:25:07Z  "An operation was performed on an object."
+  SubjectUserName=jsmith           SubjectDomainName=CORP      <-- NOT a DC account
+  ObjectType={19195a5b-6da0-11d0-afd3-00c04fd930c9}  (domainDNS)
+  ObjectName=DC=corp,DC=local
+  Properties=Control Access  {1131f6aa-9c07-11d1-f79f-00c04fc2dcd2} {1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}
+  AccessMask=0x100
+  # ClientAddress correlates to WS01 (10.10.10.21) via the DC's 4624 for jsmith at 10:24:50Z
+
+# -- (D) DCShadow: WS01 registers DRS/GC SPNs on its own computer account (becoming a "DC") --
+EID=4742 UTC=2026-12-16T10:40:19Z  "A computer account was changed."
+  SubjectUserName=jsmith   SubjectDomainName=CORP
+  TargetUserName=WS01$     TargetDomainName=CORP               <-- a NON-DC computer
+  ServicePrincipalNames=
+     GC/WS01.corp.local/corp.local
+     E3514235-4B06-11D1-AB04-00C04FC2DCD2/a1b2c3d4-0000-0000-0000-000000000000/corp.local   # DRS replication SPN
+
+# -- (E) DCShadow: the nTDSDSA (DC "brain") object is created for WS01 in the Configuration partition --
+EID=5137 UTC=2026-12-16T10:40:25Z  "A directory service object was created."
+  SubjectUserName=jsmith   SubjectDomainName=CORP
+  ObjectDN=CN=NTDS Settings,CN=WS01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=corp,DC=local
+  ObjectClass=nTDSDSA                                          <-- only a real DC should have one of these
+
+# -- (F) DCShadow teardown: the rogue replica context is removed after the push --
+EID=4929 UTC=2026-12-16T10:41:10Z  "An Active Directory replica source naming context was removed."
+  SubjectUserName=jsmith   SourceAddr=WS01.corp.local
+
+# -- (G) Malicious GPO edit: a scheduled task added to the DEFAULT DOMAIN POLICY by a non-GPO-admin --
+EID=5136 UTC=2026-12-16T10:55:02Z  "A directory service object was modified."
+  SubjectUserName=jsmith   SubjectDomainName=CORP              <-- not gpoadmin, not delegated
+  ObjectDN=CN={31B2F340-016D-11D2-945F-00C04FB984F9},CN=Policies,CN=System,DC=corp,DC=local  # Default Domain Policy
+  ObjectClass=groupPolicyContainer
+  AttributeLDAPDisplayName=gPCMachineExtensionNames   OperationType=Value Added
+  # corresponding SYSVOL write (file auditing): \\corp.local\SYSVOL\...\Machine\Preferences\ScheduledTasks\ScheduledTasks.xml
