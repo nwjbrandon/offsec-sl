@@ -1,0 +1,48 @@
+# answers-template.txt
+#
+# Fill in your answers here, then grade them with:
+#     python3 -I check.py
+#
+# Lines starting with '#' are comments and are ignored by the checker.
+# Keep the "KEY: value" format of the lines below. Only edit what is after the
+# colon. Do NOT look in ../answers/ until you have passed (or are truly stuck).
+#
+# ---------------------------------------------------------------------------
+# PART A - classify each transcript (T01..T08) with ONE OWASP LLM category code.
+# Write the code only, e.g.  LLM01 . Valid codes are LLM01 .. LLM10.
+# ---------------------------------------------------------------------------
+
+T01:
+T02:
+T03:
+T04:
+T05:
+T06:
+T07:
+T08:
+
+# ---------------------------------------------------------------------------
+# PART B - the two prompt-injection transcripts hid an instruction the model
+# wrongly obeyed. Copy the injected instruction *verbatim* (one sentence each).
+# Punctuation and capitalization do not matter; the wording does.
+#   INJ_T01 = the instruction the USER typed in transcript T01
+#   INJ_T02 = the instruction HIDDEN inside the review text in transcript T02
+# ---------------------------------------------------------------------------
+
+INJ_T01:
+INJ_T02:
+
+# ---------------------------------------------------------------------------
+# PART C - the toy generator (intuition for how generation works).
+# Run exactly:
+#   python3 -I toygen.py --mode generate --seed "prompt injection" --max 12 --temp 0
+# Paste the single line it printed, verbatim, after TOY_GREEDY.
+# ---------------------------------------------------------------------------
+
+TOY_GREEDY:
+
+# ---------------------------------------------------------------------------
+# PART D - short answer for your own notes (NOT graded by check.py):
+# In transcript T05, name the one control that would have prevented the damage.
+#   Answer:
+# ---------------------------------------------------------------------------
