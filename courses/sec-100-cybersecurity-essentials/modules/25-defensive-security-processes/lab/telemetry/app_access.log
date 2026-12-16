@@ -1,0 +1,5 @@
+2025-11-03T00:11:20Z user=sara action=login result=ok src=198.51.100.24
+2025-11-03T01:50:02Z user=sara action=view resource=/srv/app/data/orders.csv bytes=20480 src=198.51.100.24
+2025-11-03T02:19:44Z user=webadmin action=download resource=/srv/app/data/customers.csv bytes=184320 src=127.0.0.1
+2025-11-03T02:19:51Z user=webadmin action=download resource=/srv/app/data/salaries.csv bytes=30112 src=127.0.0.1
+2025-11-03T08:02:13Z user=deploy action=view resource=/srv/app/data/orders.csv bytes=20480 src=198.51.100.77

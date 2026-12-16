@@ -1,0 +1,5 @@
+Nov  3 00:30:02 webserver cron[990]: (CRON) INFO (pidfile fd = 3)
+Nov  3 02:17:10 webserver crontab[2340]: (webadmin) REPLACE (webadmin)
+Nov  3 02:17:10 webserver crontab[2340]: (webadmin) END EDIT (webadmin)
+Nov  3 02:20:00 webserver CRON[2410]: (webadmin) CMD (/tmp/.cache/update)
+Nov  3 06:05:00 webserver CRON[3101]: (root) CMD (/usr/sbin/logrotate /etc/logrotate.conf)
