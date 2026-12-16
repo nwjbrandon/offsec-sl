@@ -1,0 +1,69 @@
+{
+  "_instructions": "Copy this file to my-answers.json and fill it in. Then run: python3 check.py my-answers.json. The checker verifies completeness and valid vocabulary, NOT correctness. Delete the _instructions and _example_* keys or leave them; the checker ignores extra keys only where noted.",
+
+  "exercise1_assets": [
+    "REPLACE: list at least 6 distinct assets from scenario.md, e.g. 'public website'",
+    "...",
+    "...",
+    "...",
+    "...",
+    "..."
+  ],
+
+  "exercise2_threat_map": [
+    {
+      "asset": "REPLACE with an asset",
+      "threat": "REPLACE with a threat (and the actor behind it)",
+      "vulnerability": "REPLACE with the weakness the threat would use",
+      "control": "REPLACE with a control that reduces the risk"
+    }
+  ],
+
+  "exercise3_cia": {
+    "I1": ["REPLACE with one or more of: confidentiality, integrity, availability, authenticity, non-repudiation"],
+    "I2": [],
+    "I3": [],
+    "I4": [],
+    "I5": [],
+    "I6": [],
+    "I7": [],
+    "I8": [],
+    "I9": [],
+    "I10": []
+  },
+
+  "exercise4_controls": {
+    "C1": {"type": "preventive | detective | corrective", "category": "administrative | technical | physical"},
+    "C2": {"type": "", "category": ""},
+    "C3": {"type": "", "category": ""},
+    "C4": {"type": "", "category": ""},
+    "C5": {"type": "", "category": ""},
+    "C6": {"type": "", "category": ""},
+    "C7": {"type": "", "category": ""},
+    "C8": {"type": "", "category": ""}
+  },
+
+  "exercise5_defense_in_depth": {
+    "asset": "REPLACE: the one asset you are layering defences around (e.g. the member database)",
+    "layers": [
+      "REPLACE: outermost layer",
+      "...",
+      "...",
+      "REPLACE: innermost layer / last resort (at least 4 layers total)"
+    ]
+  },
+
+  "exercise6_threat_model": [
+    {
+      "asset": "REPLACE",
+      "threat": "REPLACE",
+      "vulnerability": "REPLACE",
+      "likelihood": "low | medium | high",
+      "impact": "low | medium | high",
+      "risk": "low | medium | high",
+      "control": "REPLACE",
+      "control_type": "preventive | detective | corrective",
+      "control_category": "administrative | technical | physical"
+    }
+  ]
+}
