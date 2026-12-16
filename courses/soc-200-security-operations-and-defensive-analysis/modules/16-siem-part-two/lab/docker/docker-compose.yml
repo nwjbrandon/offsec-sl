@@ -1,0 +1,57 @@
+# SOC-200 Module 16 - LOCAL, SINGLE-NODE ELK for the capstone detection lab.
+#
+# This is the SAME open stack as Module 15 (SIEM Part One), pinned and offline.
+# It stands up ONE Elasticsearch node + Kibana on your own machine so you can
+# ingest the synthetic intrusion dataset and hunt it. Security is DISABLED on
+# purpose (no TLS, no auth) because this is a throwaway, localhost-only lab -
+# NEVER expose these ports off your host and never put real data here.
+#
+#   docker compose -f docker/docker-compose.yml up -d
+#   # wait ~60-90s for green, then:
+#   python3 -I scripts/load_elastic.py --recreate
+#   # Kibana:  http://localhost:5601   (Data View: soc200-mod16* , time field @timestamp)
+#   docker compose -f docker/docker-compose.yml down -v    # teardown + delete volume
+#
+# RESOURCES / HONESTY:
+#   * Elasticsearch + Kibana need real RAM. Budget ~4 GB free for this compose
+#     (ES heap is pinned to 1 GB below; Kibana adds ~1 GB; the JVM + OS page cache
+#     want headroom). On an 8 GB machine, close other apps. On Linux you must set
+#     vm.max_map_count>=262144:  sudo sysctl -w vm.max_map_count=262144
+#   * If you cannot spare the RAM, the WHOLE lab is still doable offline with
+#     scripts/hunt.py over data/events.ndjson - no container required.
+
+name: soc200-mod16
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3   # pinned
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false          # local throwaway lab ONLY
+      - xpack.security.http.ssl.enabled=false
+      - "ES_JAVA_OPTS=-Xms1g -Xmx1g"          # cap heap so it fits small hosts
+      - bootstrap.memory_lock=true
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+    ports:
+      - "127.0.0.1:9200:9200"                 # localhost ONLY
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -q '\"status\"'"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.15.3                 # pinned (match ES)
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "127.0.0.1:5601:5601"                 # localhost ONLY
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+volumes:
+  esdata:
