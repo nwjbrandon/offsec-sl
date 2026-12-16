@@ -1,0 +1,37 @@
+# Vagrantfile - reproducible victim VM for PEN-200 Module 13 (Windows Privilege Escalation).
+#
+# Builds a local Windows 10 Enterprise Evaluation VM on a host-only network and runs
+# setup.ps1 to introduce the lab misconfigurations. Requires VirtualBox + Vagrant.
+# This is a LOCAL VM you own; it is deliberately weakened. Snapshot it after `up`.
+#
+#   vagrant up          # build + provision (first run downloads the box, ~8 GB)
+#   vagrant snapshot save clean
+#   ...                 # do the lab
+#   vagrant snapshot restore clean   # reset between exercises
+#   vagrant destroy -f  # when finished
+#
+# Pinned box version for reproducibility. The box is the free Windows 10 Enterprise
+# Evaluation (90-day licence); no key required.
+
+Vagrant.configure("2") do |config|
+  config.vm.box         = "gusztavvargadr/windows-10"
+  config.vm.box_version = "2302.0.2412"       # pin; record the exact version you used
+  config.vm.hostname    = "m13-victim"
+
+  # Host-only network. NO bridge, NO forwarded ports to the outside.
+  config.vm.network "private_network", ip: "192.168.56.20"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name   = "pen200-m13-victim"
+    vb.memory = 4096
+    vb.cpus   = 2
+    vb.gui    = true
+  end
+
+  # Copy the lab files into the guest, then run the misconfig builder as Administrator.
+  config.vm.provision "file", source: "setup.ps1",    destination: "C:\\lab\\setup.ps1"
+  config.vm.provision "file", source: "teardown.ps1", destination: "C:\\lab\\teardown.ps1"
+  config.vm.provision "shell",
+    privileged: true,
+    inline: "powershell -ExecutionPolicy Bypass -File C:\\lab\\setup.ps1"
+end
