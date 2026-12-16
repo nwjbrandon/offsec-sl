@@ -1,0 +1,34 @@
+Return-Path: <a.stone@mailer-relay.example>
+Received: from mailer-relay.example (mailer-relay.example [203.0.113.88])
+	by mx.northwind-trading.example (Postfix) with ESMTP id 4411ABX
+	for <mchen@northwind-trading.example>; Mon, 03 Nov 2025 07:12:40 +0000 (UTC)
+Authentication-Results: mx.northwind-trading.example;
+	spf=softfail smtp.mailfrom=mailer-relay.example;
+	dkim=none;
+	dmarc=fail (p=reject) header.from=northwind-trading.example
+Received-SPF: softfail (mx.northwind-trading.example: transitioning domain of northwind-trading.example does not designate 203.0.113.88 as permitted sender)
+From: "Amelia Stone" <a.stone@northwind-trading.example>
+Reply-To: "Amelia Stone" <amelia.stone.ceo@secure-mail-inbox.example>
+To: "Marcus Chen" <mchen@northwind-trading.example>
+Subject: Quick favor - are you at your desk?
+Date: Mon, 03 Nov 2025 07:12:38 +0000
+Message-ID: <CAF-quickfavor-7781@secure-mail-inbox.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Marcus,
+
+Are you available? I am about to go into back-to-back meetings and cannot take
+calls, so please only reply by email.
+
+I need you to process an urgent vendor payment today before 2pm - we are about to
+lose a supplier contract if the deposit does not clear. The amount is 48,500 USD.
+Please keep this between us for now as it relates to a confidential acquisition;
+I will brief the rest of finance afterwards.
+
+Reply here and I will send you the beneficiary bank details right away. This is
+time sensitive so please treat it as your top priority.
+
+Sent from my iPhone
+
+Amelia

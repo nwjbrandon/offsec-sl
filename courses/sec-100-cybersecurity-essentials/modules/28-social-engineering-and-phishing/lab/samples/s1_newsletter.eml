@@ -1,0 +1,34 @@
+Return-Path: <news@mail.northwind-trading.example>
+Received: from mail.northwind-trading.example (mail.northwind-trading.example [192.0.2.25])
+	by mx.northwind-trading.example (Postfix) with ESMTPS id A1B2C3D4
+	for <jdoe@northwind-trading.example>; Mon, 03 Nov 2025 09:02:11 +0000 (UTC)
+Authentication-Results: mx.northwind-trading.example;
+	spf=pass smtp.mailfrom=mail.northwind-trading.example;
+	dkim=pass header.d=northwind-trading.example header.s=nov2025;
+	dmarc=pass (p=reject) header.from=northwind-trading.example
+Received-SPF: pass (mx.northwind-trading.example: domain of mail.northwind-trading.example designates 192.0.2.25 as permitted sender)
+DKIM-Signature: v=1; a=rsa-sha256; d=northwind-trading.example; s=nov2025; h=from:to:subject:date; bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=; b=exampleSignatureValueTruncatedForLab==
+From: "Northwind IT News" <news@mail.northwind-trading.example>
+To: "Jordan Doe" <jdoe@northwind-trading.example>
+Subject: November IT Newsletter: maintenance window and a few tips
+Date: Mon, 03 Nov 2025 09:02:10 +0000
+Message-ID: <nov-news-2025-11@mail.northwind-trading.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi Jordan,
+
+Here is the November IT update for all Northwind Trading staff.
+
+- Scheduled maintenance: Saturday 08 Nov, 22:00-23:00 UTC. Email may be briefly
+  unavailable during that window. No action needed.
+- New laptops are rolling out to the Sales team this month; your manager will
+  schedule a swap if you are affected.
+- Reminder: the IT portal lives at https://intranet.northwind-trading.example/news
+  and the help desk is on floor 2.
+
+We will never ask you for your password by email. If a message ever does, report
+it with the Phish Report button in Outlook.
+
+Thanks,
+Northwind IT

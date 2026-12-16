@@ -1,0 +1,33 @@
+Return-Path: <bounce@account-northwind-trading.example>
+Received: from srv7.account-northwind-trading.example (srv7.account-northwind-trading.example [198.51.100.63])
+	by mx.northwind-trading.example (Postfix) with ESMTP id 9ZQ11K7
+	for <jdoe@northwind-trading.example>; Mon, 03 Nov 2025 03:47:55 +0000 (UTC)
+Authentication-Results: mx.northwind-trading.example;
+	spf=fail smtp.mailfrom=account-northwind-trading.example;
+	dkim=none;
+	dmarc=fail (p=none) header.from=account-northwind-trading.example
+Received-SPF: fail (mx.northwind-trading.example: domain of account-northwind-trading.example does not designate 198.51.100.63 as permitted sender)
+From: "Northwind Mail Admin" <support@account-northwind-trading.example>
+Reply-To: <help@account-northwind-trading.example>
+To: <jdoe@northwind-trading.example>
+Subject: ACTION REQUIRED: Your mailbox is full - reactivate within 24 hours
+Date: Mon, 03 Nov 2025 03:47:50 +0000
+Message-ID: <reactivate-99213@account-northwind-trading.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html>
+  <body>
+    <p>Dear User,</p>
+    <p>Your mailbox has exceeded its storage limit and <b>all incoming and outgoing
+    email has been suspended</b>. You must re-validate your account within
+    <b>24 hours</b> or your mailbox and all of its messages will be permanently
+    deleted.</p>
+    <p>Click below to restore your mailbox immediately:</p>
+    <p>
+      <a href="http://account-northwind-trading.example/owa/session/renew?u=jdoe">https://mail.northwind-trading.example/reactivate</a>
+    </p>
+    <p>Failure to act now will result in permanent loss of access to your account.</p>
+    <p>Northwind Mail Administrator</p>
+  </body>
+</html>

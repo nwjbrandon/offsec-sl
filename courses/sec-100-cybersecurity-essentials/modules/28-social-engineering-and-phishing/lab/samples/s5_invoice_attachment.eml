@@ -1,0 +1,50 @@
+Return-Path: <billing@nothwind-trading.example>
+Received: from mail.nothwind-trading.example (mail.nothwind-trading.example [198.51.100.201])
+	by mx.northwind-trading.example (Postfix) with ESMTPS id 2C4E6F8
+	for <mchen@northwind-trading.example>; Mon, 03 Nov 2025 11:05:22 +0000 (UTC)
+Authentication-Results: mx.northwind-trading.example;
+	spf=pass smtp.mailfrom=nothwind-trading.example;
+	dkim=pass header.d=nothwind-trading.example header.s=mail;
+	dmarc=pass (p=none) header.from=nothwind-trading.example
+Received-SPF: pass (mx.northwind-trading.example: domain of nothwind-trading.example designates 198.51.100.201 as permitted sender)
+DKIM-Signature: v=1; a=rsa-sha256; d=nothwind-trading.example; s=mail; h=from:to:subject:date; bh=0bexampleBodyHashForLabUseOnly+abc123def456ghi789jkl=; b=yetAnotherExampleSignature==
+From: "Accounts Payable" <billing@nothwind-trading.example>
+To: "Marcus Chen" <mchen@northwind-trading.example>
+Subject: OVERDUE Invoice 4471 - immediate payment required
+Date: Mon, 03 Nov 2025 11:05:20 +0000
+Message-ID: <inv-4471-overdue@nothwind-trading.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="==boundary4471=="
+
+--==boundary4471==
+Content-Type: text/plain; charset="utf-8"
+
+Dear Customer,
+
+Our records show invoice 4471 (48,500 USD) is now OVERDUE. To avoid a late fee and
+service interruption, please open the attached invoice and complete payment TODAY.
+
+The attached file (Invoice_4471.html) opens our secure payment portal where you can
+sign in and settle the balance.
+
+Regards,
+Accounts Payable
+
+--==boundary4471==
+Content-Type: text/html; name="Invoice_4471.html"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Invoice_4471.html"
+
+PCFET0NUWVBFIGh0bWw+CjxodG1sPgo8aGVhZD48dGl0bGU+SW52b2ljZSA0NDcxIC0gUGF5bWVu
+dCBQb3J0YWw8L3RpdGxlPjwvaGVhZD4KPGJvZHk+CjxoMj5Ob3J0aHdpbmQgVHJhZGluZyAtIEFj
+Y291bnRzIFBheWFibGU8L2gyPgo8cD5JbnZvaWNlIDQ0NzEgaXMgb3ZlcmR1ZS4gU2lnbiBpbiB0
+byB2aWV3IGFuZCBwYXkgdGhlIGludm9pY2UuPC9wPgo8Zm9ybSBhY3Rpb249Imh0dHA6Ly9ub3Ro
+d2luZC10cmFkaW5nLmV4YW1wbGUvcGF5L3N1Ym1pdCIgbWV0aG9kPSJwb3N0Ij4KICBFbWFpbDog
+PGlucHV0IHR5cGU9InRleHQiIG5hbWU9ImVtYWlsIj48YnI+CiAgUGFzc3dvcmQ6IDxpbnB1dCB0
+eXBlPSJwYXNzd29yZCIgbmFtZT0icGFzc3dvcmQiPjxicj4KICA8YnV0dG9uIHR5cGU9InN1Ym1p
+dCI+U2lnbiBpbiB0byBwYXk8L2J1dHRvbj4KPC9mb3JtPgo8cD5UaGlzIGlzIGEgYmVuaWduIHNh
+bXBsZSBhcnRpZmFjdCBmb3IgdGhlIFNFQy0xMDAgTW9kdWxlIDI4IGxhYi4gSXQgaXMgbm90IGEg
+cmVhbApwYWdlIGFuZCBzdWJtaXRzIG5vd2hlcmUgcmVhY2hhYmxlICguZXhhbXBsZSBpcyByZXNl
+cnZlZCBieSBSRkMgMjYwNikuPC9wPgo8L2JvZHk+CjwvaHRtbD4K
+
+--==boundary4471==--

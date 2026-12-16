@@ -1,0 +1,30 @@
+Return-Path: <security@microsoft-365-alerts.example>
+Received: from mx3.microsoft-365-alerts.example (mx3.microsoft-365-alerts.example [203.0.113.142])
+	by mx.northwind-trading.example (Postfix) with ESMTP id 8K1L3M5
+	for <jdoe@northwind-trading.example>; Mon, 03 Nov 2025 05:33:14 +0000 (UTC)
+Authentication-Results: mx.northwind-trading.example;
+	spf=fail smtp.mailfrom=microsoft-365-alerts.example;
+	dkim=none;
+	dmarc=fail (p=none) header.from=microsoft-365-alerts.example
+Received-SPF: fail (mx.northwind-trading.example: domain of microsoft-365-alerts.example does not designate 203.0.113.142 as permitted sender)
+From: "Microsoft 365 Security" <security@microsoft-365-alerts.example>
+To: <jdoe@northwind-trading.example>
+Subject: Unusual sign-in activity detected - verify your account now
+Date: Mon, 03 Nov 2025 05:33:10 +0000
+Message-ID: <m365-unusual-signin-6610@microsoft-365-alerts.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html>
+  <body>
+    <p>We detected an unusual sign-in to your Microsoft 365 account from a new
+    device in another country. For your protection, access has been limited.</p>
+    <p>If this was not you, verify your identity now to keep your account:</p>
+    <p>
+      <a href="https://login.microsoftonline.com.secure-verify.example/validate?session=7f3a">Verify my account</a>
+    </p>
+    <p>You must complete verification within 2 hours or your account will be locked.
+    You may be asked to approve a sign-in prompt to finish.</p>
+    <p>Thank you,<br>The Microsoft 365 Security Team</p>
+  </body>
+</html>
