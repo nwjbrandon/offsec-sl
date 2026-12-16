@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Guestbook</title>
+</head>
+<body>
+    <h1>Guestbook</h1>
+
+    <form method="post" action="/guestbook">
+        <input name="message" placeholder="Leave a message" size="40">
+        <button type="submit">Sign</button>
+    </form>
+
+    <ul>
+        <!--
+          SOLUTION: th:text is Thymeleaf's default, context-aware HTML escaping.
+          The stored value is written as inert text, so <script>alert('stored')
+          </script> renders literally instead of executing. One-word change from
+          the vulnerable th:utext.
+        -->
+        <li th:each="m : ${messages}" th:text="${m}">example message</li>
+    </ul>
+</body>
+</html>

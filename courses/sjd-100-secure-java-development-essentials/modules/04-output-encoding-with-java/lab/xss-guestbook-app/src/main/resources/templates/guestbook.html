@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Guestbook</title>
+</head>
+<body>
+    <h1>Guestbook</h1>
+
+    <form method="post" action="/guestbook">
+        <input name="message" placeholder="Leave a message" size="40">
+        <button type="submit">Sign</button>
+    </form>
+
+    <ul>
+        <!--
+          VULNERABLE (Exercise 5): th:utext writes the stored message as
+          UNescaped HTML (the 'u' = unescaped). A stored benign payload such as
+          <script>alert('stored')</script> runs in every visitor's browser.
+
+          The fix (answers/README.md) is one word: th:utext -> th:text, which
+          is Thymeleaf's default, context-aware HTML escaping.
+        -->
+        <li th:each="m : ${messages}" th:utext="${m}">example message</li>
+    </ul>
+</body>
+</html>
