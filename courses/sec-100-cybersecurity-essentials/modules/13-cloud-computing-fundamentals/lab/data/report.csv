@@ -1,0 +1,7 @@
+customer_id,name,plan,monthly_spend_usd,account_note
+1001,Acme Robotics,Enterprise,4200,renewal Q1
+1002,Blue Fjord Logistics,Business,980,net-30 terms
+1003,Cedar Grove Clinic,Business,760,HIPAA data - confidential
+1004,Delta Pump Works,Enterprise,5100,expansion planned
+1005,Evergreen Tutoring,Starter,45,trial converted
+# INTERNAL - DO NOT PUBLISH - marker: SEC100{s3_object_exposed}

@@ -1,0 +1,27 @@
+# Pinned, reproducible local AWS emulator for SEC-100 Module 13.
+#
+# LocalStack speaks the real AWS APIs on your own machine, so you can practise
+# S3 and IAM commands with the ordinary AWS CLI WITHOUT a real AWS account,
+# credentials, or any charges. Nothing here reaches real AWS.
+#
+#   docker compose up -d        # start LocalStack on http://localhost:4566
+#   docker compose ps           # check it is healthy
+#   docker compose logs -f      # watch what it is doing
+#   docker compose down         # stop and remove it (state is not persisted)
+#
+# Point the AWS CLI at it with:  aws --endpoint-url=http://localhost:4566 ...
+# Use throwaway credentials:     AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
+#
+# If you cannot run Docker, use the offline simulator instead: cloudsim.py
+# (see README.md). Everything in this lab is local and offline either way.
+services:
+  localstack:
+    image: localstack/localstack:3.8.1     # pinned tag => reproducible
+    container_name: sec100-m13-localstack
+    ports:
+      - "127.0.0.1:4566:4566"              # bind to loopback ONLY - not exposed to the LAN
+    environment:
+      - SERVICES=s3,iam,sts                 # only the services this lab uses
+      - DEBUG=0
+      - AWS_DEFAULT_REGION=us-east-1
+    # No volumes are mounted and no state is persisted: `down` wipes everything.

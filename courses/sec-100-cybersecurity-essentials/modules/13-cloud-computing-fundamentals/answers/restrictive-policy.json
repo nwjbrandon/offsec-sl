@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowOneAppReadOnly",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::000000000000:role/report-reader"
+      },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::sec100-lab-bucket/report.csv"
+    }
+  ]
+}
