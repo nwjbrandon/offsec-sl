@@ -1,0 +1,24 @@
+<!--
+  benign.hta  -  SOC-200 Module 04  (DEFENSIVE / TELEMETRY GENERATOR)
+  -------------------------------------------------------------------
+  Produces the telemetry SHAPE of an HTA attack on a VM YOU OWN.
+  BENIGN: its only effect is to open Notepad locally, then close. No remote
+  URL, no download, no payload. A real HTA would fetch and run a stage from
+  http://...; you never write that. Detection (content.md R4) keys on
+  mshta.exe with a URL/script: scheme, or mshta spawning an interpreter.
+
+  USE (your own VM):   mshta .\benign.hta
+-->
+<html>
+<head>
+<title>Benign HTA (SOC-200 lab)</title>
+<HTA:APPLICATION ID="benignLabHta" WINDOWTATE="minimize" SHOWINTASKBAR="no" />
+</head>
+<body>
+<script language="VBScript">
+  ' Launch Notepad (benign) then quit, so mshta.exe -> notepad.exe is logged.
+  CreateObject("WScript.Shell").Run "notepad.exe", 1, False
+  window.close()
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!--
+  sysmon-clientside.xml  -  SOC-200 Module 04
+  Focused Sysmon config for CLIENT-SIDE attack telemetry. Small and readable on
+  purpose; not a production config. Captures the event types content.md relies on:
+    EID 1  ProcessCreate         - the parent-child chain (the core signal)
+    EID 3  NetworkConnect        - script hosts / interpreters calling out
+    EID 11 FileCreate            - drops in Downloads/Temp/AppData
+    EID 15 FileCreateStreamHash  - Mark-of-the-Web (Zone.Identifier) streams
+    EID 22 DnsQuery              - resolution by interpreters
+  Tested against Sysmon v15.15. Install:
+     sysmon -accepteula -i .\configs\sysmon-clientside.xml
+  Update after editing:  sysmon -c .\configs\sysmon-clientside.xml
+-->
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256,IMPHASH</HashAlgorithms>
+  <EventFiltering>
+
+    <!-- Keep ProcessCreate broad: we want full parent-child visibility. Include
+         all, then drop only the noisiest known-benign Office update helper. -->
+    <RuleGroup name="proc" groupRelation="or">
+      <ProcessCreate onmatch="exclude">
+        <Image condition="is">C:\Program Files\Microsoft Office\root\Office16\OfficeClickToRun.exe</Image>
+      </ProcessCreate>
+    </RuleGroup>
+
+    <!-- Network: only from the interpreters/LOLBins we care about, to cut noise. -->
+    <RuleGroup name="net" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <Image condition="end with">powershell.exe</Image>
+        <Image condition="end with">pwsh.exe</Image>
+        <Image condition="end with">cmd.exe</Image>
+        <Image condition="end with">wscript.exe</Image>
+        <Image condition="end with">cscript.exe</Image>
+        <Image condition="end with">mshta.exe</Image>
+        <Image condition="end with">regsvr32.exe</Image>
+        <Image condition="end with">rundll32.exe</Image>
+      </NetworkConnect>
+    </RuleGroup>
+
+    <!-- File drops into user-writable staging areas. -->
+    <RuleGroup name="file" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="contains">\Downloads\</TargetFilename>
+        <TargetFilename condition="contains">\AppData\Local\Temp\</TargetFilename>
+        <TargetFilename condition="contains">\AppData\Roaming\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+    <!-- Mark-of-the-Web: any Zone.Identifier stream creation. -->
+    <RuleGroup name="stream" groupRelation="or">
+      <FileCreateStreamHash onmatch="include">
+        <TargetFilename condition="contains">Zone.Identifier</TargetFilename>
+      </FileCreateStreamHash>
+    </RuleGroup>
+
+    <!-- DNS from the same interpreter set. -->
+    <RuleGroup name="dns" groupRelation="or">
+      <DnsQuery onmatch="include">
+        <Image condition="end with">powershell.exe</Image>
+        <Image condition="end with">mshta.exe</Image>
+        <Image condition="end with">wscript.exe</Image>
+        <Image condition="end with">cscript.exe</Image>
+      </DnsQuery>
+    </RuleGroup>
+
+  </EventFiltering>
+</Sysmon>
