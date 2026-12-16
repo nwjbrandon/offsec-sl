@@ -1,0 +1,35 @@
+# WEB-200 Module 03 - Cross-Site Request Forgery (CSRF)
+# Fully local lab. The target is bound to loopback and never talks to a remote host.
+# Start with:  docker compose up -d --build
+name: web200-m03-csrf
+
+services:
+  # The graded, deterministic target: a tiny intentionally-CSRF-vulnerable bank app
+  # with DVWA-style low/medium/high security levels. Served over plain HTTP; because
+  # it is reached on 127.0.0.1 (a loopback / "potentially trustworthy" origin), the
+  # browser still honours Secure + SameSite cookie attributes, so the SameSite
+  # defense is demonstrable without TLS.
+  bank:
+    build: .
+    image: web200-m03-bank:1.0
+    container_name: m03-bank
+    ports:
+      - "127.0.0.1:8080:8080"        # loopback only - never exposed off-host
+    restart: unless-stopped
+
+  # OPTIONAL realistic practice target: DVWA, which has its own graded CSRF module
+  # (low = no token, medium = Referer check, high = anti-CSRF token). It is NOT the
+  # graded target here and is NOT digest-pinned, so treat it as extra practice only.
+  # Uncomment to use, then browse http://127.0.0.1:8081 (login admin/password,
+  # Setup -> Create / Reset Database, then DVWA Security -> set level, then CSRF).
+  #
+  # dvwa:
+  #   image: ghcr.io/digininja/dvwa:latest
+  #   container_name: m03-dvwa
+  #   ports:
+  #     - "127.0.0.1:8081:80"        # loopback only
+  #   restart: unless-stopped
+
+# The ATTACKER origin is NOT a container. You host the malicious PoC page yourself
+# from lab/attacker/ with Python's http.server (see lab/README.md), reached as a
+# different site (evil.local) so the forged requests are genuinely cross-site.

