@@ -1,0 +1,71 @@
+# NimbusClinic lab - your answers
+#
+# Fill in the value after each "=".  Lines starting with # are ignored.
+# Case and spacing do not matter.  Then run:   python3 check.py answers.txt
+#
+# ---------------------------------------------------------------------------
+# Exercise 1 - Classify each item as:
+#   C = Control, F = Framework, S = Standard, R = Regulation
+# ---------------------------------------------------------------------------
+1a=      # "Require multi-factor authentication on all admin accounts"
+1b=      # NIST Cybersecurity Framework
+1c=      # ISO/IEC 27001
+1d=      # GDPR
+1e=      # "Encrypt all laptop hard drives"
+1f=      # HIPAA
+1g=      # NIST SP 800-53
+1h=      # "Daily review of server logs"
+
+# ---------------------------------------------------------------------------
+# Exercise 2 - Map each gap G1-G8 to ONE NIST CSF 2.0 function:
+#   GV = Govern, ID = Identify, PR = Protect, DE = Detect, RS = Respond, RC = Recover
+# ---------------------------------------------------------------------------
+2.G1=
+2.G2=
+2.G3=
+2.G4=
+2.G5=
+2.G6=
+2.G7=
+2.G8=
+
+# ---------------------------------------------------------------------------
+# Exercise 3 - Map each gap G1-G8 to the number of the single best-fitting
+# CIS Control v8 (1-18).  If no single CIS Control fits cleanly, answer 0.
+# ---------------------------------------------------------------------------
+3.G1=
+3.G2=
+3.G3=
+3.G4=
+3.G5=
+3.G6=
+3.G7=
+3.G8=
+
+# ---------------------------------------------------------------------------
+# Exercise 4 - For each business situation, name the framework / standard /
+# regulation that applies (e.g. HIPAA, GDPR, PCI DSS, SOC 2, ISO 27001,
+# NIST CSF).
+# ---------------------------------------------------------------------------
+4.S1=
+4.S2=
+4.S3=
+4.S4=
+4.S5=
+4.S6=
+
+# ---------------------------------------------------------------------------
+# Exercise 5 - For each situation, answer:
+#   A = compliant but insecure, B = secure but not compliant, C = both
+# ---------------------------------------------------------------------------
+5.Sc1=
+5.Sc2=
+5.Sc3=
+
+# ---------------------------------------------------------------------------
+# Exercise 6 - Capstone
+# ---------------------------------------------------------------------------
+6a=      # Which CIS Implementation Group should this small company start with?
+6b=      # Free, high-level "home" framework to organize the program & report to the board?
+6c=      # If NimbusClinic can fix only ONE gap first, which single gap (G1-G8) is the
+         #   most foundational "you cannot secure what you cannot see" starting point?
