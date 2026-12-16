@@ -1,0 +1,80 @@
+# WEB-200 Module 10 - Server-Side Request Forgery (SSRF). Fully local lab.
+#
+#   fetcher   (target)   http://localhost:8080   SSRF-vulnerable URL preview / webhook service
+#   oob       (yours)    http://localhost:9001   callback listener + redirect helper
+#   internal  (hidden)   internal:5000           internal-only service, NOT published to the host
+#   metadata  (hidden)   169.254.169.254:80      mock IMDSv1 cloud metadata, NOT published
+#
+# `internal` and `metadata` are reachable ONLY from inside the Docker network - i.e. only through the
+# vulnerable fetcher via SSRF. The metadata container is pinned to the real link-local IP
+# 169.254.169.254 on an internal-only network so you practise the exact request without ever touching
+# a real cloud provider. Nothing here talks to the outside world.
+#
+# Toggle the SSRF filter for the bypass exercises, then recreate the fetcher:
+#   FILTER_MODE=off   docker compose up -d --build                    (default; raw SSRF)
+#   FILTER_MODE=deny  docker compose up -d --force-recreate fetcher   (denylist; bypass via redirect)
+#   FILTER_MODE=allow docker compose up -d --force-recreate fetcher   (allowlist; bypass via #frag/@)
+#
+# Bring up:   docker compose up -d --build
+# Tear down:  docker compose down -v
+name: web200-m10-ssrf
+
+services:
+  fetcher:
+    build: ./fetcher
+    image: web200-m10-fetcher:local
+    container_name: m10-fetcher
+    environment:
+      FILTER_MODE: "${FILTER_MODE:-off}"
+      ALLOW_TAG: "imagecache.lab"
+      FETCH_TIMEOUT: "3"
+    ports:
+      - "127.0.0.1:8080:8080"   # loopback only - never exposed off-host
+    networks:
+      - edge
+      - backend
+    restart: unless-stopped
+
+  oob:
+    image: python:3.12.8-slim-bookworm
+    container_name: m10-oob
+    command: ["python3", "/srv/listener.py", "9001"]
+    volumes:
+      - ./oob/listener.py:/srv/listener.py:ro
+    ports:
+      - "127.0.0.1:9001:9001"   # you read the callback log here
+    networks:
+      - edge
+      - backend
+    restart: unless-stopped
+
+  internal:
+    image: python:3.12.8-slim-bookworm
+    container_name: m10-internal
+    command: ["python3", "/srv/internal.py", "5000"]
+    volumes:
+      - ./internal/internal.py:/srv/internal.py:ro
+    networks:
+      - backend              # NO ports: - unreachable from the host, only via SSRF
+    restart: unless-stopped
+
+  metadata:
+    image: python:3.12.8-slim-bookworm
+    container_name: m10-metadata
+    command: ["python3", "/srv/metadata.py", "80"]
+    volumes:
+      - ./metadata/metadata.py:/srv/metadata.py:ro
+    networks:
+      backend:
+        ipv4_address: 169.254.169.254   # the real link-local metadata IP, local mock only
+    restart: unless-stopped
+
+networks:
+  edge:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true            # no gateway off the host; sandboxes the hidden services
+    ipam:
+      config:
+        - subnet: 169.254.169.0/24
