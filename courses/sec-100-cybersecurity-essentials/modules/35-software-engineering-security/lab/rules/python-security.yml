@@ -1,0 +1,69 @@
+# Awareness-only: an equivalent ruleset for the real tool, semgrep.
+#
+# The graded lab uses the offline stdlib scanner (scan.py) so nothing needs to
+# be installed. If you want to see how the same checks look in a real SAST
+# tool, install a PINNED semgrep in a virtualenv and run it OFFLINE against
+# these rules (no rules are downloaded):
+#
+#   python3 -m venv .venv && . .venv/bin/activate
+#   pip install semgrep==1.90.0
+#   semgrep --config rules/python-security.yml --metrics=off app/app.py
+#
+# semgrep's own registry has far more complete, maintained versions of these
+# rules (p/python, p/security-audit). These hand-written ones just mirror the
+# scan.py checks so the mapping is clear.
+rules:
+  - id: sql-string-concat
+    languages: [python]
+    severity: ERROR
+    message: "SQL query built from a string - use a parameterized query (CWE-89)."
+    metadata: { cwe: "CWE-89" }
+    patterns:
+      - pattern-either:
+          - pattern: $CUR.execute("..." + $X)
+          - pattern: $CUR.execute("..." % $X)
+          - pattern: $CUR.execute(f"...")
+
+  - id: subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: "subprocess call with shell=True - pass an argument list (CWE-78)."
+    metadata: { cwe: "CWE-78" }
+    pattern: $F(..., shell=True, ...)
+
+  - id: dangerous-eval
+    languages: [python]
+    severity: ERROR
+    message: "Use of eval()/exec() on input - use ast.literal_eval or a safe parser (CWE-95)."
+    metadata: { cwe: "CWE-95" }
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+
+  - id: weak-hash
+    languages: [python]
+    severity: WARNING
+    message: "Weak hash (md5/sha1) - use a password KDF or sha256+ (CWE-327)."
+    metadata: { cwe: "CWE-327" }
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+
+  - id: insecure-deserialization
+    languages: [python]
+    severity: ERROR
+    message: "Unsafe deserialization - use a data-only format like json (CWE-502)."
+    metadata: { cwe: "CWE-502" }
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+      - pattern: yaml.load($X)
+
+  - id: hardcoded-secret
+    languages: [python]
+    severity: ERROR
+    message: "Hardcoded secret - load from the environment or a secrets manager (CWE-798)."
+    metadata: { cwe: "CWE-798" }
+    pattern-either:
+      - pattern: API_KEY = "..."
+      - pattern: SESSION_SECRET = "..."

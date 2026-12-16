@@ -1,0 +1,19 @@
+{
+  "_comment": "Copy this file to submission.json and fill it in. Run: python3 check.py",
+
+  "_cwe_map_help": "Map each planted vulnerability class to its CWE number. Values may be 'CWE-89' or 89.",
+  "cwe_map": {
+    "sql_injection": "CWE-???",
+    "command_injection": "CWE-???",
+    "hardcoded_secret": "CWE-???",
+    "weak_hash": "CWE-???",
+    "code_injection": "CWE-???",
+    "xss": "CWE-???",
+    "insecure_deserialization": "CWE-???"
+  },
+
+  "_recovered_secret_help": "The exact value of the planted secret marker you found in app/app.py.",
+  "recovered_secret": "",
+
+  "_reminder": "Also produce app/app_fixed.py, app/requirements_fixed.txt, and test_security.py - those are graded by running the tools, not from this file."
+}

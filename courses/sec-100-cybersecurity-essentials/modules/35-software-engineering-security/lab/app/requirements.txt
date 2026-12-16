@@ -1,0 +1,7 @@
+# Northwind Notes - pinned dependencies (DELIBERATELY OUTDATED for the lab).
+# Two of these pins have known CVEs. Run depcheck.py to find them, then write
+# a requirements_fixed.txt that bumps each to at least its fixed version.
+requests==2.19.1
+PyYAML==5.3.1
+click==8.1.7
+Jinja2==3.1.4
