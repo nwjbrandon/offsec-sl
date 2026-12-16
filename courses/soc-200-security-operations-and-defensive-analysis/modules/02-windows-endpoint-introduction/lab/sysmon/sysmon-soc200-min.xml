@@ -1,0 +1,92 @@
+<!--
+  sysmon-soc200-min.xml  -  SOC-200 Module 02 teaching config
+  Target: Sysmon v15.15 (Sysinternals), schema 4.90.
+
+  Install:   Sysmon64.exe -accepteula -i sysmon-soc200-min.xml
+  Reconfig:  Sysmon64.exe -c sysmon-soc200-min.xml
+  Uninstall: Sysmon64.exe -u
+
+  This is a DELIBERATELY SMALL, READABLE config for learning, NOT a production
+  baseline. It logs exactly the event IDs this module teaches (1, 3, 11, 12/13,
+  22) and a couple of safety nets (log tamper, process terminate). Every
+  exclude/include is commented so you can see WHY the rule exists.
+
+  Design notes:
+   - include with no rules  => log everything for that event (used for process
+     create, so you see the full parent/child picture while learning).
+   - network + DNS are scoped to high-risk images, because logging ALL of them
+     drowns a learner. In production you would widen and tune these carefully.
+   - Every exclude below is a chosen blind spot. Keep that in mind: in the real
+     world an attacker who knows your excludes hides inside them.
+-->
+<Sysmon schemaversion="4.90">
+  <!-- Hash every image with SHA256 (+MD5 for legacy TI feeds). Include ProcessGuid-friendly fields. -->
+  <HashAlgorithms>SHA256,MD5</HashAlgorithms>
+  <CheckRevocation>false</CheckRevocation>
+
+  <EventFiltering>
+
+    <!-- ID 1: Process Create. Include ALL so lineage is complete while learning. -->
+    <RuleGroup name="proc-create" groupRelation="or">
+      <ProcessCreate onmatch="exclude">
+        <!-- Nothing excluded on purpose: a learner should see every parent->child edge. -->
+      </ProcessCreate>
+    </RuleGroup>
+
+    <!-- ID 5: Process Terminate (helps bound a process's lifetime on the timeline). -->
+    <RuleGroup name="proc-term" groupRelation="or">
+      <ProcessTerminate onmatch="exclude"/>
+    </RuleGroup>
+
+    <!-- ID 3: Network Connection. Scope to interpreters/LOLBins that should rarely talk out. -->
+    <RuleGroup name="net-highrisk" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <Image condition="end with">powershell.exe</Image>
+        <Image condition="end with">powershell_ise.exe</Image>
+        <Image condition="end with">pwsh.exe</Image>
+        <Image condition="end with">cmd.exe</Image>
+        <Image condition="end with">rundll32.exe</Image>
+        <Image condition="end with">regsvr32.exe</Image>
+        <Image condition="end with">mshta.exe</Image>
+        <Image condition="end with">wscript.exe</Image>
+        <Image condition="end with">cscript.exe</Image>
+        <Image condition="end with">winword.exe</Image>
+        <Image condition="end with">excel.exe</Image>
+      </NetworkConnect>
+    </RuleGroup>
+
+    <!-- ID 11: File Create. Scope to drop zones where payloads land. -->
+    <RuleGroup name="file-drops" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="contains">\AppData\</TargetFilename>
+        <TargetFilename condition="contains">\Temp\</TargetFilename>
+        <TargetFilename condition="contains">\Public\</TargetFilename>
+        <TargetFilename condition="contains">\Downloads\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+    <!-- ID 12/13/14: Registry. Scope to autorun / persistence locations. -->
+    <RuleGroup name="reg-persist" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\RunOnce</TargetObject>
+        <TargetObject condition="contains">\Services\</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\Image File Execution Options\</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+
+    <!-- ID 22: DNS Query. Scope to the same high-risk images as network. -->
+    <RuleGroup name="dns-highrisk" groupRelation="or">
+      <DnsQuery onmatch="include">
+        <Image condition="end with">powershell.exe</Image>
+        <Image condition="end with">pwsh.exe</Image>
+        <Image condition="end with">cmd.exe</Image>
+        <Image condition="end with">rundll32.exe</Image>
+        <Image condition="end with">regsvr32.exe</Image>
+        <Image condition="end with">mshta.exe</Image>
+        <Image condition="end with">winword.exe</Image>
+      </DnsQuery>
+    </RuleGroup>
+
+  </EventFiltering>
+</Sysmon>
