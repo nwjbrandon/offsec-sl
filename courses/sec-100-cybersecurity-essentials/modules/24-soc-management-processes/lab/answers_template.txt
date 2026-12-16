@@ -1,0 +1,34 @@
+# SEC-100 Module 24 lab answers. Copy this file to answers.txt and fill it in.
+# Lines starting with # are comments. Blank lines are ignored.
+# The checker normalises case and spacing. Use the exact alert IDs (A01..A08).
+
+[order]
+# Part A: all eight alert IDs, highest priority first, ONE per line.
+# (Exactly 8 lines, no "=", just the IDs in your chosen order.)
+#
+#
+#
+#
+#
+#
+#
+#
+
+[tpfp]
+# Part B: tp or fp for each alert.
+A01 =
+A02 =
+A03 =
+A04 =
+A05 =
+A06 =
+A07 =
+A08 =
+
+[metrics]
+# Part D: whole minutes for the first four; a percentage (one decimal) for fprate.
+mttd   =
+ack    =
+mttr   =
+dwell  =
+fprate =

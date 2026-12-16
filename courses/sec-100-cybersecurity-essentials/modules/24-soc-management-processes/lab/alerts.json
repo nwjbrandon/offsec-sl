@@ -1,0 +1,93 @@
+{
+  "_comment": "Fictional alert queue for the SEC-100 Module 24 SOC-triage lab. All data is invented for teaching; the hosts, users, IPs and incident are not real. Severity is as reported by the source tool (the analyst still decides TP/FP and final priority). Times are the same fictional day, 24h clock, local SOC time.",
+  "shift": "2026-03-14 overnight (00:00-08:00)",
+  "asset_criticality_tiers": {
+    "Tier0": {"weight": 4, "meaning": "Crown jewels: domain controllers, core databases"},
+    "Tier1": {"weight": 3, "meaning": "Production servers, identity/SSO, admin workstations"},
+    "Tier2": {"weight": 2, "meaning": "Standard user workstations"},
+    "Tier3": {"weight": 1, "meaning": "Dev/test sandboxes, guest network"}
+  },
+  "severity_weights": {"critical": 4, "high": 3, "medium": 2, "low": 1},
+  "alerts": [
+    {
+      "id": "A01",
+      "time": "02:07",
+      "source": "EDR",
+      "severity": "critical",
+      "asset": "DC01",
+      "asset_tier": "Tier0",
+      "user": "svc_admin",
+      "detail": "Suspicious process accessed LSASS memory (handle to lsass.exe opened by a non-system process; behaviour consistent with OS credential dumping, ATT&CK T1003.001). Parent process was a PowerShell instance spawned 4 minutes earlier. No change ticket on DC01."
+    },
+    {
+      "id": "A02",
+      "time": "02:14",
+      "source": "SIEM (identity/SSO)",
+      "severity": "high",
+      "asset": "SSO-IDP (identity provider)",
+      "asset_tier": "Tier1",
+      "user": "jdoe (finance manager)",
+      "detail": "Impossible-travel sign-in: successful SSO login from the usual country at 01:58, then a second successful login from a different continent at 02:11 (physically impossible in 13 minutes). Corroborated by 9 MFA push prompts to the user's device in 3 minutes just before the second login (MFA-fatigue pattern), the last of which was approved."
+    },
+    {
+      "id": "A03",
+      "time": "01:12",
+      "source": "Email gateway",
+      "severity": "high",
+      "asset": "FIN-WS07",
+      "asset_tier": "Tier2",
+      "user": "jdoe (finance manager)",
+      "detail": "Credential-phishing email delivered to the finance team; URL rewriting shows one recipient (jdoe on FIN-WS07) clicked the link to a lookalike login page at 01:12. The page is newly registered and flagged by threat intel. No automated block was in place for this sender."
+    },
+    {
+      "id": "A04",
+      "time": "02:29",
+      "source": "IDS / network",
+      "severity": "critical",
+      "asset": "WEB-PROD-02",
+      "asset_tier": "Tier1",
+      "user": "n/a (server)",
+      "detail": "Repeated outbound beaconing from the production web server to an external IP on the threat-intel C2 blocklist: regular 60-second callbacks with jittered small payloads over HTTPS. The destination is a known command-and-control node (ATT&CK T1071). Traffic is leaving, not blocked."
+    },
+    {
+      "id": "A05",
+      "time": "03:48",
+      "source": "Antivirus",
+      "severity": "medium",
+      "asset": "DEV-WS14",
+      "asset_tier": "Tier3",
+      "user": "intern3",
+      "detail": "AV signature match: 'EICAR-Test-File' detected and quarantined in the Downloads folder of a developer sandbox. The security team's announced 'AV smoke test' exercise for this week instructs staff to download the EICAR string to confirm their AV is live. DEV-WS14 is an isolated dev VM with no production access."
+    },
+    {
+      "id": "A06",
+      "time": "04:05",
+      "source": "Firewall",
+      "severity": "low",
+      "asset": "CORP-SUBNET (user workstations)",
+      "asset_tier": "Tier2",
+      "user": "n/a",
+      "detail": "Horizontal port sweep across the standard user subnet (TCP SYN to common ports on many hosts) originating from 10.20.0.9. 10.20.0.9 is the registered IP of the authorised internal vulnerability scanner, and this matches its scheduled weekly scan window (04:00-05:00) recorded in the change calendar."
+    },
+    {
+      "id": "A07",
+      "time": "02:41",
+      "source": "SIEM (auth logs)",
+      "severity": "high",
+      "asset": "FILE-SRV01",
+      "asset_tier": "Tier1",
+      "user": "svc_backup",
+      "detail": "Brute-force pattern then success: 240 failed SMB/NTLM authentications for the svc_backup service account against the file server over 6 minutes, followed by one successful logon at 02:41. svc_backup normally authenticates only from the backup appliance; this came from FIN-WS07. No change ticket."
+    },
+    {
+      "id": "A08",
+      "time": "03:21",
+      "source": "EDR",
+      "severity": "medium",
+      "asset": "SCCM-MGMT (systems-management server)",
+      "asset_tier": "Tier1",
+      "user": "svc_sccm",
+      "detail": "Encoded PowerShell command line executed (powershell.exe -EncodedCommand ...). Parent process is the systems-management agent; the command decodes to a routine software-inventory script, and SCCM-MGMT is documented in the baseline as a host that legitimately runs encoded PowerShell on a schedule. Signed by the expected internal publisher."
+    }
+  ]
+}
