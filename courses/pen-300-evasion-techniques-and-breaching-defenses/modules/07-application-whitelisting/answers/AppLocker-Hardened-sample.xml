@@ -1,0 +1,91 @@
+<!--
+  AppLocker-Hardened-sample.xml - REFERENCE hardened policy for Exercise 6. Adapt to your build before
+  use; the publisher strings below are illustrative. This policy:
+    - keeps the default allow rules for %WINDIR% / %PROGRAMFILES% / Administrators,
+    - adds explicit DENY (publisher) rules for the LOLBins flagged in Exercise 3 (Deny beats Allow),
+    - adds DENY (path) rules for known user-writable subfolders of %WINDIR% (bypass class 2),
+    - enables the Exe, Script AND Dll collections and sets them to ENFORCE (EnforcementMode="Enabled").
+
+  Get the exact PublisherName/BinaryName for each deny from:
+    Get-AppLockerFileInformation -Path C:\Windows\System32\mshta.exe | Select -Expand Publisher
+  TEST before enforcing:
+    Test-AppLockerPolicy -XmlPolicy .\answers\AppLocker-Hardened-sample.xml -Path <lolbin> -User Everyone
+  Apply:
+    Set-AppLockerPolicy -XmlPolicy .\answers\AppLocker-Hardened-sample.xml ; Restart-Service AppIDSvc
+
+  SNAPSHOT first. A wrong deny can lock you out. Tested shape on Windows 11 Enterprise 24H2.
+-->
+<AppLockerPolicy Version="1">
+
+  <RuleCollection Type="Exe" EnforcementMode="Enabled">
+    <!-- default allow rules (keep) -->
+    <FilePathRule Id="921cc481-6e17-4653-8f75-050b80acca20" Name="(Default) Program Files" Description="" UserOrGroupSid="S-1-1-0" Action="Allow">
+      <Conditions><FilePathCondition Path="%PROGRAMFILES%\*" /></Conditions></FilePathRule>
+    <FilePathRule Id="a61c8b2c-a319-4cd0-9690-d2177cad7b51" Name="(Default) Windows" Description="" UserOrGroupSid="S-1-1-0" Action="Allow">
+      <Conditions><FilePathCondition Path="%WINDIR%\*" /></Conditions></FilePathRule>
+    <FilePathRule Id="fd686d83-a829-4351-8ff4-27c7de5755d2" Name="(Default) Admins all" Description="" UserOrGroupSid="S-1-5-32-544" Action="Allow">
+      <Conditions><FilePathCondition Path="*" /></Conditions></FilePathRule>
+
+    <!-- DENY the trusted LOLBins (bypass class 1). Deny overrides the %WINDIR% allow above. -->
+    <FilePublisherRule Id="c1000001-0000-0000-0000-000000000001" Name="DENY mshta.exe" Description="T1218.005" UserOrGroupSid="S-1-1-0" Action="Deny">
+      <Conditions><FilePublisherCondition PublisherName="O=MICROSOFT CORPORATION, L=REDMOND, S=WASHINGTON, C=US" ProductName="*" BinaryName="MSHTA.EXE">
+        <BinaryVersionRange LowSection="0.0.0.0" HighSection="*" /></FilePublisherCondition></Conditions></FilePublisherRule>
+    <FilePublisherRule Id="c1000001-0000-0000-0000-000000000002" Name="DENY regsvr32.exe" Description="T1218.010" UserOrGroupSid="S-1-1-0" Action="Deny">
+      <Conditions><FilePublisherCondition PublisherName="O=MICROSOFT CORPORATION, L=REDMOND, S=WASHINGTON, C=US" ProductName="*" BinaryName="REGSVR32.EXE">
+        <BinaryVersionRange LowSection="0.0.0.0" HighSection="*" /></FilePublisherCondition></Conditions></FilePublisherRule>
+    <FilePublisherRule Id="c1000001-0000-0000-0000-000000000003" Name="DENY msbuild.exe" Description="T1127.001" UserOrGroupSid="S-1-1-0" Action="Deny">
+      <Conditions><FilePublisherCondition PublisherName="O=MICROSOFT CORPORATION, L=REDMOND, S=WASHINGTON, C=US" ProductName="*" BinaryName="MSBUILD.EXE">
+        <BinaryVersionRange LowSection="0.0.0.0" HighSection="*" /></FilePublisherCondition></Conditions></FilePublisherRule>
+    <FilePublisherRule Id="c1000001-0000-0000-0000-000000000004" Name="DENY installutil.exe" Description="T1218.004" UserOrGroupSid="S-1-1-0" Action="Deny">
+      <Conditions><FilePublisherCondition PublisherName="O=MICROSOFT CORPORATION, L=REDMOND, S=WASHINGTON, C=US" ProductName="*" BinaryName="INSTALLUTIL.EXE">
+        <BinaryVersionRange LowSection="0.0.0.0" HighSection="*" /></FilePublisherCondition></Conditions></FilePublisherRule>
+    <!-- add regasm/regsvcs/cmstp/odbcconf/mavinject/verclsid the same way, per Microsoft recommended block rules -->
+
+    <!-- DENY execution from known user-writable subfolders of the allowed %WINDIR% tree (bypass class 2) -->
+    <FilePathRule Id="c2000002-0000-0000-0000-000000000001" Name="DENY exec from %WINDIR%\Temp" Description="writable allowed path" UserOrGroupSid="S-1-1-0" Action="Deny">
+      <Conditions><FilePathCondition Path="%WINDIR%\Temp\*" /></Conditions></FilePathRule>
+    <FilePathRule Id="c2000002-0000-0000-0000-000000000002" Name="DENY exec from %WINDIR%\Tasks" Description="writable allowed path" UserOrGroupSid="S-1-1-0" Action="Deny">
+      <Conditions><FilePathCondition Path="%WINDIR%\Tasks\*" /></Conditions></FilePathRule>
+    <FilePathRule Id="c2000002-0000-0000-0000-000000000003" Name="DENY exec from spool color dir" Description="writable allowed path" UserOrGroupSid="S-1-1-0" Action="Deny">
+      <Conditions><FilePathCondition Path="%WINDIR%\System32\spool\drivers\color\*" /></Conditions></FilePathRule>
+    <FilePathRule Id="c2000002-0000-0000-0000-000000000004" Name="DENY exec from %WINDIR%\tracing" Description="writable allowed path" UserOrGroupSid="S-1-1-0" Action="Deny">
+      <Conditions><FilePathCondition Path="%WINDIR%\tracing\*" /></Conditions></FilePathRule>
+  </RuleCollection>
+
+  <RuleCollection Type="Script" EnforcementMode="Enabled">
+    <FilePathRule Id="06dce67b-934c-454f-a263-2515c8796a5d" Name="(Default) Program Files" Description="" UserOrGroupSid="S-1-1-0" Action="Allow">
+      <Conditions><FilePathCondition Path="%PROGRAMFILES%\*" /></Conditions></FilePathRule>
+    <FilePathRule Id="9428c672-5fc3-47f4-808a-a0011f36dd2c" Name="(Default) Windows" Description="" UserOrGroupSid="S-1-1-0" Action="Allow">
+      <Conditions><FilePathCondition Path="%WINDIR%\*" /></Conditions></FilePathRule>
+    <FilePathRule Id="ed97d0cb-15ff-430f-b82c-8d7832957725" Name="(Default) Admins all" Description="" UserOrGroupSid="S-1-5-32-544" Action="Allow">
+      <Conditions><FilePathCondition Path="*" /></Conditions></FilePathRule>
+    <FilePathRule Id="c3000003-0000-0000-0000-000000000001" Name="DENY scripts from %WINDIR%\Temp" Description="writable allowed path" UserOrGroupSid="S-1-1-0" Action="Deny">
+      <Conditions><FilePathCondition Path="%WINDIR%\Temp\*" /></Conditions></FilePathRule>
+  </RuleCollection>
+
+  <RuleCollection Type="Dll" EnforcementMode="Enabled">
+    <FilePathRule Id="3737732c-99b7-41d4-9037-9cebfe6f3920" Name="(Default) DLLs in Program Files" Description="" UserOrGroupSid="S-1-1-0" Action="Allow">
+      <Conditions><FilePathCondition Path="%PROGRAMFILES%\*" /></Conditions></FilePathRule>
+    <FilePathRule Id="fe64f59f-6fca-45e5-a731-0f6715327c38" Name="(Default) DLLs in Windows" Description="" UserOrGroupSid="S-1-1-0" Action="Allow">
+      <Conditions><FilePathCondition Path="%WINDIR%\*" /></Conditions></FilePathRule>
+    <FilePathRule Id="5e5e4f20-0d1d-4cbf-9d01-9e3e8e2a4b0a" Name="(Default) Admins all DLLs" Description="" UserOrGroupSid="S-1-5-32-544" Action="Allow">
+      <Conditions><FilePathCondition Path="*" /></Conditions></FilePathRule>
+    <FilePathRule Id="c4000004-0000-0000-0000-000000000001" Name="DENY DLLs from %WINDIR%\Temp" Description="writable allowed path" UserOrGroupSid="S-1-1-0" Action="Deny">
+      <Conditions><FilePathCondition Path="%WINDIR%\Temp\*" /></Conditions></FilePathRule>
+  </RuleCollection>
+
+  <RuleCollection Type="Msi" EnforcementMode="Enabled">
+    <FilePublisherRule Id="b7af7102-efde-4369-8a89-7a6a392d1473" Name="(Default) signed MSI" Description="" UserOrGroupSid="S-1-1-0" Action="Allow">
+      <Conditions><FilePublisherCondition PublisherName="*" ProductName="*" BinaryName="*">
+        <BinaryVersionRange LowSection="0.0.0.0" HighSection="*" /></FilePublisherCondition></Conditions></FilePublisherRule>
+    <FilePathRule Id="64ad46ff-0d71-4fa0-a30b-3f3d30c5433d" Name="(Default) Admins all MSI" Description="" UserOrGroupSid="S-1-5-32-544" Action="Allow">
+      <Conditions><FilePathCondition Path="*.*" /></Conditions></FilePathRule>
+  </RuleCollection>
+
+  <RuleCollection Type="Appx" EnforcementMode="Enabled">
+    <FilePublisherRule Id="a9e18c21-ff8f-43cf-b9fc-db40eed693ba" Name="(Default) signed packaged apps" Description="" UserOrGroupSid="S-1-1-0" Action="Allow">
+      <Conditions><FilePublisherCondition PublisherName="*" ProductName="*" BinaryName="*">
+        <BinaryVersionRange LowSection="0.0.0.0" HighSection="*" /></FilePublisherCondition></Conditions></FilePublisherRule>
+  </RuleCollection>
+
+</AppLockerPolicy>
