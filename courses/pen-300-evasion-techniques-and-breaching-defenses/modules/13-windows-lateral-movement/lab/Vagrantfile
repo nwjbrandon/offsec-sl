@@ -1,0 +1,70 @@
+# Vagrantfile - PEN-300 Module 13 "Windows Lateral Movement" lab.
+#
+# Builds a self-contained Active Directory lab you OWN, on a private host-only network:
+#     DC01  - Windows Server 2022 (eval), domain controller for lab.local   10.13.37.10
+#     WS01  - Windows 11 (eval), domain member  (your "foothold" host)       10.13.37.11
+#     WS02  - Windows 11 (eval), domain member  (your lateral "target")      10.13.37.12
+#
+# LICENSING / HONESTY: the boxes below repackage Microsoft Windows Server and Windows 11
+# *EVALUATION* editions. They are time-limited (~180 days) and are NOT for production use.
+# If these community boxes are unavailable or you prefer a licence-clean build, build three VMs
+# by hand from the Microsoft Evaluation Center ISOs and run the same provision/ scripts - see
+# lab/README.md "Option B: eval-ISO build".
+#
+# PINNED VERSIONS (validated late 2025 - newer point releases are usually fine; record what you
+# actually downloaded in Exercise 1):
+#   Vagrant        2.4.x
+#   VirtualBox     7.0.x            (or use the Hyper-V provider; see README)
+#   gusztavvargadr/windows-server  version "2202.0.2404"   (Windows Server 2022 Standard, eval)
+#   gusztavvargadr/windows-11      version "2402.0.2404"   (Windows 11, eval)
+#
+# Resources: ~10-12 GB RAM and ~90 GB disk while all three run. Bring WS02 up only when an
+# exercise needs a second member (`vagrant up ws02`) to save RAM.
+
+Vagrant.configure("2") do |config|
+  config.vm.boot_timeout = 1800
+  config.winrm.timeout   = 1800
+  config.vm.synced_folder ".", "/vagrant", disabled: false
+
+  # ---- Domain Controller ---------------------------------------------------
+  config.vm.define "dc01" do |dc|
+    dc.vm.box         = "gusztavvargadr/windows-server"
+    dc.vm.box_version = "2202.0.2404"
+    dc.vm.hostname    = "DC01"
+    dc.vm.network "private_network", ip: "10.13.37.10"
+    dc.vm.provider "virtualbox" do |v|
+      v.memory = 4096
+      v.cpus   = 2
+    end
+    # Promote to a DC for lab.local and seed users/groups/OU + auditing baseline.
+    dc.vm.provision "shell", path: "provision/Setup-DC.ps1", reboot: true
+  end
+
+  # ---- Member workstation 1 (foothold) -------------------------------------
+  config.vm.define "ws01" do |ws|
+    ws.vm.box         = "gusztavvargadr/windows-11"
+    ws.vm.box_version = "2402.0.2404"
+    ws.vm.hostname    = "WS01"
+    ws.vm.network "private_network", ip: "10.13.37.11"
+    ws.vm.provider "virtualbox" do |v|
+      v.memory = 4096
+      v.cpus   = 2
+    end
+    ws.vm.provision "shell", path: "provision/Setup-Member.ps1",
+      args: ["10.13.37.10", "lab.local"], reboot: true
+  end
+
+  # ---- Member workstation 2 (lateral target) -------------------------------
+  config.vm.define "ws02", autostart: false do |ws|
+    ws.vm.box         = "gusztavvargadr/windows-11"
+    ws.vm.box_version = "2402.0.2404"
+    ws.vm.hostname    = "WS02"
+    ws.vm.network "private_network", ip: "10.13.37.12"
+    ws.vm.provider "virtualbox" do |v|
+      v.memory = 4096
+      v.cpus   = 2
+    end
+    ws.vm.provision "shell", path: "provision/Setup-Member.ps1",
+      args: ["10.13.37.10", "lab.local"], reboot: true
+  end
+end

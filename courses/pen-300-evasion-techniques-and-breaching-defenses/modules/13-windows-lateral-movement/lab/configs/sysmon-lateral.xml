@@ -1,0 +1,52 @@
+<!--
+  sysmon-lateral.xml - a SMALL, focused Sysmon config for this module's lateral-movement
+  detections. It captures the kernel telemetry the exercises key on, keeping the Operational log
+  readable:
+     Event 1  ProcessCreate   - process trees + command lines, AND the all-important ParentImage
+                                 (services.exe / WmiPrvSE.exe / wsmprovhost.exe / mmc.exe / svchost)
+     Event 3  NetworkConnect  - lateral ports (445, 135, 5985/5986) between hosts
+     Event 11 FileCreate      - files staged into ADMIN$ / C:\Windows (admin-share channel)
+     Event 17/18 PipeEvent    - named pipes (PSEXESVC-style service pipes, SCM)
+  Install:  sysmon -accepteula -i .\configs\sysmon-lateral.xml
+  Update:   sysmon -c .\configs\sysmon-lateral.xml      Uninstall: sysmon -u
+  Tested against Sysmon v15.15 (schema 4.90). This is a LAB config, not a production baseline.
+  NOTE: ProcessCreate is kept broad on purpose - you learn to key on ParentImage in queries
+  (Exercises 3-6). In production you would tune out known-good automation, not drop the event.
+-->
+<Sysmon schemaversion="4.90">
+  <EventFiltering>
+
+    <!-- Process creation: keep all; the detection is in the ParentImage + CommandLine, read in queries. -->
+    <RuleGroup name="proc-create" groupRelation="or">
+      <ProcessCreate onmatch="exclude" />
+    </RuleGroup>
+
+    <!-- Network connects: only the lateral-movement transports, to keep volume down. -->
+    <RuleGroup name="net-lateral" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <DestinationPort condition="is">445</DestinationPort>   <!-- SMB / SCM / tasks -->
+        <DestinationPort condition="is">135</DestinationPort>   <!-- DCOM / WMI endpoint mapper -->
+        <DestinationPort condition="is">5985</DestinationPort>  <!-- WinRM HTTP -->
+        <DestinationPort condition="is">5986</DestinationPort>  <!-- WinRM HTTPS -->
+      </NetworkConnect>
+    </RuleGroup>
+
+    <!-- File create: staging into the Windows dir / admin share (admin-share+service channel). -->
+    <RuleGroup name="file-stage" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="begin with">C:\Windows\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+    <!-- Named pipes: service / PsExec-style pipes used by the SCM channel. -->
+    <RuleGroup name="pipe-lateral" groupRelation="or">
+      <PipeEvent onmatch="include">
+        <PipeName condition="contains">PSEXESVC</PipeName>
+        <PipeName condition="contains">svcctl</PipeName>
+        <PipeName condition="contains">atsvc</PipeName>
+        <PipeName condition="contains">winreg</PipeName>
+      </PipeEvent>
+    </RuleGroup>
+
+  </EventFiltering>
+</Sysmon>
