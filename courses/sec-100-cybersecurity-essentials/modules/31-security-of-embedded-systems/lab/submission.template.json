@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy this file to submission.json and fill in what you RECOVER from firmware.bin. Do not read build_firmware.py - extract the values with your tools. Run: python3 check.py",
+  "marker": "EMBEDDED_LAB_MARKER{...}",
+  "admin_password": "",
+  "api_key": "",
+  "insecure_service": ""
+}

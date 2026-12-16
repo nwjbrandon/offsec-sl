@@ -1,0 +1,21 @@
+# Firmware-analysis workstation for the SEC-100 Module 31 lab.
+#
+# This brings up ONE container with binwalk / file / strings installed, with
+# this lab directory mounted read-write at /lab. It has NO network of its own
+# and publishes NO ports - it only reads the local firmware.bin. It attacks
+# nothing, on or off your machine.
+#
+# Build (first time, needs internet):   docker compose build
+# Start:                                 docker compose up -d
+# Get a shell:                           docker compose exec workstation bash
+# Tear down:                             docker compose down
+services:
+  workstation:
+    build: .
+    image: sec100-m31-fwlab:1.0
+    container_name: m31-fwlab
+    network_mode: none          # fully offline - no network at all
+    working_dir: /lab
+    volumes:
+      - ./:/lab                 # this lab dir, including firmware.bin
+    command: ["sleep", "infinity"]
