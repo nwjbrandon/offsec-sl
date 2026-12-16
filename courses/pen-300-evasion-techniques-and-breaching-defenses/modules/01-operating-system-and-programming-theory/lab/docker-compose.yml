@@ -1,0 +1,32 @@
+# PEN-300 Module 01 - Operating System and Programming Theory lab.
+#
+# A single local "toolbox" container you exec into to compile and inspect the
+# sample programs on your OWN machine. There is NOTHING to attack here and no
+# ports are exposed to your host or LAN: the lab is OS-internals inspection of
+# files you build yourself, legal by construction.
+#
+# The container needs SYS_PTRACE and an unconfined seccomp profile so that gdb,
+# strace and ltrace can trace the sample programs you run inside it. It does not
+# need, and is not given, any extra access to your host.
+services:
+  labtools:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pen300-m01-labtools:12.8
+    container_name: pen300-m01-labtools
+    init: true
+    tty: true
+    cap_add:
+      - SYS_PTRACE            # allow gdb / strace / ltrace inside the container
+    security_opt:
+      - seccomp:unconfined    # so ptrace-based tools work; still isolated from host
+    volumes:
+      - ./:/work:rw           # this lab dir: src/, scripts/, and your build/ output
+    networks:
+      - oslab
+
+networks:
+  oslab:
+    name: pen300-m01-oslab
+    driver: bridge            # private; no published ports
