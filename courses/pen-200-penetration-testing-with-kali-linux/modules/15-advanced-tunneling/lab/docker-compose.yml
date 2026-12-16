@@ -1,0 +1,107 @@
+# PEN-200 Module 15 - Advanced Tunneling lab.
+#
+# A fully LOCAL, LEGAL, OFFLINE multi-network range for practising pivoting and
+# tunnelling. You never route a packet at a third party: every host below is a
+# container you build and own, and the only way to reach the "internal" and
+# "backend" segments is to tunnel through a host you have already compromised.
+#
+# Three isolated bridge networks model a segmented enterprise:
+#
+#   dmz       172.30.0.0/24   where the attacker lands
+#   internal  10.10.10.0/24   not routable from the dmz
+#   backend   10.20.20.0/24   not routable from the dmz OR the internal net
+#
+# Hosts:
+#   kali     dmz 172.30.0.10                      attacker. proxychains, chisel,
+#                                                 openssh-client, openssh-server,
+#                                                 nmap, curl, nc.
+#   pivot    dmz 172.30.0.20 / internal 10.10.10.10
+#                                                 dual-homed jump host. sshd +
+#                                                 chisel. Creds given in README.
+#   webint   internal 10.10.10.20 / backend 10.20.20.10
+#                                                 internal web app (:80) holding
+#                                                 the INTERNAL flag. Also dual-homed
+#                                                 so it is the only route to backend.
+#   backend  backend 10.20.20.20                  deep host (:80) holding the
+#                                                 BACKEND flag. Reachable ONLY from
+#                                                 webint.
+#
+# Kali is attached ONLY to the dmz network, so the kernel gives it no route to
+# 10.10.10.0/24 or 10.20.20.0/24. That segmentation is real, not simulated: you
+# must build an application-layer tunnel (SSH forward / SOCKS, or chisel) to cross
+# it. No service port is published to the host at all - the whole exercise happens
+# from inside the Kali container.
+
+services:
+  kali:
+    build: ./kali
+    image: pen200-m15-kali:latest
+    container_name: pen200-m15-kali
+    command: ["sleep", "infinity"]
+    init: true
+    tty: true
+    cap_add:
+      - NET_RAW          # let nmap do raw-socket scans locally if desired
+    networks:
+      dmz:
+        ipv4_address: 172.30.0.10
+
+  pivot:
+    build: ./pivot
+    image: pen200-m15-pivot:latest
+    container_name: pen200-m15-pivot
+    hostname: pivot
+    init: true
+    networks:
+      dmz:
+        ipv4_address: 172.30.0.20
+      internal:
+        ipv4_address: 10.10.10.10
+
+  webint:
+    build: ./webint
+    image: pen200-m15-webint:latest
+    container_name: pen200-m15-webint
+    hostname: webint
+    init: true
+    environment:
+      FLAG: "FLAG{pivot_reached_the_internal_segment}"
+    networks:
+      internal:
+        ipv4_address: 10.10.10.20
+      backend:
+        ipv4_address: 10.20.20.10
+
+  backend:
+    build: ./backend
+    image: pen200-m15-backend:latest
+    container_name: pen200-m15-backend
+    hostname: backend
+    init: true
+    environment:
+      FLAG: "FLAG{double_pivot_to_the_backend_complete}"
+    networks:
+      backend:
+        ipv4_address: 10.20.20.20
+
+networks:
+  dmz:
+    name: pen200-m15-dmz
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+  internal:
+    name: pen200-m15-internal
+    driver: bridge
+    internal: true          # no gateway to the outside world
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
+  backend:
+    name: pen200-m15-backend
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.20.20.0/24
