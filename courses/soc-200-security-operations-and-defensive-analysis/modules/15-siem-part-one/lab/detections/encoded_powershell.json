@@ -1,0 +1,22 @@
+{
+  "name": "Encoded PowerShell command line",
+  "attack": "T1059.001",
+  "endpoint": "_search",
+  "rationale": "powershell.exe launched with -EncodedCommand / -enc hides the real script. Benign admin PowerShell in this data (Get-ChildItem) has no encoded flag, so this does not fire on it.",
+  "success": {"type": "min_hits", "value": 1},
+  "body": {
+    "size": 5,
+    "query": {
+      "bool": {
+        "filter": [
+          {"term": {"process.name": "powershell.exe"}}
+        ],
+        "should": [
+          {"wildcard": {"process.command_line": {"value": "*ncodedCommand*", "case_insensitive": true}}},
+          {"wildcard": {"process.command_line": {"value": "* -enc *", "case_insensitive": true}}}
+        ],
+        "minimum_should_match": 1
+      }
+    }
+  }
+}

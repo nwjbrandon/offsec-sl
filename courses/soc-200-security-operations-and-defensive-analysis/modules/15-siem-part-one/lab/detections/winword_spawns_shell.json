@@ -1,0 +1,10 @@
+{
+  "name": "Office application spawns a shell (macro execution)",
+  "attack": "T1566.001 -> T1059",
+  "endpoint": "_eql/search",
+  "rationale": "WINWORD.EXE has no legitimate reason to launch powershell/cmd/wscript. This parent-child relationship is the classic macro-dropper tell and is only visible because normalisation kept process.parent.name alongside process.name.",
+  "success": {"type": "min_hits", "value": 1},
+  "body": {
+    "query": "process where event.action == \"process-creation\" and process.parent.name == \"WINWORD.EXE\" and process.name in (\"powershell.exe\", \"cmd.exe\", \"wscript.exe\")"
+  }
+}

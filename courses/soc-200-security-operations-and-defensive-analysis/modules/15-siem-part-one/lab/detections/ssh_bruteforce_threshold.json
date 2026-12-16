@@ -1,0 +1,21 @@
+{
+  "name": "SSH brute force (failed-login threshold by source IP)",
+  "attack": "T1110",
+  "endpoint": "_search",
+  "rationale": "A single source IP with >=10 failed SSH logins in the window is a brute-force candidate. The benign 'fat-finger' failures from 10.10.10.30 stay well under the threshold, so tuning the threshold is how you drop that false positive.",
+  "success": {"type": "agg_bucket_min_doc_count", "agg_path": "by_src", "value": 10},
+  "body": {
+    "size": 0,
+    "query": {
+      "bool": {"filter": [
+        {"term": {"event.dataset": "auth.ssh"}},
+        {"term": {"event.outcome": "failure"}}
+      ]}
+    },
+    "aggs": {
+      "by_src": {
+        "terms": {"field": "source.ip", "order": {"_count": "desc"}, "size": 10}
+      }
+    }
+  }
+}

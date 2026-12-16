@@ -1,0 +1,20 @@
+{
+  "name": "DNS tunnelling (long high-entropy labels + data-bearing record)",
+  "attack": "T1071.004",
+  "endpoint": "_search",
+  "rationale": "DNS tunnels smuggle data in the left-most label, which becomes long and random; replies ride TXT records. The enriched dns.question.top_label_length makes this a range query. The benign CDN (img000.cdn-good.example, label length 6, A records) is well under the threshold, so it does not fire - that is the false-positive line you tune.",
+  "success": {"type": "min_hits", "value": 1},
+  "body": {
+    "size": 5,
+    "query": {
+      "bool": {"filter": [
+        {"term": {"event.dataset": "zeek.dns"}},
+        {"term": {"dns.question.type": "TXT"}},
+        {"range": {"dns.question.top_label_length": {"gte": 20}}}
+      ]}
+    },
+    "aggs": {
+      "by_domain": {"terms": {"field": "dns.question.registered_domain", "size": 5}}
+    }
+  }
+}

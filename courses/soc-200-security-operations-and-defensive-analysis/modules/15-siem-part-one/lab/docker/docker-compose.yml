@@ -1,0 +1,82 @@
+# SOC-200 Module 15 - local ELK SIEM (Elasticsearch + Kibana), pinned, offline.
+#
+# A single-node, LOCAL, dev-mode stack for learning SIEM fundamentals. Security
+# is DISABLED (no TLS, no passwords) ON PURPOSE so ingest is a one-liner. This is
+# safe ONLY because the stack is bound to localhost on a machine you own and is
+# never exposed to a network. NEVER run security-disabled Elasticsearch anywhere
+# reachable by others.
+#
+#   docker compose -f docker/docker-compose.yml up -d        # start ES + Kibana
+#   # wait ~60-90s for Kibana, then:
+#   python3 -I scripts/gen_logs.py                           # (re)make synthetic logs
+#   python3 -I scripts/load_to_es.py                         # parse+normalise+index
+#   # Kibana:  http://localhost:5601   (Discover, data view soc-logs*)
+#   docker compose -f docker/docker-compose.yml down -v      # stop + wipe
+#
+# RESOURCES (be honest): Elasticsearch takes a 1 GB JVM heap below; Kibana needs
+# ~1 GB. Give Docker >= 4 GB RAM (6 GB comfortable). On Linux the ES container
+# needs a higher mmap limit on the HOST before 'up':
+#       sudo sysctl -w vm.max_map_count=262144
+# Data volume is small (~215 docs), so disk is a non-issue.
+#
+# The OPTIONAL Logstash service (profile "logstash") shows a real grok parse
+# pipeline for auth.log as an alternative to load_to_es.py. It adds ~1 GB RAM;
+# leave it off unless you want to see a Logstash pipeline. See logstash/.
+
+name: soc200-mod15
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3   # PINNED
+    container_name: soc200-es
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false          # dev/lab only - localhost only
+      - xpack.security.http.ssl.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g            # modest heap for a tiny dataset
+      - bootstrap.memory_lock=true
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+    mem_limit: 2g
+    ports:
+      - "127.0.0.1:9200:9200"                 # bound to localhost ONLY
+    networks: [soc200]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -q '\"status\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.15.3                  # PINNED
+    container_name: soc200-kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    mem_limit: 1500m
+    ports:
+      - "127.0.0.1:5601:5601"                 # bound to localhost ONLY
+    networks: [soc200]
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+  # OPTIONAL: real Logstash grok pipeline for auth.log (profile "logstash").
+  #   docker compose -f docker/docker-compose.yml --profile logstash up -d logstash
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.15.3             # PINNED
+    container_name: soc200-logstash
+    profiles: ["logstash"]
+    environment:
+      - LS_JAVA_OPTS=-Xms512m -Xmx512m
+    volumes:
+      - ./logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - ../data:/data:ro
+    mem_limit: 1g
+    networks: [soc200]
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+networks:
+  soc200:
+    driver: bridge

@@ -1,0 +1,10 @@
+{
+  "name": "SSH brute force FOLLOWED BY a successful login (correlation)",
+  "attack": "T1110 -> T1078",
+  "endpoint": "_eql/search",
+  "rationale": "The threshold rule flags the noise; this EQL sequence flags the DANGER: >=5 failures then a SUCCESS from the SAME source IP means the guessing worked. This is the correlation a SIEM exists for - a pattern no single event shows.",
+  "success": {"type": "min_sequences", "value": 1},
+  "body": {
+    "query": "sequence by source.ip with maxspan=15m [ any where event.dataset == \"auth.ssh\" and event.outcome == \"failure\" ] with runs=5 [ any where event.dataset == \"auth.ssh\" and event.outcome == \"success\" ]"
+  }
+}
