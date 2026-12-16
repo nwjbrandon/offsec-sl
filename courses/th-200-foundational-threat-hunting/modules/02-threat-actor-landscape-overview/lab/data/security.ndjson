@@ -1,0 +1,9 @@
+{"EventID": 4624, "UtcTime": "2025-10-06 08:00:05.000", "Computer": "FILESRV-02", "LogonType": 5, "TargetUserName": "NT AUTHORITY\\SYSTEM", "IpAddress": "-", "TargetLogonId": "0x3E7", "Status": "0x0"}
+{"EventID": 4624, "UtcTime": "2025-10-06 08:01:30.000", "Computer": "FINWKS-07", "LogonType": 2, "TargetUserName": "CORP\\mbrown", "IpAddress": "-", "TargetLogonId": "0x3E7A1", "Status": "0x0"}
+{"EventID": 4624, "UtcTime": "2025-10-06 08:02:50.000", "Computer": "FINWKS-12", "LogonType": 2, "TargetUserName": "CORP\\alee", "IpAddress": "-", "TargetLogonId": "0x3E7B2", "Status": "0x0"}
+{"EventID": 4624, "UtcTime": "2025-10-06 08:09:10.000", "Computer": "FILESRV-02", "LogonType": 3, "TargetUserName": "CORP\\mbrown", "IpAddress": "10.20.5.37", "TargetLogonId": "0x8841A", "Status": "0x0"}
+{"EventID": 4625, "UtcTime": "2025-10-06 08:09:40.000", "Computer": "FILESRV-02", "LogonType": 3, "TargetUserName": "CORP\\administrator", "IpAddress": "10.20.5.37", "TargetLogonId": "0x0", "Status": "0xC000006A"}
+{"EventID": 4625, "UtcTime": "2025-10-06 08:09:52.000", "Computer": "FILESRV-02", "LogonType": 3, "TargetUserName": "CORP\\administrator", "IpAddress": "10.20.5.37", "TargetLogonId": "0x0", "Status": "0xC000006A"}
+{"EventID": 4624, "UtcTime": "2025-10-06 08:10:05.000", "Computer": "FILESRV-02", "LogonType": 3, "TargetUserName": "CORP\\administrator", "IpAddress": "10.20.5.37", "TargetLogonId": "0x8842B", "Status": "0x0"}
+{"EventID": 4625, "UtcTime": "2025-10-06 08:20:11.000", "Computer": "FINWKS-12", "LogonType": 2, "TargetUserName": "CORP\\alee", "IpAddress": "-", "TargetLogonId": "0x0", "Status": "0xC000006A"}
+{"EventID": 4624, "UtcTime": "2025-10-06 08:20:18.000", "Computer": "FINWKS-12", "LogonType": 2, "TargetUserName": "CORP\\alee", "IpAddress": "-", "TargetLogonId": "0x3E7C0", "Status": "0x0"}

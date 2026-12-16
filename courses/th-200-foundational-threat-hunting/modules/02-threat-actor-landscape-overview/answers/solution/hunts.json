@@ -1,0 +1,92 @@
+[
+  {
+    "id": "H1",
+    "name": "Office application spawns a script interpreter (phishing execution)",
+    "attack": "T1566.001 / T1204.002 / T1059.001",
+    "source": "sysmon",
+    "where": ["ParentImage~WINWORD", "Image~powershell"],
+    "expect": 1,
+    "note": "The lure child-process. ATT&CK says SCARLET MINNOW starts with a maldoc; a signed Office binary parenting powershell is the durable behaviour, not the file hash."
+  },
+  {
+    "id": "H2",
+    "name": "Base64/encoded PowerShell command line",
+    "attack": "T1059.001 / T1027",
+    "source": "sysmon",
+    "where": ["Image~powershell", "CommandLine~EncodedCommand"],
+    "expect": 1,
+    "note": "Precision check: the benign Get-ChildItem PowerShell on FINWKS-12 must NOT match."
+  },
+  {
+    "id": "H3",
+    "name": "Scheduled task created with a hidden-window launcher (persistence)",
+    "attack": "T1053.005",
+    "source": "sysmon",
+    "where": ["Image~schtasks", "CommandLine~/create", "CommandLine~hidden"],
+    "expect": 1,
+    "note": "Excludes the legitimate GoogleUpdate task on FINWKS-12 (no hidden-window powershell payload)."
+  },
+  {
+    "id": "H4",
+    "name": "Privileged-group / domain discovery",
+    "attack": "T1087.002 / T1018 / T1016",
+    "source": "sysmon",
+    "where": ["CommandLine~Domain Admins"],
+    "expect": 1,
+    "note": "One strong signal from the discovery burst; net view and ipconfig /all are the siblings."
+  },
+  {
+    "id": "H5",
+    "name": "LOLBIN download via certutil (ingress tool transfer)",
+    "attack": "T1105",
+    "source": "sysmon",
+    "where": ["Image~certutil", "CommandLine~urlcache"],
+    "expect": 1,
+    "note": "Excludes the benign certutil -hashfile on FINWKS-12."
+  },
+  {
+    "id": "H6",
+    "name": "LSASS memory dump via comsvcs.dll MiniDump (credential access)",
+    "attack": "T1003.001",
+    "source": "sysmon",
+    "where": ["CommandLine~comsvcs", "CommandLine~MiniDump"],
+    "expect": 1,
+    "note": "rundll32 calling comsvcs MiniDump is near-always malicious; a classic behavioural hunt."
+  },
+  {
+    "id": "H7",
+    "name": "Network (type 3) logons to the file server from patient zero",
+    "attack": "T1021.002 / T1078",
+    "source": "security",
+    "where": ["EventID=4624", "LogonType=3", "IpAddress=10.20.5.37"],
+    "expect": 2,
+    "note": "mbrown then administrator, both sourced from FINWKS-07 (10.20.5.37) = lateral movement."
+  },
+  {
+    "id": "H8",
+    "name": "Shadow-copy deletion (inhibit system recovery)",
+    "attack": "T1490",
+    "source": "sysmon",
+    "where": ["Image~vssadmin", "CommandLine~delete"],
+    "expect": 1,
+    "note": "Excludes the benign 'vssadmin list shadows' on FINWKS-12 - the verb is the signal."
+  },
+  {
+    "id": "H9",
+    "name": "Low-and-slow HTTPS beacon to the C2",
+    "attack": "T1071.001",
+    "source": "conn",
+    "where": ["id.resp_h=198.51.100.24", "service=ssl", "resp_bytes=540"],
+    "expect": 12,
+    "note": "Twelve near-identical small SSL callbacks ~5 min apart. resp_bytes=540 filters OUT the single large exfil flow (resp_bytes=1200) so the beacon is isolated."
+  },
+  {
+    "id": "H10",
+    "name": "Exfiltration over the C2 channel",
+    "attack": "T1567.002 / T1041",
+    "source": "sysmon",
+    "where": ["Image~powershell", "CommandLine~Invoke-WebRequest", "CommandLine~198.51.100.24"],
+    "expect": 1,
+    "note": "The POST upload of arch.7z to the C2 host; the matching 4.7 MB outbound flow is in conn (orig_bytes=4718592)."
+  }
+]
