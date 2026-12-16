@@ -1,0 +1,81 @@
+{
+  "scan_meta": {
+    "description": "Mixed SAST + DAST findings for the toy app in src/. For Exercise 3. Some are true positives (real), some are false positives (noise). Decide which, then risk-rate the real ones. Severities below are the SCANNER's raw guess -- part of your job is to disagree where warranted.",
+    "sast_tool": "lab-sast (illustrative)",
+    "dast_tool": "lab-dast (illustrative)"
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "source": "SAST",
+      "rule": "SQL query built from unsanitised input (string concatenation)",
+      "location": "src/db.py:find_user()",
+      "scanner_severity": "high",
+      "evidence": "query = \"SELECT id, name FROM users WHERE name = '\" + username + \"'\"",
+      "note": "username flows from handle_user_lookup() request param straight into SQL."
+    },
+    {
+      "id": "F02",
+      "source": "SAST",
+      "rule": "Hardcoded password / secret in source",
+      "location": "src/app.py:DB_PASSWORD",
+      "scanner_severity": "high",
+      "evidence": "DB_PASSWORD = os.environ[\"DB_PASSWORD\"]",
+      "note": "Rule matched the variable name 'PASSWORD'. The value is read from the environment at runtime."
+    },
+    {
+      "id": "F03",
+      "source": "DAST",
+      "rule": "Reflected Cross-Site Scripting (XSS)",
+      "location": "GET /search?q=",
+      "scanner_severity": "medium",
+      "evidence": "Payload <script>alert(1)</script> in q was returned verbatim inside the HTML body.",
+      "note": "handle_search() concatenates q into HTML with no escaping (see src/app.py)."
+    },
+    {
+      "id": "F04",
+      "source": "DAST",
+      "rule": "SQL injection (error-based heuristic)",
+      "location": "GET /status?id=",
+      "scanner_severity": "high",
+      "evidence": "Sending id=1' produced HTTP 500, which the heuristic treats as SQLi.",
+      "note": "Check handle_status() in src/app.py: id is read but never used in any query."
+    },
+    {
+      "id": "F05",
+      "source": "SAST",
+      "rule": "OS command injection (shell=True with concatenated input)",
+      "location": "src/app.py:handle_ping()",
+      "scanner_severity": "high",
+      "evidence": "subprocess.check_output(\"ping -c 1 \" + host, shell=True)",
+      "note": "host comes from a request param and is passed to a shell."
+    },
+    {
+      "id": "F06",
+      "source": "SAST",
+      "rule": "Weak hashing algorithm (MD5) for passwords",
+      "location": "src/app.py:etag_for()",
+      "scanner_severity": "medium",
+      "evidence": "hashlib.md5(body).hexdigest()",
+      "note": "MD5 is used to build an HTTP ETag (cache validator), not to hash passwords or any secret."
+    },
+    {
+      "id": "F07",
+      "source": "DAST",
+      "rule": "Verbose error / stack-trace information disclosure",
+      "location": "Application-wide (debug mode)",
+      "scanner_severity": "medium",
+      "evidence": "A forced exception returned a full Python traceback with source paths and code lines.",
+      "note": "DEBUG = True in src/app.py; tracebacks are served to clients."
+    },
+    {
+      "id": "F08",
+      "source": "SAST",
+      "rule": "Dangerous use of eval()",
+      "location": "src/calc.py:evaluate_literal()",
+      "scanner_severity": "high",
+      "evidence": "return ast.literal_eval(text)",
+      "note": "Rule matched the substring 'eval'. ast.literal_eval parses only literals and cannot execute code."
+    }
+  ]
+}

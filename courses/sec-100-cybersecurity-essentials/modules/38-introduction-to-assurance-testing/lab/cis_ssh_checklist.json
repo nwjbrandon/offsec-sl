@@ -1,0 +1,106 @@
+{
+  "benchmark": "SEC-100 Lab SSH Hardening Checklist (CIS-style, illustrative)",
+  "note": "Original, simplified controls inspired by the style of CIS Benchmarks. Not an official CIS document. Each control names a directive, a predicate, the expected value, a severity, and a rationale.",
+  "controls": [
+    {
+      "id": "CIS-SSH-01",
+      "title": "Disable root login over SSH",
+      "directive": "PermitRootLogin",
+      "predicate": "equals",
+      "expected": "no",
+      "default_if_absent": "yes",
+      "severity": "high",
+      "rationale": "Root login lets an attacker who guesses/steals one password own the host directly and removes per-user accountability."
+    },
+    {
+      "id": "CIS-SSH-02",
+      "title": "Disable password authentication (prefer keys)",
+      "directive": "PasswordAuthentication",
+      "predicate": "equals",
+      "expected": "no",
+      "default_if_absent": "yes",
+      "severity": "high",
+      "rationale": "Passwords are brute-forceable; public-key auth resists online guessing."
+    },
+    {
+      "id": "CIS-SSH-03",
+      "title": "Forbid empty passwords",
+      "directive": "PermitEmptyPasswords",
+      "predicate": "equals",
+      "expected": "no",
+      "default_if_absent": "no",
+      "severity": "high",
+      "rationale": "An account with no password is an open door."
+    },
+    {
+      "id": "CIS-SSH-04",
+      "title": "Disable host-based authentication",
+      "directive": "HostbasedAuthentication",
+      "predicate": "equals",
+      "expected": "no",
+      "default_if_absent": "no",
+      "severity": "medium",
+      "rationale": "Trusting a whole host for auth lets one compromised machine reach others."
+    },
+    {
+      "id": "CIS-SSH-05",
+      "title": "Limit authentication attempts",
+      "directive": "MaxAuthTries",
+      "predicate": "max",
+      "expected": 4,
+      "default_if_absent": 6,
+      "severity": "medium",
+      "rationale": "Fewer tries per connection slows online password guessing."
+    },
+    {
+      "id": "CIS-SSH-06",
+      "title": "Disable X11 forwarding",
+      "directive": "X11Forwarding",
+      "predicate": "equals",
+      "expected": "no",
+      "default_if_absent": "no",
+      "severity": "low",
+      "rationale": "X11 forwarding can expose the client's display to a malicious server."
+    },
+    {
+      "id": "CIS-SSH-07",
+      "title": "Shorten the login grace period",
+      "directive": "LoginGraceTime",
+      "predicate": "max",
+      "expected": 60,
+      "default_if_absent": 120,
+      "severity": "low",
+      "rationale": "A long grace window ties up server slots and aids connection-exhaustion attacks."
+    },
+    {
+      "id": "CIS-SSH-08",
+      "title": "Enable an idle session timeout",
+      "directive": "ClientAliveInterval",
+      "predicate": "range",
+      "expected": [1, 300],
+      "default_if_absent": 0,
+      "severity": "low",
+      "rationale": "Idle sessions left open can be hijacked at an unattended terminal."
+    },
+    {
+      "id": "CIS-SSH-09",
+      "title": "Ignore legacy .rhosts trust files",
+      "directive": "IgnoreRhosts",
+      "predicate": "equals",
+      "expected": "yes",
+      "default_if_absent": "yes",
+      "severity": "medium",
+      "rationale": "Legacy .rhosts files grant trust without real authentication."
+    },
+    {
+      "id": "CIS-SSH-10",
+      "title": "Log at INFO or more verbose",
+      "directive": "LogLevel",
+      "predicate": "in",
+      "expected": ["INFO", "VERBOSE", "DEBUG"],
+      "default_if_absent": "INFO",
+      "severity": "low",
+      "rationale": "Adequate logging is needed to detect and investigate login activity."
+    }
+  ]
+}
