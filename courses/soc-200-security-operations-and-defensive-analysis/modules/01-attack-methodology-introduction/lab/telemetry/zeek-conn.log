@@ -1,0 +1,26 @@
+#separator \x09
+#fields	ts	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	resp_bytes	conn_state
+# SYNTHETIC Zeek conn.log sample — generated for SOC-200 Module 01. NOT a real capture. Times UTC (ISO shown for readability).
+# Sensor at egress. 10.10.10.0/24 = internal. 203.0.113.37 = external (RFC5737 documentation range).
+#
+# (A) External host scanning the perimeter earlier in the day: one source, many ports, rejected/no-reply.
+2025-11-03T08:41:02Z	203.0.113.37	44102	198.51.100.9	22	tcp	-	0.001	0	0	REJ
+2025-11-03T08:41:02Z	203.0.113.37	44103	198.51.100.9	80	tcp	-	0.000	0	0	S0
+2025-11-03T08:41:02Z	203.0.113.37	44104	198.51.100.9	443	tcp	-	0.000	0	0	S0
+2025-11-03T08:41:02Z	203.0.113.37	44105	198.51.100.9	3389	tcp	-	0.001	0	0	REJ
+2025-11-03T08:41:03Z	203.0.113.37	44106	198.51.100.9	445	tcp	-	0.000	0	0	S0
+2025-11-03T08:41:03Z	203.0.113.37	44107	198.51.100.9	8080	tcp	-	0.000	0	0	S0
+#
+# (B) Beacon: WS01 reaching the same external host:443 at a steady ~60s cadence, small + uniform.
+2025-11-03T09:16:10Z	10.10.10.21	51011	203.0.113.37	443	tcp	ssl	0.42	312	488	SF
+2025-11-03T09:17:11Z	10.10.10.21	51012	203.0.113.37	443	tcp	ssl	0.39	318	472	SF
+2025-11-03T09:18:09Z	10.10.10.21	51013	203.0.113.37	443	tcp	ssl	0.41	305	490	SF
+2025-11-03T09:19:12Z	10.10.10.21	51014	203.0.113.37	443	tcp	ssl	0.40	320	466	SF
+2025-11-03T09:20:10Z	10.10.10.21	51015	203.0.113.37	443	tcp	ssl	0.43	311	480	SF
+2025-11-03T09:21:11Z	10.10.10.21	51016	203.0.113.37	443	tcp	ssl	0.38	316	475	SF
+#
+# (C) Internal lateral connection WS01 -> FS01 over SMB.
+2025-11-03T09:25:41Z	10.10.10.21	51119	10.10.10.40	445	tcp	-	6.10	24110	9044	SF
+#
+# (D) One large outbound transfer that breaks the beacon pattern (note orig_bytes).
+2025-11-03T09:31:55Z	10.10.10.21	51240	203.0.113.37	443	tcp	ssl	38.7	48213992	5120	SF

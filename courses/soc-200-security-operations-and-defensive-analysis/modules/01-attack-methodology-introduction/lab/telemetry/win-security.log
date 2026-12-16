@@ -1,0 +1,39 @@
+# SYNTHETIC Windows Security event log sample — generated for SOC-200 Module 01. NOT a real capture.
+# Command-line process auditing is ON in this environment (4688 includes CommandLine). Times UTC.
+# Events span WS01 (10.10.10.21), FS01 (10.10.10.40, file server) and DC01 (10.10.10.10).
+
+EID=4688  UTC=2025-11-03T09:18:40Z  Host=WS01  "A new process has been created"
+  NewProcessName=C:\Windows\System32\fodhelper.exe  ProcessId=0x1752
+  CreatorProcessName=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  SubjectUserName=jmorris  TokenElevationType=%%1937 (default)
+
+EID=4672  UTC=2025-11-03T09:18:45Z  Host=WS01  "Special privileges assigned to new logon"
+  SubjectUserName=jmorris  PrivilegeList=SeDebugPrivilege, SeTcbPrivilege, SeBackupPrivilege
+
+EID=4688  UTC=2025-11-03T09:21:05Z  Host=WS01  "A new process has been created"
+  NewProcessName=C:\Windows\System32\net.exe  ProcessId=0x17f0
+  CreatorProcessName=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  CommandLine="net group \"Domain Admins\" /domain"  SubjectUserName=jmorris
+
+EID=4648  UTC=2025-11-03T09:25:38Z  Host=WS01  "A logon was attempted using explicit credentials"
+  SubjectUserName=jmorris  TargetUserName=svc_backup  TargetServerName=FS01
+  ProcessName=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+
+EID=4624  UTC=2025-11-03T09:25:42Z  Host=FS01  "An account was successfully logged on"
+  LogonType=3  TargetUserName=svc_backup  TargetDomainName=CORP
+  IpAddress=10.10.10.21  IpPort=51119  AuthenticationPackageName=NTLM
+
+EID=7045  UTC=2025-11-03T09:25:47Z  Host=FS01  "A new service was installed"
+  ServiceName=WinRMUpd  ServiceType=user mode service  StartType=demand start
+  ImagePath="%COMSPEC% /c C:\Windows\Temp\w.exe"  ServiceAccount=LocalSystem
+
+EID=4769  UTC=2025-11-03T09:27:03Z  Host=DC01  "A Kerberos service ticket was requested"
+  TargetUserName=jmorris@CORP.LOCAL  ServiceName=MSSQLSvc/fs01.corp.local:1433
+  TicketEncryptionType=0x17  TicketOptions=0x40810000  IpAddress=10.10.10.21
+EID=4769  UTC=2025-11-03T09:27:03Z  Host=DC01  ServiceName=HTTP/intranet.corp.local  TicketEncryptionType=0x17  IpAddress=10.10.10.21
+EID=4769  UTC=2025-11-03T09:27:04Z  Host=DC01  ServiceName=CIFS/fs01.corp.local  TicketEncryptionType=0x17  IpAddress=10.10.10.21
+EID=4769  UTC=2025-11-03T09:27:04Z  Host=DC01  ServiceName=MSSQLSvc/db02.corp.local:1433  TicketEncryptionType=0x17  IpAddress=10.10.10.21
+
+# For contrast: a routine, authorised admin logon earlier the same morning (baseline).
+EID=4624  UTC=2025-11-03T07:02:11Z  Host=FS01  "An account was successfully logged on"
+  LogonType=2  TargetUserName=itadmin  TargetDomainName=CORP  IpAddress=10.10.10.15  AuthenticationPackageName=Kerberos
