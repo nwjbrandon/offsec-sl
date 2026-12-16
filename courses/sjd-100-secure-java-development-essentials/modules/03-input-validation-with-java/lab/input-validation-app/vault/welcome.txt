@@ -1,0 +1,4 @@
+Welcome to the SJD-100 input-validation vault.
+
+This file lives INSIDE the vault directory and is safe to serve:
+    GET /download?name=welcome.txt

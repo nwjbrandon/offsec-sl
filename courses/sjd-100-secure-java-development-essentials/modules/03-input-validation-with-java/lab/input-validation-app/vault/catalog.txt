@@ -1,0 +1,4 @@
+Product catalog (item index -> price in cents):
+  0  ->  999   (Sticker pack)
+  1  -> 1499   (Coffee mug)
+  2  -> 4999   (Hoodie)
