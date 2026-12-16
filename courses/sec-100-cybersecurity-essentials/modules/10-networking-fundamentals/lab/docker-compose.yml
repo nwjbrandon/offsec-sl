@@ -1,0 +1,67 @@
+# SEC-100 Module 10 -- Networking Fundamentals lab
+#
+# A tiny, self-contained local network on a user-defined Docker bridge.
+# Three pinned, lightweight containers on 172.28.10.0/24:
+#
+#   web     172.28.10.10   nginx, serves planted flags on :80 and a second service on :8080
+#   dns     172.28.10.53   dnsmasq, authoritative for intranet.lab (A + TXT records)
+#   client  172.28.10.20   a toolbox you exec into (ip, ping, dig, curl, ss, tshark, ...)
+#
+# NOTHING is published to the host and no host directories are mounted: all traffic
+# stays on the bridge network. You explore the lab from inside the client container.
+#
+#   docker compose up -d --build
+#   docker compose exec client bash
+#
+# Tear down with:  docker compose down
+#
+# Static IPs are assigned so every exercise has deterministic, checkable answers.
+
+services:
+  web:
+    build: ./web
+    image: sec100-m10-web:latest
+    container_name: m10-web
+    hostname: web
+    restart: "no"
+    mem_limit: 128m
+    networks:
+      labnet:
+        ipv4_address: 172.28.10.10
+
+  dns:
+    build: ./dns
+    image: sec100-m10-dns:latest
+    container_name: m10-dns
+    hostname: dns
+    restart: "no"
+    mem_limit: 64m
+    networks:
+      labnet:
+        ipv4_address: 172.28.10.53
+
+  client:
+    build: ./client
+    image: sec100-m10-client:latest
+    container_name: m10-client
+    hostname: client
+    restart: "no"
+    mem_limit: 256m
+    # tshark/tcpdump need these to put eth0 in promiscuous mode and read frames.
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    # Keep the container running so we can exec into it.
+    command: ["sleep", "infinity"]
+    networks:
+      labnet:
+        ipv4_address: 172.28.10.20
+
+networks:
+  labnet:
+    name: m10-labnet
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.10.0/24
+          gateway: 172.28.10.1
