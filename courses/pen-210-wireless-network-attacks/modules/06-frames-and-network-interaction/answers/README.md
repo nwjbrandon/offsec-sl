@@ -68,8 +68,11 @@ tshark -r frames-lab.pcap -Y 'wlan.fc.type_subtype==0x08' \
 ```
 
 ```
-PEN210-LAB-WPA2   6   2   4
+50454e3231302d4c41422d57504132   6   2   4
 ```
+
+`-T fields` prints the SSID as raw hex; decode it (or just read it in the Wireshark GUI, which shows
+ASCII): `printf '50454e3231302d4c41422d57504132' | xxd -r -p` → `PEN210-LAB-WPA2`.
 
 - SSID = **PEN210-LAB-WPA2**, channel **6**.
 - RSN present → not open, not WEP. AKM type **2 = PSK**, pairwise cipher type **4 = CCMP (AES)** →
@@ -186,8 +189,14 @@ Immediately after handshake #2, a data frame carries the flag:
 tshark -r frames-lab.pcap -Y 'wlan.fc.type_subtype==0x28' -T fields -e frame.number
 # 25  27  48      -> frame 48 is the one after the second handshake
 
-tshark -r frames-lab.pcap -Y 'frame.number==48' -x | grep -i OSWP210
-# ...  OSWP210{d3auth_f0rces_a_fresh_4way}
+# Decode the payload bytes. Do NOT use `-x | grep`: the hex dump wraps its ASCII
+# column at 16 bytes, so the 35-char flag spans lines and grep misses it.
+tshark -r frames-lab.pcap -Y 'frame.number==48' -T fields -e data.data | tr -d ':' | xxd -r -p
+# OSWP210{d3auth_f0rces_a_fresh_4way}
+
+# Or, simplest, scan the whole file (the string is contiguous on disk):
+strings frames-lab.pcap | grep OSWP210
+# OSWP210{d3auth_f0rces_a_fresh_4way}
 ```
 
 **Flag:** `OSWP210{d3auth_f0rces_a_fresh_4way}`

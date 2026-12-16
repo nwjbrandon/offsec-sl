@@ -287,7 +287,11 @@ data frame carries the lab flag:
 
 ```bash
 tshark -r frames-lab.pcap -Y 'wlan.fc.type_subtype==0x28' -T fields -e frame.number
-tshark -r frames-lab.pcap -Y 'wlan.fc.type_subtype==0x28' -x | grep -i OSWP210
+# decode the payload bytes of the last data frame (do not `-x | grep` - the hex
+# dump wraps the ASCII column, so a multi-line string will not match):
+tshark -r frames-lab.pcap -Y 'frame.number==48' -T fields -e data.data | tr -d ':' | xxd -r -p
+# simplest of all, across the whole file:
+strings frames-lab.pcap | grep OSWP210
 ```
 
 Finding the flag means you have traced the whole story: lifecycle → eviction → re-handshake → the
