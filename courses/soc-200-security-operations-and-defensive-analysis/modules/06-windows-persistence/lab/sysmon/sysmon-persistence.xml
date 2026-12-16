@@ -1,0 +1,66 @@
+<!--
+  sysmon-persistence.xml  -  SOC-200 Module 06 teaching config
+  Target: Sysmon v15.15 (Sysinternals), schema 4.90.
+
+  Install:   Sysmon64.exe -accepteula -i sysmon-persistence.xml
+  Reconfig:  Sysmon64.exe -c sysmon-persistence.xml
+  Uninstall: Sysmon64.exe -u
+
+  DELIBERATELY SMALL, READABLE config for learning persistence detection, NOT a
+  production baseline. It logs exactly what this module teaches:
+    1  ProcessCreate  (full lineage, so you can tie a write back to its writer)
+    11 FileCreate     (scoped to Startup folders)
+    12/13/14 Registry (scoped to AUTORUN / persistence keys only)
+    19/20/21 WmiEvent (permanent subscriptions - low volume, log all)
+  Every include/exclude is commented so you can see WHY the rule exists. A store
+  you do not log here is a store an attacker can persist in for free.
+-->
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256,MD5</HashAlgorithms>
+  <CheckRevocation>false</CheckRevocation>
+
+  <EventFiltering>
+
+    <!-- ID 1: Process Create. Include ALL so you can walk writer -> delivery/privesc root. -->
+    <RuleGroup name="proc-create" groupRelation="or">
+      <ProcessCreate onmatch="exclude">
+        <!-- Nothing excluded: lineage must be complete to join a write to its writer. -->
+      </ProcessCreate>
+    </RuleGroup>
+
+    <!-- ID 11: File Create. Scope to the logon Startup folders (T1547.001). -->
+    <RuleGroup name="startup-folder" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="contains">\Start Menu\Programs\Startup\</TargetFilename>
+        <TargetFilename condition="contains">\Start Menu\Programs\StartUp\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+    <!-- ID 12/13/14: Registry. Scope to AUTORUN / persistence locations only. -->
+    <RuleGroup name="reg-persist" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <!-- Logon autostart (T1547.001) -->
+        <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\RunOnce</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\Explorer\Run</TargetObject>
+        <TargetObject condition="contains">\Policies\Explorer\Run</TargetObject>
+        <!-- Winlogon helpers (T1547.004) -->
+        <TargetObject condition="contains">\Winlogon\Userinit</TargetObject>
+        <TargetObject condition="contains">\Winlogon\Shell</TargetObject>
+        <TargetObject condition="contains">AppInit_DLLs</TargetObject>
+        <!-- Services (T1543.003) - new installs and ImagePath/ServiceDll hijacks -->
+        <TargetObject condition="contains">\Services\</TargetObject>
+        <!-- Image File Execution Options Debugger (T1546.012) -->
+        <TargetObject condition="contains">\Image File Execution Options\</TargetObject>
+        <!-- COM hijack (T1546.015) -->
+        <TargetObject condition="contains">\InprocServer32</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+
+    <!-- ID 19/20/21: WMI permanent event subscriptions (T1546.003). Low volume: log all. -->
+    <RuleGroup name="wmi-persist" groupRelation="or">
+      <WmiEvent onmatch="exclude"/>
+    </RuleGroup>
+
+  </EventFiltering>
+</Sysmon>
