@@ -1,0 +1,39 @@
+<!--
+  BenignTask.proj - a BENIGN MSBuild inline-task project used to demonstrate the "trusted LOLBin"
+  class with msbuild.exe (MITRE ATT&CK T1127.001). msbuild.exe is Microsoft-signed and lives under
+  %WINDIR%\Microsoft.NET, so the default %WINDIR%\* path rule ALLOWS it - yet it will compile and run
+  the C# inline task below. That is the gap: the Executable collection sees msbuild launch (8002
+  allowed) and never evaluates the code msbuild then runs.
+
+  This task is deliberately inert: it only writes ONE marker line to a temp file and prints it. No
+  network, no injection, no persistence. It exists to prove "msbuild executed caller-supplied code,"
+  which is exactly what your policy must stop by DENYING msbuild (Exercise 6), after which msbuild's
+  launch should log 8004 (blocked).
+
+  Run (on the VM):
+    %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe .\src\BenignTask.proj
+  Then read the audit event for msbuild with:
+    .\scripts\Get-AppLockerAuditEvents.ps1 -Match 'MSBuild'
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Target Name="Demo">
+    <BenignMarkerTask />
+  </Target>
+
+  <UsingTask TaskName="BenignMarkerTask"
+             TaskFactory="CodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.v4.0.dll">
+    <Task>
+      <Code Type="Fragment" Language="cs">
+        <![CDATA[
+          // Benign: write a marker proving MSBuild ran this inline task. Nothing else.
+          string p = System.IO.Path.Combine(System.IO.Path.GetTempPath(),
+                       "applab_marker_msbuild.txt");
+          System.IO.File.AppendAllText(p,
+              "BenignTask ran via MSBuild at " + System.DateTime.Now.ToString("o") + "\r\n");
+          System.Console.WriteLine("[BenignTask] MSBuild executed this inline task -> " + p);
+        ]]>
+      </Code>
+    </Task>
+  </UsingTask>
+</Project>

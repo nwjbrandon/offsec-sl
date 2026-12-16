@@ -1,0 +1,40 @@
+known-writable-under-allowed-paths.txt
+----------------------------------------
+Reference list for Exercise 4 (the "writable allowed path" bypass class).
+
+The default AppLocker rules trust the ENTIRE %WINDIR% and %PROGRAMFILES% trees by PATH. A standard
+(non-admin) user can nonetheless WRITE to the subdirectories below, which sit INSIDE those allowed
+trees. An executable dropped into one of these folders therefore matches the "all files in the Windows
+folder" path rule and runs, even though the attacker only had standard-user write access.
+
+This is why Microsoft publishes this list: so defenders can DENY these paths (or abandon path rules for
+publisher rules). The exact set varies by Windows build and installed roles - CONFIRM on your own VM
+with the icacls check in Exercise 4 before trusting any single entry. Do not assume; verify.
+
+Commonly user-writable under %WINDIR% (verify each on your build):
+  C:\Windows\Temp
+  C:\Windows\Tasks
+  C:\Windows\tracing
+  C:\Windows\Registration\CRMLog
+  C:\Windows\System32\FxsTmp
+  C:\Windows\System32\com\dmp
+  C:\Windows\System32\Microsoft\Crypto\RSA\MachineKeys
+  C:\Windows\System32\spool\drivers\color
+  C:\Windows\System32\spool\PRINTERS
+  C:\Windows\System32\Tasks            (ACL-dependent; verify)
+  C:\Windows\SysWOW64\FxsTmp
+  C:\Windows\SysWOW64\com\dmp
+  C:\Windows\SysWOW64\Tasks            (ACL-dependent; verify)
+
+How to verify a candidate directory is writable as the current (standard) user:
+  icacls "C:\Windows\Temp"
+  (look for "(W)" / "(M)" / "(F)" granted to Users, Authenticated Users, or your account)
+
+Or test empirically (benign - just tries to create and delete a marker):
+  $p = "C:\Windows\Temp\applab_wtest.txt"
+  try { Set-Content $p "x"; Remove-Item $p; "WRITABLE" } catch { "not writable" }
+
+Hardening takeaways:
+  - Prefer PUBLISHER rules; a dropped UNSIGNED exe then fails regardless of location.
+  - If you keep path rules, add explicit DENY path rules for each confirmed writable subfolder.
+  - WDAC removes the problem structurally: it trusts SIGNERS, not PATHS.
