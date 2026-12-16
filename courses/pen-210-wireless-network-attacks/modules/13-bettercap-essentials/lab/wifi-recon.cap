@@ -1,0 +1,36 @@
+# wifi-recon.cap  --  PASSIVE Wi-Fi reconnaissance caplet.  RECON ONLY.
+#
+# *** Hardware-dependent. NOT part of the reproducible Docker exercises. ***
+# Run this ONLY against your OWN access point and your OWN clients, on a
+# monitor-mode-capable adapter. It transmits nothing offensive: it listens for
+# beacons/probes and records handshakes for OFFLINE analysis. There is no
+# deauthentication, no association flooding and no traffic interception here.
+#
+#   sudo bettercap -iface wlan0 -caplet wifi-recon.cap
+#
+# In Exercise 5 you READ and EXPLAIN this file; you are not required to run it.
+
+# 1) Log every event to ./loot, and save any observed WPA/WPA2 handshakes to a
+#    pcap so you can crack them OFFLINE later (the aircrack-ng / hashcat workflow
+#    from modules 07-08). aggregate=true appends to one growing pcap.
+set events.stream.output   /root/loot/wifi-events.log
+set wifi.handshakes.file   /root/loot/handshakes.pcap
+set wifi.handshakes.aggregate true
+
+# 2) Cut console noise: only PRINT these event types (all are still logged).
+set events.stream.filter wifi.ap.new,wifi.ap.lost,wifi.client.new,wifi.client.handshake
+
+# 3) Restrict channel hopping to the 2.4 GHz channels your own AP uses, instead
+#    of sweeping every channel. Adjust to match your AP.
+set wifi.recon.channel 1,6,11
+
+# 4) Begin PASSIVE discovery: sniff beacons, probe requests/responses, and -- when
+#    your own client reconnects on its own -- capture the 4-way handshake.
+wifi.recon on
+
+# 5) Every 10 seconds, clear the screen and show the discovered APs and clients
+#    sorted by descending signal strength.
+set wifi.show.sort rssi desc
+set ticker.period 10
+set ticker.commands "clear; wifi.show"
+ticker on

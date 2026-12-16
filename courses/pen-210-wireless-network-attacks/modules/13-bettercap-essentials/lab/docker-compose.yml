@@ -1,0 +1,79 @@
+# PEN-210 Module 13 - bettercap Essentials
+# Reproducible LOCAL recon lab. No wireless hardware or RF required.
+#
+# Three "host" containers sit on an isolated Docker bridge network (172.30.0.0/24).
+# A fourth container runs bettercap on the SAME bridge, so you can practise
+# net.probe / net.recon / syn.scan host discovery exactly as you would on a LAN,
+# entirely on machines you own.
+#
+# Start the targets, then drop into an interactive bettercap session:
+#   mkdir -p loot
+#   docker compose up -d web alpha beta
+#   docker compose run --rm bettercap -iface eth0
+# or run a caplet non-interactively:
+#   docker compose run --rm bettercap -iface eth0 -caplet /caplets/recon.cap
+#
+# Tear down with:
+#   docker compose down
+
+name: pen210-m13-bettercap
+
+services:
+  # Target 1: a web host with a distinctive NIC vendor (Raspberry Pi OUI b8:27:eb)
+  # and an HTTP service on 8080 serving a token at /token.txt.
+  web:
+    image: python:3.12-alpine
+    container_name: m13-web
+    mac_address: "b8:27:eb:a1:b2:c3"
+    command: >
+      sh -c "mkdir -p /www &&
+             printf 'OSWP-RECON-7F3A9C\n' > /www/token.txt &&
+             printf '<h1>lab web host</h1>\n' > /www/index.html &&
+             cd /www && exec python3 -m http.server 8080"
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.10
+
+  # Target 2: idle host (responds to ARP only).
+  alpha:
+    image: alpine:3.20
+    container_name: m13-alpha
+    command: ["sh", "-c", "sleep infinity"]
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.20
+
+  # Target 3: idle host (responds to ARP only).
+  beta:
+    image: alpine:3.20
+    container_name: m13-beta
+    command: ["sh", "-c", "sleep infinity"]
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.30
+
+  # bettercap. Started with `docker compose run`, NOT `up`, so you get a TTY.
+  # NET_ADMIN + NET_RAW let it send/receive raw ARP and craft SYN probes.
+  bettercap:
+    image: bettercap/bettercap:v2.32.0
+    container_name: m13-bettercap
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    stdin_open: true
+    tty: true
+    command: ["-iface", "eth0"]
+    volumes:
+      - ./:/caplets:ro        # recon.cap and wifi-recon.cap are visible at /caplets/
+      - ./loot:/root/loot     # event logs / scan output land here on your host
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.100
+
+networks:
+  labnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+          gateway: 172.30.0.1

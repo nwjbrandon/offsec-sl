@@ -1,0 +1,33 @@
+# recon.cap -- LOCAL host discovery caplet for the PEN-210 M13 Docker lab.
+#
+# A caplet is just a text file of bettercap session commands, run top to bottom.
+# This one performs PASSIVE + ACTIVE layer-2/3 discovery on the subnet bettercap
+# is attached to. Run it ONLY against your own lab network:
+#
+#   docker compose run --rm bettercap -iface eth0 -caplet /caplets/recon.cap
+#
+# It does not spoof, poison or intercept anything -- it enumerates and reports.
+
+# --- event stream: log everything to a file under ./loot, and only PRINT the
+#     events we care about so the console stays readable ---------------------
+set events.stream.output /root/loot/recon-events.log
+events.clear
+set events.stream.filter endpoint.new,endpoint.lost
+
+# --- active probing: ask who-is-at for every address in the subnet so idle
+#     hosts reveal themselves, plus name-discovery probes ---------------------
+set net.probe.nbns true
+set net.probe.mdns true
+set net.probe.throttle 10
+
+# --- show MAC-vendor and resolved names in the host table -------------------
+set net.show.meta true
+
+# --- start discovery --------------------------------------------------------
+net.recon on
+net.probe on
+
+# --- every 5 seconds, clear the screen and print the discovered host table --
+set ticker.period 5
+set ticker.commands "clear; net.show"
+ticker on
