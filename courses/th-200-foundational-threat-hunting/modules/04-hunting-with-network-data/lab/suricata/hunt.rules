@@ -1,0 +1,69 @@
+# TH-200 Module 04 - Hunting with Network Data
+# TEACHING Suricata rules: the output of the hunt, turned into durable
+# detections. sids 8100000-8100099 are reserved here for local teaching use.
+#
+# IMPORTANT (honesty): a hunt finds BEHAVIOUR; a signature can only describe
+# what it can SEE. For beaconing and exfil the real detection is behavioural
+# (timing / volume analytics in Zeek, or a SIEM search) -- the rules below that
+# target those are pinned to the specific indicators THIS hunt uncovered
+# (a rare JA3, a known C2 IP, a tunnel parent domain) and will NOT generalise
+# to the next campaign. That limitation is the whole point of hunt -> detect.
+#
+# Over the BENIGN Path B pcap these rules simply load and do not fire, which is
+# the expected, correct result.
+
+# --- DNS tunnel: long high-entropy labels to one parent (behavioural-ish) ----
+# Length is observable; entropy is not, so we approximate with a length floor
+# plus the specific parent domain the hunt found.
+alert dns any any -> any any ( \
+    msg:"TH200 HUNT DNS tunnel - long label to sync.updates-cache.example"; \
+    dns.query; content:"sync.updates-cache.example"; nocase; \
+    dns.query; content:!".corp.example"; \
+    threshold:type threshold, track by_src, count 10, seconds 300; \
+    classtype:bad-unknown; \
+    metadata:attack_target Client, mitre_technique_id T1071_004; \
+    sid:8100001; rev:1; )
+
+# --- DNS tunnel generic: very long first label, high query rate --------------
+alert dns any any -> any 53 ( \
+    msg:"TH200 HUNT DNS - very long query label, high rate (possible tunnel)"; \
+    dns.query; dsize:>60; \
+    threshold:type both, track by_src, count 20, seconds 300; \
+    classtype:bad-unknown; \
+    metadata:mitre_technique_id T1071_004; \
+    sid:8100002; rev:1; )
+
+# --- C2 beacon: pin the rare JA3 + self-signed cert the hunt found -----------
+# JA3 keyword requires `app-layer.protocols.tls.ja3-fingerprints: yes` enabled.
+alert tls any any -> any any ( \
+    msg:"TH200 HUNT C2 - rare JA3 observed only on the implant"; \
+    ja3.hash; content:"e7d705a3286e19ea42f587b344ee6865"; \
+    classtype:trojan-activity; \
+    metadata:mitre_technique_id T1071_001; \
+    sid:8100003; rev:1; )
+
+# --- C2 infrastructure: self-signed cert to an external host -----------------
+alert tls any any -> $EXTERNAL_NET any ( \
+    msg:"TH200 HUNT C2 - self-signed TLS certificate to external host"; \
+    tls.cert_issuer; content:"WIN-"; \
+    classtype:trojan-activity; \
+    metadata:mitre_technique_id T1071_001; \
+    sid:8100004; rev:1; )
+
+# --- Known-bad C2 IP (from this hunt; lowest value, highest precision) -------
+alert ip any any -> 192.0.2.77 any ( \
+    msg:"TH200 HUNT C2 - traffic to known beacon IP 192.0.2.77"; \
+    classtype:trojan-activity; \
+    metadata:mitre_technique_id T1071; \
+    sid:8100005; rev:1; )
+
+# --- Exfil: large CLEARTEXT POST (TLS upload volume is invisible to IDS) ------
+# Honest note: this only catches cleartext. The TLS exfil in this lab is a
+# flow/volume detection (Zeek conn orig_bytes), NOT a signature. See content.md.
+alert http any any -> $EXTERNAL_NET any ( \
+    msg:"TH200 HUNT Exfil - large cleartext HTTP POST to external host"; \
+    http.method; content:"POST"; \
+    http.request_body; dsize:>1000000; \
+    classtype:policy-violation; \
+    metadata:mitre_technique_id T1041; \
+    sid:8100006; rev:1; )

@@ -1,0 +1,35 @@
+# TH-200 Module 04 - Hunting with Network Data (Path B, OPTIONAL)
+# A pinned Network Security Monitoring pipeline that turns the BENIGN pcap into
+# Zeek logs and runs Suricata over it. This proves your tooling and versions;
+# it does NOT reproduce the attack (those shapes live in ../logs -- see README).
+#
+#   mkdir -p pcap out-zeek out-suricata
+#   python3 -I scripts/gen_benign_pcap.py pcap/benign.pcap
+#   docker compose run --rm zeek
+#   docker compose run --rm suricata
+#
+# Versions are pinned for reproducibility (Zeek 6.0 LTS, Suricata 7.0).
+
+services:
+  zeek:
+    image: zeek/zeek:6.0            # Zeek 6.0 LTS, pinned
+    working_dir: /out
+    volumes:
+      - ./pcap:/pcap:ro
+      - ./out-zeek:/out
+    # -C ignores checksums (our synthetic pcap has zeroed TCP checksums);
+    # JSON output matches the format of the logs/ you hunt in Path A.
+    command: >
+      zeek -C -r /pcap/benign.pcap
+      LogAscii::use_json=T
+
+  suricata:
+    image: jasonish/suricata:7.0    # Suricata 7.0, pinned
+    volumes:
+      - ./pcap:/pcap:ro
+      - ./suricata:/rules:ro
+      - ./out-suricata:/var/log/suricata
+    command: >
+      suricata -k none -r /pcap/benign.pcap
+      -S /rules/hunt.rules
+      -l /var/log/suricata
