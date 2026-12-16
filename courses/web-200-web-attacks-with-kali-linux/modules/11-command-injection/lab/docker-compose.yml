@@ -1,0 +1,34 @@
+# WEB-200 Module 11 — Command Injection lab.
+#
+# Two tiny containers on one PRIVATE Docker network:
+#   web       - the intentionally vulnerable "NetDiag" Flask app.
+#               Published to 127.0.0.1:8000 on your host ONLY.
+#   listener  - your callback catcher. NOT published to the host; you drive it
+#               with `docker compose exec`. The web container reaches it as the
+#               hostname "listener" on the lab network.
+#
+# This is deliberately insecure software. Never change the bind address away
+# from 127.0.0.1 and never point any payload at a host you do not own.
+
+services:
+  web:
+    build: .
+    image: cmdi-lab-web:1.0
+    container_name: cmdi-lab-web
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - cmdi
+    restart: unless-stopped
+
+  listener:
+    build: ./listener
+    image: cmdi-lab-listener:1.0
+    container_name: cmdi-lab-listener
+    networks:
+      - cmdi
+    restart: unless-stopped
+
+networks:
+  cmdi:
+    driver: bridge
