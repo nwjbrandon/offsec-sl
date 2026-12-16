@@ -1,0 +1,34 @@
+# flags.manifest - Module 18 "Trying Harder" mock-exam flags
+#
+# You are the game master. place-flags.ps1 / place-flags.sh read this file, generate a random token for
+# each flag, write it to the given path on the given host, and tighten the ACL so the flag can only be read
+# with the stated access. READ this file so you know WHAT you are hunting and WHERE it lives - but do NOT
+# read the generated flag values until you have retrieved them through the attack chain. Doing so only
+# cheats your own score.
+#
+# Format (one flag per non-comment line), pipe-separated:
+#   id | points | os | host | path | required_access | note
+#
+# host names follow GOAD v3; edit to match your pinned checkout. On GOAD-Light / fallback, use the
+# [fallback] section at the bottom instead.
+
+[goad-v3]
+FLAG1 | 10 | windows | castelblack | C:\Users\<entry-user>\Documents\foothold.proof      | entry-domain-user | readable by the user your lure runs as
+FLAG2 | 10 | windows | castelblack | C:\Windows\System32\config\system.proof             | local-system      | ACL: SYSTEM/Administrators only
+FLAG3 | 20 | windows | castelblack | C:\ProgramData\MSSQL\sql.proof                       | sql-service       | ACL: the MSSQL service account only
+FLAG4 | 25 | windows | winterfell  | C:\Windows\NTDS\da.proof                             | domain-admin      | ACL: Domain Admins only, on the child DC
+FLAG5 | 15 | windows | kingslanding| C:\Windows\NTDS\root.proof                           | enterprise-admin  | ACL: Enterprise Admins only, forest root DC
+FLAG6 | 20 | windows | meereen     | C:\Windows\NTDS\essos.proof                          | essos-privileged  | ACL: essos.local Domain Admins only
+
+# One SQL host flag intentionally lives on the Linux-backed MSSQL path when your build runs MSSQL on Linux.
+# If castelblack/braavos run MSSQL on Windows, FLAG3 above is used and this line is ignored by place-flags.sh.
+[goad-v3-linux-sql]
+FLAG3L | 20 | linux | braavos | /var/opt/mssql/secrets/sql.proof | mssql-service-user | chmod 600, owned by the mssql service user
+
+# Smaller builds: single domain, no forest hop. FLAG5/FLAG6 become documented stretch goals (not placed).
+[fallback]
+FLAG1 | 10 | windows | ws01     | C:\Users\<entry-user>\Documents\foothold.proof | entry-domain-user | corp.local workstation
+FLAG2 | 10 | windows | ws01     | C:\Windows\System32\config\system.proof        | local-system      | SYSTEM/Administrators only
+FLAG3 | 20 | linux   | app01    | /var/opt/mssql/secrets/sql.proof               | mssql-service-user| chmod 600, mssql owner
+FLAG4 | 25 | windows | dc01     | C:\Windows\NTDS\da.proof                       | domain-admin      | corp.local Domain Admins only
+# FLAG5 / FLAG6: not reproducible without a second forest + trust. Record as untested stretch goals.
