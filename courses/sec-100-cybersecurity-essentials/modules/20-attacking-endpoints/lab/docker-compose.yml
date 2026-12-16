@@ -1,0 +1,27 @@
+# SEC-100 Module 20 — Attacking Endpoints: local privilege-escalation puzzle.
+#
+# Builds ONE intentionally-weak Linux container (see Dockerfile) that you enter
+# as the low-privilege user `labuser` and must escalate to root to read a
+# root-only flag. Two planted vectors (sudo misconfig, SUID binary) make this
+# possible.
+#
+# SAFETY: no host ports are published and no host directories are mounted, so
+# the container cannot be reached from your network and leaves nothing behind.
+# `extra_hosts` only maps the name host.docker.internal to your OWN machine's
+# gateway, used in the OPTIONAL reverse-shell exercise (listener on your host).
+# Run this ONLY on a computer you own.
+name: sec100-m20-endpoint
+
+services:
+  target:
+    build: .
+    image: sec100-m20-target:1.0
+    container_name: m20-target
+    hostname: workstation01
+    # Lets the container reach a listener on YOUR host at host.docker.internal
+    # (Exercise 6, reverse-shell concept). host-gateway works on Docker Desktop
+    # and modern Docker Engine alike.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Keep the container running so you can `exec` into it. No ports, no volumes.
+    command: ["sleep", "infinity"]
