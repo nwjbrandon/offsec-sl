@@ -1,0 +1,12 @@
+Name,Id,CPU,WS_MB,Company,Path,Note
+System,4,0,2,Microsoft Corporation,,
+orientation,1001,0,1,OffSec Lab,,FLAG{get_member_discovery}
+explorer,2210,12,140,Microsoft Corporation,C:\Windows\explorer.exe,
+chrome,3300,88,820,Google LLC,C:\Program Files\Google\Chrome\Application\chrome.exe,
+svchost,680,3,60,Microsoft Corporation,C:\Windows\System32\svchost.exe,
+powershell,4120,5,95,Microsoft Corporation,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,
+sqlservr,1500,40,1200,Microsoft Corporation,C:\Program Files\Microsoft SQL Server\MSSQL\Binn\sqlservr.exe,
+update_helper,6666,2,35,Unknown,C:\Users\jsmith\AppData\Local\Temp\update_helper.exe,FLAG{where_object_filter}
+analytics,5050,15,2048,Contoso Ltd,C:\Program Files\Contoso\analytics.exe,FLAG{sort_descending_top1}
+notepad,7200,0,22,Microsoft Corporation,C:\Windows\System32\notepad.exe,
+beacon,9999,1,12,,C:\Users\Public\beacon.exe,FLAG{function_filters_cleanly}

@@ -1,0 +1,23 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261102080930
+Username: CORP\svc_report
+RunAs User: CORP\svc_report
+Machine: WIN-REPORT01 (Microsoft Windows NT 10.0.19045.0)
+Host Application: powershell.exe
+**********************
+PS C:\Users\svc_report> whoami
+corp\svc_report
+PS C:\Users\svc_report> Get-ExecutionPolicy
+RemoteSigned
+PS C:\Users\svc_report> Get-Service | Where-Object Status -eq 'Running' | Measure-Object
+Count    : 94
+PS C:\Users\svc_report> # the next line was launched by a scheduled task - note the hidden encoded command
+PS C:\Users\svc_report> powershell.exe -nop -w hidden -ExecutionPolicy Bypass -EncodedCommand RkxBR3tiYXNlNjRfZGVjb2RlZF9jbWR9
+PS C:\Users\svc_report> Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run'
+    Hive: HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion
+PS C:\Users\svc_report> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261102081402
+**********************

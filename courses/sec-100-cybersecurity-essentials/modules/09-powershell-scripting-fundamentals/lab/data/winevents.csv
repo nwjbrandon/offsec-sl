@@ -1,0 +1,18 @@
+TimeCreated,Id,LevelDisplayName,ProviderName,Account,SourceIp,Message
+2026-11-02T08:01:11,4624,Information,Microsoft-Windows-Security-Auditing,jsmith,10.10.14.22,An account was successfully logged on
+2026-11-02T08:03:45,4625,Information,Microsoft-Windows-Security-Auditing,administrator,10.10.14.7,An account failed to log on
+2026-11-02T08:03:52,4625,Information,Microsoft-Windows-Security-Auditing,administrator,10.10.14.7,An account failed to log on
+2026-11-02T08:04:03,4625,Information,Microsoft-Windows-Security-Auditing,administrator,10.10.14.7,An account failed to log on
+2026-11-02T08:10:10,4625,Information,Microsoft-Windows-Security-Auditing,svc_report,10.10.14.7,An account failed to log on
+2026-11-02T08:10:14,4625,Information,Microsoft-Windows-Security-Auditing,svc_report,10.10.14.7,An account failed to log on
+2026-11-02T08:10:19,4625,Information,Microsoft-Windows-Security-Auditing,svc_report,10.10.14.7,An account failed to log on
+2026-11-02T08:10:25,4625,Information,Microsoft-Windows-Security-Auditing,svc_report,10.10.14.7,An account failed to log on
+2026-11-02T08:10:31,4625,Information,Microsoft-Windows-Security-Auditing,svc_report,10.10.14.7,An account failed to log on
+2026-11-02T08:10:38,4625,Information,Microsoft-Windows-Security-Auditing,svc_report,10.10.14.7,An account failed to log on
+2026-11-02T08:11:02,4625,Information,Microsoft-Windows-Security-Auditing,jsmith,10.10.14.22,An account failed to log on
+2026-11-02T08:11:40,4625,Information,Microsoft-Windows-Security-Auditing,jsmith,10.10.14.22,An account failed to log on
+2026-11-02T08:12:55,4625,Information,Microsoft-Windows-Security-Auditing,guest,10.10.14.99,An account failed to log on
+2026-11-02T08:14:07,4624,Information,Microsoft-Windows-Security-Auditing,svc_report,10.10.14.7,An account was successfully logged on
+2026-11-02T08:20:00,4104,Warning,Microsoft-Windows-PowerShell,svc_report,,ScriptBlock logging captured: Write-Output FLAG{group_object_hunt}
+2026-11-02T08:21:12,4688,Information,Microsoft-Windows-Security-Auditing,svc_report,,A new process was created update_helper.exe marker FLAG{capstone_pipeline_chain}
+2026-11-02T08:25:30,7045,Information,Service Control Manager,SYSTEM,,A service was installed on the system UpdaterSvc

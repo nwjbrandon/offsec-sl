@@ -1,0 +1,14 @@
+# SEC-100 Module 09 - PowerShell Scripting Fundamentals lab
+# Cross-platform: PowerShell Core (pwsh) runs on Linux/macOS/Windows via this image.
+# Pinned image tag so the lab is reproducible.
+services:
+  pwsh:
+    image: mcr.microsoft.com/powershell:7.4-ubuntu-22.04
+    container_name: sec100-m09-pwsh
+    working_dir: /work
+    # Provided data is mounted read-only so the planted markers cannot be altered.
+    volumes:
+      - ./data:/work/data:ro
+    entrypoint: ["pwsh"]
+    stdin_open: true
+    tty: true
