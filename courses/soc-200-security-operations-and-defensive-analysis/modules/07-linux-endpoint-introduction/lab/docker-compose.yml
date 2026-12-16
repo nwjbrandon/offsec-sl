@@ -1,0 +1,29 @@
+# SOC-200 Module 07 - Linux Endpoint Introduction
+# A single disposable Debian endpoint the learner owns, for the REPRODUCIBLE telemetry sources
+# (auth log, shell history, /proc, process accounting). Image tag is PINNED for reproducibility.
+#
+#   docker compose up -d
+#   docker compose exec endpoint bash
+#   # inside: bash /opt/lab/scripts/setup-endpoint.sh   then work the exercises
+#   docker compose down            # teardown (the container is ephemeral; nothing persists)
+#
+# NOTE (honesty): auditd and journald are NOT reproducible here. auditd uses the HOST-WIDE kernel
+# audit subsystem (not namespaced per container); journald needs systemd as PID 1, which this slim
+# image does not run. Those two sources are provided as samples/ for analysis, or reproduce them on
+# a Linux VM you own. This compose file deliberately does NOT grant extra capabilities or use
+# privileged mode - keep the blast radius small.
+
+services:
+  endpoint:
+    image: debian:12.8-slim
+    container_name: soc200-m07-endpoint
+    hostname: web01
+    command: ["sleep", "infinity"]   # no systemd; we start daemons by hand in setup-endpoint.sh
+    working_dir: /opt/lab
+    volumes:
+      - ./scripts:/opt/lab/scripts:ro
+      - ./samples:/opt/lab/samples:ro
+    # ports: optionally expose SSH for off-container login practice (host:container)
+    #   - "2222:22"
+    tty: true
+    stdin_open: true

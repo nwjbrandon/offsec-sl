@@ -1,0 +1,38 @@
+# SYNTHETIC Linux auth.log sample  -  SOC-200 Module 07  -  NOT a real capture.
+# Host: web01 (10.10.10.60), Debian-family (so auth.log, not secure). TZ = UTC. 2026-12-15.
+# Same incident as samples/audit.log, seen from the default-on authentication log.
+# Adversary: 203.0.113.37.   Internal CI host: 10.10.10.50.   Users: deploy(1005), asmith(1001).
+
+# --- baseline: nightly CI deploy logs in with a KEY from the internal host ---
+Dec 15 09:58:07 web01 sshd[1180]: Accepted publickey for deploy from 10.10.10.50 port 59920 ssh2: RSA SHA256:aa11bb22cc33dd44ee55ff66
+Dec 15 09:58:07 web01 sshd[1180]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Dec 15 10:01:10 web01 sudo:   asmith : TTY=pts/1 ; PWD=/home/asmith ; USER=root ; COMMAND=/usr/bin/apt update
+Dec 15 10:01:10 web01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by asmith(uid=1001)
+
+# --- [1] brute force: failures for invalid users then repeated deploy, all from 203.0.113.37 ---
+Dec 15 10:05:12 web01 sshd[2101]: Failed password for invalid user admin from 203.0.113.37 port 40112 ssh2
+Dec 15 10:05:14 web01 sshd[2103]: Failed password for invalid user root from 203.0.113.37 port 40114 ssh2
+Dec 15 10:05:16 web01 sshd[2105]: Failed password for deploy from 203.0.113.37 port 40116 ssh2
+Dec 15 10:05:18 web01 sshd[2107]: Failed password for deploy from 203.0.113.37 port 40118 ssh2
+Dec 15 10:05:20 web01 sshd[2109]: Failed password for deploy from 203.0.113.37 port 40120 ssh2
+
+# --- [2] the guess lands: a PASSWORD login for deploy from the external IP (should be key-only!) ---
+Dec 15 10:05:22 web01 sshd[2140]: Accepted password for deploy from 203.0.113.37 port 40210 ssh2
+Dec 15 10:05:22 web01 sshd[2140]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+
+# --- [3] privilege escalation: deploy sudo's to root to read the shadow file ---
+Dec 15 10:06:40 web01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+Dec 15 10:06:40 web01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by deploy(uid=1005)
+Dec 15 10:06:41 web01 sudo: pam_unix(sudo:session): session closed for user root
+
+# --- [5] cron persistence (cron facility note) ---
+Dec 15 10:08:02 web01 crontab[2355]: (deploy) REPLACE (deploy)
+Dec 15 10:08:02 web01 crontab[2355]: (deploy) BEGIN EDIT (deploy)
+
+# --- [6] backdoor account appended, then a second sudo session ---
+Dec 15 10:08:51 web01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/tee -a /etc/passwd
+Dec 15 10:08:51 web01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by deploy(uid=1005)
+
+# --- session close ---
+Dec 15 10:12:30 web01 sshd[2140]: pam_unix(sshd:session): session closed for user deploy
+Dec 15 10:12:30 web01 sshd[2140]: Received disconnect from 203.0.113.37 port 40210:11: disconnected by user
