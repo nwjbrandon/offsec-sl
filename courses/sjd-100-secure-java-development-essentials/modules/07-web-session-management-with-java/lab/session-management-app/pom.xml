@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      SJD-100 Module 07 lab. Tiny, self-contained, learner-owned web app.
+      Pinned toolchain (reproducible build):
+        * Temurin (Eclipse Adoptium) JDK 21 LTS
+        * Apache Maven 3.9.x
+        * Spring Boot 3.3.4 (Spring Framework 6.1.x, Spring Security 6.3.x,
+          Jakarta Servlet 6.0, embedded Tomcat 10.1)
+      The app is INSECURE BY DESIGN in SecurityConfig.java (session fixation
+      not prevented, weak logout, no timeouts, CSRF disabled). It is not
+      broken: it compiles and runs. The shipped test SessionManagementTest
+      FAILS on the vulnerable config and PASSES once you apply the fix.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.4</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>session-management-app</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Web + embedded Tomcat: provides jakarta.servlet HttpSession. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Spring Security: owns the session lifecycle and CSRF. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!-- JUnit 5 + MockMvc + AssertJ: the success conditions are tests. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- formLogin(), logout(), csrf() test request builders. -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
