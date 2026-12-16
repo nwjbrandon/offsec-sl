@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  FLAW F4 - Module 04 (Output Encoding / XSS): the note body is rendered with
+  Thymeleaf th:utext, which writes the value UNESCAPED into the HTML (CWE-79).
+  A note whose body is  <script>alert(1)</script>  (or an <img onerror=...>)
+  executes in the browser of anyone who views the page -- stored XSS.
+
+  The FIX is to render with th:text (Thymeleaf's default, context-aware HTML
+  escaping) instead of th:utext. The title below already uses th:text and is
+  safe -- compare the two.
+-->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Notes</title>
+</head>
+<body>
+<h1>Notes for <span th:text="${owner}">user</span></h1>
+
+<form method="get" action="/notes">
+    <input type="text" name="q" th:value="${q}" placeholder="search titles"/>
+    <button type="submit">Search</button>
+</form>
+
+<ul>
+    <li th:each="note : ${notes}">
+        <strong th:text="${note.title}">title</strong>:
+        <!-- VULNERABLE: unescaped output. Change th:utext to th:text to fix. -->
+        <span th:utext="${note.body}">body</span>
+    </li>
+</ul>
+
+<h2>Add a note</h2>
+<form method="post" action="/notes">
+    <input type="text" name="title" placeholder="title"/>
+    <input type="text" name="body" placeholder="body"/>
+    <button type="submit">Add</button>
+</form>
+</body>
+</html>

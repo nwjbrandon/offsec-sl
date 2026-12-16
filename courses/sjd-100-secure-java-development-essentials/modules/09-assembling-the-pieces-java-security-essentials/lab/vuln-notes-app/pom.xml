@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      SJD-100 Module 09 CAPSTONE lab: "vuln-notes-app".
+      A deliberately-insecure, learner-owned Spring Boot web app that contains ONE
+      representative flaw from each earlier module (02-08). You audit it, then fix
+      every flaw and turn the pinned test suite from red to green.
+
+      Pinned toolchain (reproducible):
+        Temurin (Eclipse Adoptium) JDK 21 LTS   (java -version)
+        Maven 3.9.x                             (mvn -v)
+        Spring Boot 3.3.4                        (the parent BOM below pins every
+                                                  starter + the PostgreSQL driver +
+                                                  Thymeleaf + JUnit 5 versions)
+        PostgreSQL postgres:16.4-alpine          (local Docker, docker-compose.yml)
+      SAST:
+        SpotBugs 4.8.5.0 + FindSecBugs 1.13.0    (mvn spotbugs:check)
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.4</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>vuln-notes-app</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Web + server-side templating (Thymeleaf renders the notes page). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+
+        <!-- Plain JDBC (JdbcTemplate) so the SQL stays visible for the audit. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Jakarta Bean Validation (used by the FIX for the input-validation flaw). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- Actuator: deliberately over-exposed in application.properties (Module 06). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- The security audit test suite (red -> green). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+            <!--
+              SpotBugs + FindSecBugs: the SAST step used in "Detection and mitigation".
+              Flags SQL_INJECTION (concatenated JdbcTemplate), XSS and others.
+                mvn spotbugs:check   (fails the build on findings)
+                mvn spotbugs:gui     (visual finding browser)
+            -->
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+                <version>4.8.5.0</version>
+                <configuration>
+                    <effort>Max</effort>
+                    <threshold>Low</threshold>
+                    <includeTests>false</includeTests>
+                    <plugins>
+                        <plugin>
+                            <groupId>com.h3xstream.findsecbugs</groupId>
+                            <artifactId>findsecbugs-plugin</artifactId>
+                            <version>1.13.0</version>
+                        </plugin>
+                    </plugins>
+                </configuration>
+            </plugin>
+
+            <!--
+              OWASP dependency-check: the dependency (SCA) scan referenced in the
+              secure-SDLC wrap-up. Optional in the lab (first run downloads the NVD
+              data and is slow); shown here so CI can fail on vulnerable libraries.
+                mvn org.owasp:dependency-check-maven:check
+            -->
+            <plugin>
+                <groupId>org.owasp</groupId>
+                <artifactId>dependency-check-maven</artifactId>
+                <version>10.0.4</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

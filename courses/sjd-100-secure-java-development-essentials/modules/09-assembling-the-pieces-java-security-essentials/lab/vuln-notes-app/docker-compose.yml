@@ -1,0 +1,22 @@
+# SJD-100 Module 09 capstone - local PostgreSQL for the vuln-notes-app.
+# Learner-owned, local only. Image tag pinned for reproducibility.
+# No real secrets: the password is a lab placeholder, overridable via DB_PASSWORD.
+services:
+  db:
+    image: postgres:16.4-alpine
+    container_name: vuln-notes-db
+    environment:
+      POSTGRES_DB: notesdb
+      POSTGRES_USER: postgres
+      # Lab placeholder only. Override with:  DB_PASSWORD=... docker compose up -d
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-labpassword}
+    ports:
+      - "5432:5432"            # bound to localhost by Docker on a default install
+    volumes:
+      # Seed schema, benign data, and the least-privilege app role on first start.
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d notesdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
