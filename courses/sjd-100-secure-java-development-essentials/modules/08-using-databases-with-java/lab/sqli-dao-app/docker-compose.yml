@@ -1,0 +1,30 @@
+# SJD-100 Module 08 lab database.
+# Local, learner-owned, benign data only. Nothing here touches a network you do
+# not own. The image tag is PINNED so the lab is reproducible.
+#
+#   docker compose up -d       # start PostgreSQL 16.4 and seed it from db/init.sql
+#   docker compose ps          # check it is "healthy"
+#   docker compose down -v     # stop and DELETE the data (full reset)
+#
+# The data directory is NOT persisted to a named volume, so `down` removes it and
+# the next `up` re-runs db/init.sql from scratch.
+services:
+  db:
+    image: postgres:16.4-alpine
+    container_name: sjd100-m08-db
+    environment:
+      POSTGRES_DB: labdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      # Postgres runs every *.sql in this directory ONCE, on first start of an
+      # empty data directory. It creates the schema, seeds benign rows, and
+      # creates the least-privilege app_user role the app connects as.
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d labdb"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
