@@ -1,0 +1,9 @@
+Incident timeline (all times 2026-06-01, 24h clock)
+----------------------------------------------------
+01:00  Last successful nightly backup completed and verified
+08:30  Finance saves records/new_order_0601.csv (post-backup work)
+09:00  Ransomware detonates; file encryption begins (OUTAGE START)
+09:20  SOC alert fires on mass-rename + ransom note; responders engage
+09:25  Affected host isolated from the network
+11:30  Clean backup validated, restore begins
+13:00  Restore complete, data verified, service back online (RECOVERY)

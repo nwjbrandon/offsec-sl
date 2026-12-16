@@ -1,0 +1,5 @@
+date,account,amount,note
+2026-05-28,ACC-1001,250.00,invoice
+2026-05-29,ACC-1002,400.00,invoice
+2026-05-30,ACC-SYS,0.00,R3STORE-OK-7F3A2C
+2026-05-31,ACC-1003,125.50,refund

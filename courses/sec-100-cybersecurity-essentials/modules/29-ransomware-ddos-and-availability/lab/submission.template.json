@@ -1,0 +1,17 @@
+{
+  "_comment": "Copy this file to submission.json and fill in your answers. Run: python3 check.py",
+
+  "_partA": "Backup-and-recovery drill (Exercises 2-5)",
+  "affected_files": ["records/ledger.csv"],
+  "recovery_marker": "",
+  "lost_file": "",
+  "rpo_minutes": 0,
+  "rto_minutes": 0,
+
+  "_partB": "DDoS-resilience log analysis (Exercise 6)",
+  "top_source_ip": "",
+  "peak_rpm": 0,
+  "flood_endpoint": "",
+  "attack_type": "",
+  "ddos_marker": ""
+}
