@@ -1,0 +1,20 @@
+# Optional pinned analysis environment for the Module 23 detection lab.
+#
+#   docker compose run --rm analyst     # drops you into a shell at /lab
+#
+# The current directory (this lab) is bind-mounted read-write at /lab, so files
+# you create (findings.txt) persist on your host. No ports are published and the
+# container talks to nothing outside your machine - it is purely a consistent
+# place to run grep / jq / python3 over the generated telemetry.
+services:
+  analyst:
+    build: .
+    image: sec100-m23-analyst:1.0
+    container_name: m23-analyst
+    working_dir: /lab
+    volumes:
+      - ./:/lab
+    # No ports, no extra network. Analysis only.
+    network_mode: none
+    stdin_open: true
+    tty: true

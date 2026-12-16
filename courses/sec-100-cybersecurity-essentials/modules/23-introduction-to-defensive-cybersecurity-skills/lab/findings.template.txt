@@ -1,0 +1,40 @@
+# SEC-100 Module 23 - detection findings + ATT&CK mapping
+#
+# HOW TO USE
+#   1. Copy this file to  findings.txt  (same directory):
+#          cp findings.template.txt findings.txt
+#   2. Fill in every value to the RIGHT of the '=' sign. Do not rename the keys.
+#   3. Check your work:  python3 -I check.py
+#
+# Lines starting with '#' and blank lines are ignored. Whitespace around '=' is
+# ignored. Values are case-insensitive. ATT&CK IDs look like T1110 or T1059.004.
+# ---------------------------------------------------------------------------
+
+# --- Finding 1: the brute-force burst (from auth.log) ---
+# The source IP responsible for the burst of failed SSH logins.
+attacker_ip =
+
+# How many FAILED SSH password attempts came from that attacker IP.
+# (Count only failures from the attacker IP, not benign failures from other hosts.)
+failed_count =
+
+# The username whose login FINALLY SUCCEEDED from the attacker IP
+# (the "Accepted password" line following the burst = the compromised account).
+compromised_user =
+
+# ATT&CK technique ID for guessing passwords against a login service.
+attack_id_bruteforce =
+
+# ATT&CK technique ID for then logging in with that guessed, legitimate credential.
+attack_id_validaccounts =
+
+# --- Finding 2: the anomalous process (from process_events.jsonl) ---
+# Decode the base64 blob inside the encoded command line. Paste the recovered
+# marker here. It has the form SEC100{...}.
+decoded_marker =
+
+# ATT&CK technique ID for encoding/obfuscating the command to hide its intent.
+attack_id_obfuscation =
+
+# ATT&CK technique ID for a trusted tool (curl) fetching a file from a remote host.
+attack_id_ingress =
