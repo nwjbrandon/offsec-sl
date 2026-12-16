@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  defender.xml - SOC-200 Module 10 SYNTHETIC sample log (Track B).
+
+  Microsoft-Windows-Windows Defender/Operational events, hand-authored for this
+  course. Fabricated lab data on host WS01 (RFC1918 IPs, invented names). NOT real
+  IOCs. No malware, no EICAR/AMSI signature strings - detections are referenced by
+  PATH and THREAT NAME only, so this file is safe to clone on a Defender machine.
+
+  Scenario (triage practice - true vs false positive, and evasion fingerprints):
+    08:02  2000  signatures updated (benign baseline)
+    09:15  1116+1117  EICAR on disk, quarantined                -> TRUE POSITIVE, benign test
+    10:41  1116+1117  internal admin tool flagged PUA/HackTool  -> FALSE POSITIVE in context
+    11:07  1116  AMSI detection on obfuscated powershell         -> TRUE POSITIVE, obfuscation (see powershell.xml)
+    11:09  1118  remediation failed - nothing on disk           -> in-memory fingerprint
+    11:12  5007  exclusion added for C:\Users\Public            -> TAMPER (T1562.001)
+    11:13  5001  real-time protection disabled                  -> TAMPER
+    11:40  5013  Tamper Protection blocked a change             -> thwarted tamper (high fidelity)
+-->
+<Events>
+
+  <Event>
+    <System>
+      <Provider Name="Microsoft-Windows-Windows Defender"/>
+      <EventID>2000</EventID>
+      <TimeCreated SystemTime="2026-02-17T08:02:11.000Z"/>
+      <EventRecordID>5101</EventRecordID>
+      <Computer>WS01.corp.local</Computer>
+      <Channel>Microsoft-Windows-Windows Defender/Operational</Channel>
+    </System>
+    <EventData>
+      <Data Name="Product Name">Microsoft Defender Antivirus</Data>
+      <Data Name="Current Signature Version">1.407.1234.0</Data>
+      <Data Name="Previous Signature Version">1.407.1180.0</Data>
+      <Data Name="Signature Type">AntiVirus</Data>
+      <Data Name="Update Type">Full</Data>
+    </EventData>
+  </Event>
+
+  <Event>
+    <System>
+      <Provider Name="Microsoft-Windows-Windows Defender"/>
+      <EventID>1116</EventID>
+      <TimeCreated SystemTime="2026-02-17T09:15:03.000Z"/>
+      <EventRecordID>5140</EventRecordID>
+      <Computer>WS01.corp.local</Computer>
+      <Channel>Microsoft-Windows-Windows Defender/Operational</Channel>
+    </System>
+    <EventData>
+      <Data Name="Product Name">Microsoft Defender Antivirus</Data>
+      <Data Name="Product Version">4.18.24090.11</Data>
+      <Data Name="Detection ID">{8F1C2A44-11A0-4E2B-9A33-100000000001}</Data>
+      <Data Name="Detection Time">2026-02-17T09:15:03.000Z</Data>
+      <Data Name="Threat ID">2147519003</Data>
+      <Data Name="Threat Name">Virus:DOS/EICAR_Test_File</Data>
+      <Data Name="Severity ID">5</Data>
+      <Data Name="Severity Name">Severe</Data>
+      <Data Name="Category ID">42</Data>
+      <Data Name="Category Name">Virus</Data>
+      <Data Name="Path">file:_C:\Users\jsmith\Downloads\eicar.com</Data>
+      <Data Name="Detection Origin ID">1</Data>
+      <Data Name="Detection Origin">Local machine</Data>
+      <Data Name="Detection Type">Concrete</Data>
+      <Data Name="Detection Source ID">2</Data>
+      <Data Name="Detection Source">Real-Time Protection</Data>
+      <Data Name="Process Name">C:\Windows\explorer.exe</Data>
+      <Data Name="User">WS01\jsmith</Data>
+    </EventData>
+  </Event>
+
+  <Event>
+    <System>
+      <Provider Name="Microsoft-Windows-Windows Defender"/>
+      <EventID>1117</EventID>
+      <TimeCreated SystemTime="2026-02-17T09:15:04.000Z"/>
+      <EventRecordID>5141</EventRecordID>
+      <Computer>WS01.corp.local</Computer>
+      <Channel>Microsoft-Windows-Windows Defender/Operational</Channel>
+    </System>
+    <EventData>
+      <Data Name="Threat ID">2147519003</Data>
+      <Data Name="Threat Name">Virus:DOS/EICAR_Test_File</Data>
+      <Data Name="Path">file:_C:\Users\jsmith\Downloads\eicar.com</Data>
+      <Data Name="Detection Source">Real-Time Protection</Data>
+      <Data Name="Action ID">2</Data>
+      <Data Name="Action Name">Quarantine</Data>
+      <Data Name="Status">Succeeded</Data>
+      <Data Name="User">WS01\jsmith</Data>
+    </EventData>
+  </Event>
+
+  <Event>
+    <System>
+      <Provider Name="Microsoft-Windows-Windows Defender"/>
+      <EventID>1116</EventID>
+      <TimeCreated SystemTime="2026-02-17T10:41:27.000Z"/>
+      <EventRecordID>5190</EventRecordID>
+      <Computer>WS01.corp.local</Computer>
+      <Channel>Microsoft-Windows-Windows Defender/Operational</Channel>
+    </System>
+    <EventData>
+      <Data Name="Product Name">Microsoft Defender Antivirus</Data>
+      <Data Name="Detection ID">{8F1C2A44-11A0-4E2B-9A33-100000000002}</Data>
+      <Data Name="Detection Time">2026-02-17T10:41:27.000Z</Data>
+      <Data Name="Threat ID">2147684353</Data>
+      <Data Name="Threat Name">HackTool:Win32/PsExec</Data>
+      <Data Name="Severity ID">4</Data>
+      <Data Name="Severity Name">High</Data>
+      <Data Name="Category ID">34</Data>
+      <Data Name="Category Name">Tool</Data>
+      <Data Name="Path">file:_C:\Program Files\CorpIT\AdminToolkit\PsExec64.exe</Data>
+      <Data Name="Detection Origin">Local machine</Data>
+      <Data Name="Detection Type">Concrete</Data>
+      <Data Name="Detection Source ID">3</Data>
+      <Data Name="Detection Source">On-Demand</Data>
+      <Data Name="Process Name">Unknown</Data>
+      <Data Name="User">WS01\svc-sccm</Data>
+    </EventData>
+  </Event>
+
+  <Event>
+    <System>
+      <Provider Name="Microsoft-Windows-Windows Defender"/>
+      <EventID>1117</EventID>
+      <TimeCreated SystemTime="2026-02-17T10:41:28.000Z"/>
+      <EventRecordID>5191</EventRecordID>
+      <Computer>WS01.corp.local</Computer>
+      <Channel>Microsoft-Windows-Windows Defender/Operational</Channel>
+    </System>
+    <EventData>
+      <Data Name="Threat ID">2147684353</Data>
+      <Data Name="Threat Name">HackTool:Win32/PsExec</Data>
+      <Data Name="Path">file:_C:\Program Files\CorpIT\AdminToolkit\PsExec64.exe</Data>
+      <Data Name="Detection Source">On-Demand</Data>
+      <Data Name="Action ID">6</Data>
+      <Data Name="Action Name">Allow</Data>
+      <Data Name="Status">Succeeded</Data>
+      <Data Name="User">WS01\svc-sccm</Data>
+    </EventData>
+  </Event>
+
+  <Event>
+    <System>
+      <Provider Name="Microsoft-Windows-Windows Defender"/>
+      <EventID>1116</EventID>
+      <TimeCreated SystemTime="2026-02-17T11:07:52.000Z"/>
+      <EventRecordID>5230</EventRecordID>
+      <Computer>WS01.corp.local</Computer>
+      <Channel>Microsoft-Windows-Windows Defender/Operational</Channel>
+    </System>
+    <EventData>
+      <Data Name="Product Name">Microsoft Defender Antivirus</Data>
+      <Data Name="Detection ID">{8F1C2A44-11A0-4E2B-9A33-100000000003}</Data>
+      <Data Name="Detection Time">2026-02-17T11:07:52.000Z</Data>
+      <Data Name="Threat ID">2147745123</Data>
+      <Data Name="Threat Name">VirTool:PowerShell/MalCradle.A</Data>
+      <Data Name="Severity ID">5</Data>
+      <Data Name="Severity Name">Severe</Data>
+      <Data Name="Category ID">37</Data>
+      <Data Name="Category Name">Tool</Data>
+      <Data Name="Path">amsi:_C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Data>
+      <Data Name="Detection Origin">Local machine</Data>
+      <Data Name="Detection Type">Concrete</Data>
+      <Data Name="Detection Source ID">7</Data>
+      <Data Name="Detection Source">AMSI</Data>
+      <Data Name="Process Name">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Data>
+      <Data Name="User">WS01\jsmith</Data>
+    </EventData>
+  </Event>
+
+  <Event>
+    <System>
+      <Provider Name="Microsoft-Windows-Windows Defender"/>
+      <EventID>1118</EventID>
+      <TimeCreated SystemTime="2026-02-17T11:09:14.000Z"/>
+      <EventRecordID>5231</EventRecordID>
+      <Computer>WS01.corp.local</Computer>
+      <Channel>Microsoft-Windows-Windows Defender/Operational</Channel>
+    </System>
+    <EventData>
+      <Data Name="Threat ID">2147745123</Data>
+      <Data Name="Threat Name">VirTool:PowerShell/MalCradle.A</Data>
+      <Data Name="Path">amsi:_C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Data>
+      <Data Name="Detection Source">AMSI</Data>
+      <Data Name="Action ID">2</Data>
+      <Data Name="Action Name">Quarantine</Data>
+      <Data Name="Status">Failed</Data>
+      <Data Name="Error Description">The system cannot find the file specified - no file resource to remediate.</Data>
+      <Data Name="User">WS01\jsmith</Data>
+    </EventData>
+  </Event>
+
+  <Event>
+    <System>
+      <Provider Name="Microsoft-Windows-Windows Defender"/>
+      <EventID>5007</EventID>
+      <TimeCreated SystemTime="2026-02-17T11:12:03.000Z"/>
+      <EventRecordID>5240</EventRecordID>
+      <Computer>WS01.corp.local</Computer>
+      <Channel>Microsoft-Windows-Windows Defender/Operational</Channel>
+    </System>
+    <EventData>
+      <Data Name="Product Name">Microsoft Defender Antivirus</Data>
+      <Data Name="New Value">HKLM\SOFTWARE\Microsoft\Windows Defender\Exclusions\Paths\C:\Users\Public = 0x0</Data>
+      <Data Name="Old Value"></Data>
+    </EventData>
+  </Event>
+
+  <Event>
+    <System>
+      <Provider Name="Microsoft-Windows-Windows Defender"/>
+      <EventID>5001</EventID>
+      <TimeCreated SystemTime="2026-02-17T11:13:20.000Z"/>
+      <EventRecordID>5241</EventRecordID>
+      <Computer>WS01.corp.local</Computer>
+      <Channel>Microsoft-Windows-Windows Defender/Operational</Channel>
+    </System>
+    <EventData>
+      <Data Name="Product Name">Microsoft Defender Antivirus</Data>
+      <Data Name="Feature Name">Real-Time Protection</Data>
+      <Data Name="Reason">Real-time protection has been disabled.</Data>
+    </EventData>
+  </Event>
+
+  <Event>
+    <System>
+      <Provider Name="Microsoft-Windows-Windows Defender"/>
+      <EventID>5013</EventID>
+      <TimeCreated SystemTime="2026-02-17T11:40:55.000Z"/>
+      <EventRecordID>5260</EventRecordID>
+      <Computer>WS01.corp.local</Computer>
+      <Channel>Microsoft-Windows-Windows Defender/Operational</Channel>
+    </System>
+    <EventData>
+      <Data Name="Product Name">Microsoft Defender Antivirus</Data>
+      <Data Name="Value">Tamper protection blocked a change to Microsoft Defender Antivirus configuration.</Data>
+      <Data Name="Blocked Setting">DisableAntiSpyware</Data>
+    </EventData>
+  </Event>
+
+</Events>
