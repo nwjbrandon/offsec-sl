@@ -1,0 +1,23 @@
+# Sample output: lsusb + dmesg for a USB Wi-Fi adapter
+# (fictional lab machine, PEN-210 Module 04)
+
+### lsusb
+Bus 001 Device 007: ID 0bda:8812 Realtek Semiconductor Corp. RTL8812AU 802.11a/b/g/n/ac WLAN Adapter
+Bus 001 Device 005: ID 0cf3:9271 Qualcomm Atheros Communications AR9271 802.11n
+
+### dmesg (tail, after plugging both adapters in)
+usb 1-2: new high-speed USB device number 7 using xhci_hcd
+usb 1-2: New USB device found, idVendor=0bda, idProduct=8812, bcdDevice= 2.00
+usb 1-2: Product: 802.11n NIC
+usb 1-2: Manufacturer: Realtek
+rtl8812au 1-2:1.0: Vendor: Realtek
+rtl8812au 1-2:1.0: rtl8812au v5.x driver loaded
+rtl8812au 1-2:1.0 wlx00c0ca987654: renamed from wlan0
+
+usb 1-5: new high-speed USB device number 5 using xhci_hcd
+usb 1-5: New USB device found, idVendor=0cf3, idProduct=9271, bcdDevice= 1.08
+usb 1-5: Product: UB91C
+ath9k_htc 1-5:1.0: ath9k_htc: Firmware htc_9271-1.4.0.fw requested
+ath9k_htc 1-5:1.0: ath9k_htc: Transferred FW: htc_9271-1.4.0.fw, size: 51280
+ieee80211 phy1: Atheros AR9271 Rev:1
+ath9k_htc 1-5:1.0 wlan1: renamed from wlan0

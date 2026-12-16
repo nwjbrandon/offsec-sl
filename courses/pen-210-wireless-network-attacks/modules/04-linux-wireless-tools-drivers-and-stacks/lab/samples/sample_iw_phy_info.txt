@@ -1,0 +1,36 @@
+# Sample output: iw phy phy0 info  (abbreviated)
+# (fictional lab machine, PEN-210 Module 04 — this is the Intel 8265 from sample_lspci.txt)
+
+Wiphy phy0
+	wiphy index: 0
+	max # scan SSIDs: 20
+	Supported Ciphers:
+		* WEP40 (00-0f-ac:1)
+		* WEP104 (00-0f-ac:5)
+		* TKIP (00-0f-ac:2)
+		* CCMP-128 (00-0f-ac:4)
+	Supported interface modes:
+		 * managed
+		 * monitor
+	software interface modes (can always be added):
+		 * monitor
+	valid interface combinations:
+		 * #{ managed } <= 1, #{ AP } <= 1, #{ P2P-client, P2P-GO } <= 1,
+		   total <= 3, #channels <= 1
+		 * #{ monitor } <= 1,
+		   total <= 1, #channels <= 1
+	Supported commands:
+		 * new_interface
+		 * set_interface
+		 * new_station
+		 * set_bss
+		 * authenticate
+		 * associate
+		 * connect
+	Supported TX frame types:
+		 * managed: 0x00d0
+	Supported RX frame types:
+		 * managed: 0x00d0
+	Device supports RSN-IBSS.
+	Device supports AP-side u-APSD.
+	wiphy reg: self-managed
