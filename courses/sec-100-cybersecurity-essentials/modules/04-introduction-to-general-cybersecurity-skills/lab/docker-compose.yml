@@ -1,0 +1,16 @@
+# Optional sandbox for SEC-100 Module 04, Exercise 5.
+# Demonstrates a disposable, pinned container. Requires Docker (or Podman with
+# docker-compose compatibility). The core lab does NOT need this file.
+#
+#   docker compose up        # runs the command below inside the pinned container
+#   docker compose down      # tears it down, leaving no trace
+#
+# The pinned tag makes the environment reproducible.
+services:
+  sandbox:
+    image: python:3.12.8-slim-bookworm
+    container_name: sec100-m04-sandbox
+    # Print the Python version from inside the container, then exit.
+    command: ["python", "-c", "import sys; print('container python:', sys.version.split()[0])"]
+    # No ports published and no volumes mounted: the container is isolated by default.
+    network_mode: none
