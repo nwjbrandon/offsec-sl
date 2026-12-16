@@ -1,0 +1,49 @@
+# TH-200 Module 06 - Threat Hunting with IoCs (capstone)
+# SAMPLE Sigma rule. Sigma is a generic, vendor-neutral signature format for
+# log/EDR events (https://sigmahq.io): you write the logic once, then convert
+# it to a Splunk SPL / Elastic / Falcon query with `sigma convert`.
+#
+# TEACHING POINT: this rule deliberately targets BEHAVIOUR (an HKCU Run value
+# written by a process running from C:\Users\Public), NOT a hash or IP. That is
+# why it survives IOC decay -- the actor can recompile the implant and change
+# its hash, C2 IP and file name, but "persist from a world-writable directory
+# via a Run key" is the TTP, and it is far costlier for them to abandon.
+#
+# Validate offline:  pip install sigma-cli==1.0.5 pySigma-backend-splunk==1.1.0
+#                    sigma check wulfpack_persistence.sigma.yml
+# It is written against the process_creation / registry_set schema produced by
+# this lab's generator (image, parent_image, target_object, details).
+
+title: Run-Key Persistence Written by a Process in a World-Writable Path
+id: 6a1c2f40-0f00-4c00-9c00-th200m06cap01
+status: experimental
+description: >
+  Flags a registry Run-key value being set where the writing process executes
+  from C:\Users\Public (or similar world-writable location). Captures the
+  WULFPACK persistence TTP independent of the specific implant hash or name.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+  - ../intel/threat-report.md
+author: TH-200 capstone (teaching sample)
+date: 2026/12/15
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_runkey:
+    target_object|contains:
+      - 'CurrentVersion\Run'
+      - 'CurrentVersion\RunOnce'
+  selection_path:
+    details|contains:
+      - '\Users\Public\'
+      - '\ProgramData\'
+      - '\AppData\Local\Temp\'
+  condition: selection_runkey and selection_path
+falsepositives:
+  - Legitimate installers that stage under ProgramData and register autostart.
+    Confirm the target binary's signature and reputation before escalating.
+level: high
+tags:
+  - attack.persistence
+  - attack.t1547.001

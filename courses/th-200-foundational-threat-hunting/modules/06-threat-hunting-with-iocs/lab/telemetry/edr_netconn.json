@@ -1,0 +1,20 @@
+{"ts": 1764580522, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1020, "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "remote_ip": "203.0.113.200", "remote_port": 443, "bytes_sent": 1200}
+{"ts": 1764580600, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 312}
+{"ts": 1764580922, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 318}
+{"ts": 1764581182, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 305}
+{"ts": 1764581509, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 322}
+{"ts": 1764581773, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 309}
+{"ts": 1764582114, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 316}
+{"ts": 1764582394, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 301}
+{"ts": 1764582725, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 327}
+{"ts": 1764582800, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "10.10.10.10", "remote_port": 445, "bytes_sent": 9000}
+{"ts": 1764582860, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "10.10.30.20", "remote_port": 445, "bytes_sent": 42000}
+{"ts": 1764582930, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "10.10.30.20", "remote_port": 5985, "bytes_sent": 5400}
+{"ts": 1764582988, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 311}
+{"ts": 1764583303, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 319}
+{"ts": 1764583579, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 306}
+{"ts": 1764583600, "host": "10.10.30.20", "event_type": "network_connection", "pid": 1034, "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "remote_ip": "198.51.100.50", "remote_port": 443, "bytes_sent": 1280000000}
+{"ts": 1764583917, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 324}
+{"ts": 1764584191, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 303}
+{"ts": 1764584528, "host": "10.10.20.52", "event_type": "network_connection", "pid": 1024, "image": "C:\\Users\\Public\\svchost32.exe", "remote_ip": "192.0.2.77", "remote_port": 443, "bytes_sent": 328}
+{"ts": 1764654610, "host": "10.10.30.20", "event_type": "network_connection", "pid": 4120, "image": "C:\\Program Files\\Backup\\bkupagent.exe", "remote_ip": "203.0.113.60", "remote_port": 443, "bytes_sent": 900000000}
