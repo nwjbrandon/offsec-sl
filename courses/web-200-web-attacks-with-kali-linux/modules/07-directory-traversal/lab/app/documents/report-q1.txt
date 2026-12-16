@@ -1,0 +1,9 @@
+Acme Corp — Q1 Public Summary
+=============================
+
+Revenue: up and to the right.
+Customers: delighted.
+Security posture: "we join user input straight onto a file path, what could
+go wrong?"
+
+(This is placeholder public content for the lab.)

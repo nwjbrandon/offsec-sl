@@ -1,0 +1,12 @@
+# WEB-200 Module 07 — Directory Traversal lab.
+# One tiny, intentionally vulnerable Flask app. Bound to 127.0.0.1 ONLY.
+# Never expose this container beyond localhost.
+
+services:
+  portal:
+    build: .
+    image: dt-lab-portal:1.0
+    container_name: dt-lab-portal
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped

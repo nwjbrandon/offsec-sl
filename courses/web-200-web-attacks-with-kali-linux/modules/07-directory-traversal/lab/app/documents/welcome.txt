@@ -1,0 +1,8 @@
+Welcome to the Acme Document Portal.
+
+This is a public document. Everything in this folder is meant to be served to
+anyone who visits the portal. Use the links on the home page to view or
+download each item.
+
+Nothing sensitive lives here — which is exactly why reading a file from
+*outside* this folder is a finding.
