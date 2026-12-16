@@ -1,0 +1,21 @@
+# Local WPA2-Enterprise RADIUS test server for the "understanding" exercise.
+# Pinned image; runs only on your own machine. Nothing here touches a real network.
+#
+#   docker compose up          # start FreeRADIUS in debug mode (foreground)
+#   docker compose down        # stop and remove it
+#
+# The server speaks EAP (PEAP/EAP-TTLS/EAP-TLS) using the image's built-in
+# self-signed "snakeoil" certificates under /etc/raddb/certs. That self-signed
+# cert is exactly the point of this module: a correctly configured client refuses
+# it unless it is explicitly trusted; a weakly configured client accepts it.
+services:
+  radius:
+    image: freeradius/freeradius-server:3.2.3
+    container_name: pen210-radius
+    command: ["radiusd", "-X"]          # -X = full debug to stdout
+    ports:
+      - "1812:1812/udp"                 # authentication
+      - "1813:1813/udp"                 # accounting
+    volumes:
+      - ./clients.conf:/etc/raddb/clients.conf:ro
+      - ./authorize:/etc/raddb/mods-config/files/authorize:ro

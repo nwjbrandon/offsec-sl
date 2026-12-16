@@ -1,0 +1,9 @@
+# Lab user database (FreeRADIUS "files" module format).
+# One test identity whose password matches the lab capture, so the understanding
+# exercise and the cracking exercise tell the same story.
+#
+# Cleartext-Password is stored here ONLY because EAP-MSCHAPv2 needs the password
+# (or its NT hash) available to the server to compute the expected response. That
+# requirement is itself a talking point in content.md: MSCHAPv2 cannot use a
+# salted one-way password store.
+j.reyes   Cleartext-Password := "Autumn#2024"

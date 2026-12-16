@@ -1,0 +1,12 @@
+# ------------------------------------------------------------------
+# SIMULATED rogue-RADIUS credential log (hostapd-wpe / eaphammer style)
+# Produced OFFLINE by generate_enterprise_lab.py - no network was used.
+# This is what a rogue AP + rogue RADIUS records when a client with
+# WEAK server-certificate validation completes inner EAP-MSCHAPv2.
+# ------------------------------------------------------------------
+mschapv2: Fri Nov 15 09:21:13 2024
+    username:      j.reyes
+    challenge:     0f:c1:89:cc:55:5f:76:bf
+    response:      16:5d:8a:a3:35:84:b4:0a:5d:3c:89:6e:d3:8a:32:ec:c5:0a:11:bc:0f:9e:c0:99
+    jtr NETNTLM:   j.reyes:$NETNTLM$0fc189cc555f76bf$165d8aa33584b40a5d3c896ed38a32ecc50a11bc0f9ec099
+    hashcat NETNTLM: j.reyes::::165d8aa33584b40a5d3c896ed38a32ecc50a11bc0f9ec099:0fc189cc555f76bf
