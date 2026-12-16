@@ -1,0 +1,9 @@
+# Published checksums for report.txt (the integrity sample).
+# A checksum is a fingerprint of the bytes. If you recompute the hash of your
+# copy and it matches the published value, the file is intact. If it differs by
+# even one byte, the hashes will look completely different (the avalanche effect).
+#
+# format:  <algorithm>  <hex-digest>  <filename>
+
+SHA-256  87aeeef2de6fb670c23cd5c42ec689b3a5f17ca6aeae4424fb1f2716738f000d  report.txt
+MD5      484d22de0aed307b461181a6efb5726a                                  report.txt

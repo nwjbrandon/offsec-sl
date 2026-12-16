@@ -1,0 +1,4 @@
+SEC-100 Module 07 lab - integrity sample
+This file's bytes must not change. Compute its SHA-256 and MD5
+and compare against the published checksums in CHECKSUMS.txt.
+record-id: 4815-16-23-42

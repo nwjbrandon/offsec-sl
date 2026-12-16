@@ -1,0 +1,27 @@
+# SEC-100 Module 07 lab -- encoded blobs
+# Each line below is one piece of data that has been put through one or more
+# encoding/transformation schemes. Your job is to recognise the scheme(s) and
+# decode each blob back to a readable marker of the form SEC100{...}.
+# These are ENCODINGS, not encryption -- no key is required, only recognition.
+#
+# Lines beginning with # are comments. Decode the value after each label.
+
+# Exercise 2 -- a single, very common encoding.
+EX2: U0VDMTAwe2Jhc2U2NF90dXJuc19ieXRlc19pbnRvX3RleHR9
+
+# Exercise 3a -- looks like the one above but uses a different, larger alphabet
+# (letters A-Z and digits 2-7 only). Note the trailing padding.
+EX3A: KNCUGMJQGB5WEYLTMUZTEX3VONSXGX3UNBUXE5DZL52HO327ON4W2YTPNRZX2===
+
+# Exercise 3b -- only the characters 0-9 and a-f appear. Two characters = one byte.
+EX3B: 5345433130307b6865785f69735f626173655f7369787465656e7d
+
+# Exercise 4 -- two layers. Percent signs suggest one scheme; after you remove
+# that layer you will see named sequences like &amp; &lt; &gt; that belong to
+# another. Peel both.
+EX4: SEC100%7Bpercent_%26amp%3B_entities_%26lt%3Bdecoded%26gt%3B%7D
+
+# Exercise 6 -- the "onion": three layers stacked. From the outside in they are
+# Base64, then hex, then percent-encoding. Decode one layer at a time and watch
+# the shape of the data change at each step.
+EX6: NTM0NTQzMzEzMDMwMjUzNzQyNzA2NTY1NmM2NTY0NWY3NDY4NjU1Zjc3Njg2ZjZjNjU1ZjZmNmU2OTZmNmUyNTM3NDQ=

@@ -1,0 +1,10 @@
+{
+  "event": "auth",
+  "user": "svc-logparser",
+  "ts": "2026-12-16T09:14:22Z",
+  "meta": {
+    "note": "value below is base64 of the finding",
+    "payload": "U0VDMTAwe25lc3RlZF9maWVsZHNfY2FuX2hpZGVfZGF0YX0=",
+    "severity": "low"
+  }
+}

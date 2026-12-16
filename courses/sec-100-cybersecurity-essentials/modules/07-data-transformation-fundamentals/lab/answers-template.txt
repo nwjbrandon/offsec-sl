@@ -1,0 +1,15 @@
+# SEC-100 Module 07 -- answer sheet
+# Copy this file to answers.txt, then replace each FILL_ME with your result.
+# Run  python3 check.py  to verify. The checker never reveals answers.
+# Flags are case-sensitive and must include the exact SEC100{...} text.
+
+ex1_hex_of_2026 = FILL_ME
+ex1_xor_5_3 = FILL_ME
+ex2_flag = FILL_ME
+ex3_base32_flag = FILL_ME
+ex3_hex_flag = FILL_ME
+ex4_flag = FILL_ME
+ex5_flag = FILL_ME
+ex6_flag = FILL_ME
+ex7_sha256 = FILL_ME
+ex8_filetype = FILL_ME
