@@ -1,0 +1,25 @@
+# SEC-100 Module 19 - Understanding Web Attacks - local lab.
+#
+# Runs OWASP Juice Shop, a deliberately vulnerable web application built for
+# learning. The image tag is PINNED for reproducibility. Juice Shop keeps all
+# its data in an in-memory database, so a restart is a full reset - there is
+# nothing to clean up on your host.
+#
+#   docker compose up -d      # start (pulls the image on first run)
+#   docker compose down       # stop and remove (full reset)
+#
+# IMPORTANT: the app is bound to 127.0.0.1 ONLY. It is reachable only from your
+# own machine and is never exposed to your network or the internet. Do not
+# change the binding to 0.0.0.0. This is your own authorized target - nothing
+# here points at anyone else's systems.
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:v17.3.0
+    container_name: sec100-m19-juiceshop
+    # Apple Silicon / ARM note: v17.3.0 is multi-arch and runs natively on
+    # arm64. If your platform ever lacks a matching image, uncomment the next
+    # line to run the amd64 image under emulation:
+    # platform: linux/amd64
+    ports:
+      - "127.0.0.1:3000:3000"   # localhost only -- do NOT change to 0.0.0.0
+    restart: unless-stopped
