@@ -1,0 +1,7 @@
+Internal file-share notes
+=========================
+
+Reminder: this "public" share was meant to be internal-only, but it is
+readable by anyone with no password. Lock it down.
+
+FLAG4: SEC100{anonymous_smb_share_world_readable}

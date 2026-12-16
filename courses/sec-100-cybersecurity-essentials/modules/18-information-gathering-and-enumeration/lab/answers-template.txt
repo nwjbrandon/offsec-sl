@@ -1,0 +1,64 @@
+SEC-100 Module 18 - Information Gathering and Enumeration
+Working notes. Fill this in as you go; do not open ../answers/ until you are done.
+
+=====================================================================
+AUTHORISATION CHECK (do this first, every time)
+=====================================================================
+Targets in scope: the Docker network 172.28.0.0/24 only (target-web,
+target-svc, target-smb). I will NOT scan anything outside this lab network.
+Confirmed: [ ]
+
+=====================================================================
+EXERCISE 1 - Host discovery and port scanning
+=====================================================================
+Live hosts found (nmap -sn 172.28.0.0/24):
+  -
+Open ports per host (full scan):
+  target-web (172.28.0.10):
+  target-svc (172.28.0.20):
+  target-smb (172.28.0.30):
+Which scan type did you use (-sS / -sT) and why?
+
+=====================================================================
+EXERCISE 2 - Service and version detection
+=====================================================================
+target-web  port 80   service/version:
+target-svc  port 2121 service/version:
+target-smb  ports     service/version:
+
+=====================================================================
+EXERCISE 3 - Banner grabbing
+=====================================================================
+Command used:
+Banner read:
+FLAG3:
+
+=====================================================================
+EXERCISE 4 - HTTP enumeration (headers, robots.txt, whatweb)
+=====================================================================
+Server header:
+robots.txt Disallow entries:
+  -
+Which disallowed path existed, and which 404'd?
+FLAG2:
+
+=====================================================================
+EXERCISE 5 - Directory brute-forcing
+=====================================================================
+gobuster command:
+Hidden directory found:
+FLAG1:
+
+=====================================================================
+EXERCISE 6 - SMB enumeration
+=====================================================================
+Shares listed:
+  -
+SMB server string / version:
+FLAG4:
+
+=====================================================================
+EXERCISE 7 - Capstone: target map + verify
+=====================================================================
+See target-map.md (copy of targets-template.md) for the full map.
+check.py completion marker:

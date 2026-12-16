@@ -1,0 +1,9 @@
+Old server configuration backup (should not be on the web server!)
+==================================================================
+
+This directory is not linked from any page and is not mentioned in robots.txt.
+It was found only by brute-forcing directory names against a wordlist, with
+directory listing enabled so the files inside were visible. "Not linked" is not
+a security control.
+
+FLAG1: SEC100{directory_listing_plus_brute_force}

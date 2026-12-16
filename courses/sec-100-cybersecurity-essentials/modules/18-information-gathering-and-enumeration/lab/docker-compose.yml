@@ -1,0 +1,89 @@
+# SEC-100 Module 18 - Information Gathering and Enumeration lab.
+#
+# This brings up a small, SELF-CONTAINED attack surface on a private Docker
+# bridge network (labnet, 172.28.0.0/24) plus an "attacker" box that carries
+# all the recon tools (nmap, curl, whatweb, gobuster, smbclient, dig, nc).
+#
+# Nothing is published to your host or your LAN: there are deliberately NO
+# `ports:` mappings. The ONLY way in is the attacker container, and it can
+# only reach the three lab targets. You therefore cannot accidentally scan
+# anything outside this network. That is the point.
+#
+#   docker compose build          # build the attacker + smb images (first run)
+#   docker compose up -d          # start web / svc / smb targets
+#   docker compose ps             # all three targets should be "Up"
+#   docker compose exec attacker bash   # get a shell with the tools
+#   docker compose down           # stop and remove everything (no state kept)
+#
+# AUTHORISED TARGETS ONLY. Inside the attacker box, scan 172.28.0.0/24 and the
+# names target-web / target-svc / target-smb. Never point these tools at any
+# host outside this lab network.
+
+services:
+
+  # --- Target 1: an HTTP server with version banner, robots.txt, directory
+  #     listing enabled, a disclosed path, and a brute-forceable hidden dir. ---
+  target-web:
+    image: nginx:1.27.3-alpine          # pinned => reproducible; version is leaked on purpose
+    container_name: sec100-m18-web
+    hostname: target-web
+    volumes:
+      - ./web/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web/html:/usr/share/nginx/html:ro
+    networks:
+      labnet:
+        ipv4_address: 172.28.0.10
+    restart: unless-stopped
+
+  # --- Target 2: a plain-TCP service that announces a product + version banner
+  #     on connect (stands in for an FTP/SMTP-style banner). ---
+  target-svc:
+    image: python:3.12.7-slim           # pinned; runs a tiny stdlib-only banner server
+    container_name: sec100-m18-svc
+    hostname: target-svc
+    command: ["python3", "-I", "/svc/banner_server.py"]
+    volumes:
+      - ./svc:/svc:ro
+    networks:
+      labnet:
+        ipv4_address: 172.28.0.20
+    restart: unless-stopped
+
+  # --- Target 3: an SMB server exposing a world-readable anonymous share. ---
+  target-smb:
+    build: ./smb                        # built from pinned debian:12.8-slim + Samba
+    image: sec100-m18-smb:1
+    container_name: sec100-m18-smb
+    hostname: target-smb
+    networks:
+      labnet:
+        ipv4_address: 172.28.0.30
+    restart: unless-stopped
+
+  # --- The attacker box: all recon tooling, attached to the same network. ---
+  attacker:
+    build: ./attacker                   # built from pinned debian:12.8-slim + tools
+    image: sec100-m18-attacker:1
+    container_name: sec100-m18-attacker
+    hostname: attacker
+    cap_add:
+      - NET_RAW                         # lets nmap run SYN/ping scans (-sS / -sn)
+      - NET_ADMIN
+    working_dir: /work
+    volumes:
+      - ./:/work:ro                     # wordlist, templates, check.py (read-only)
+    command: ["sleep", "infinity"]      # stays up so you can `exec` into it
+    networks:
+      labnet:
+        ipv4_address: 172.28.0.40
+    depends_on:
+      - target-web
+      - target-svc
+      - target-smb
+
+networks:
+  labnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

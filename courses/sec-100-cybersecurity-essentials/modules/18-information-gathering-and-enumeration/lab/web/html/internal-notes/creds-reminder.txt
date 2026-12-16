@@ -1,0 +1,11 @@
+Internal notes (do not publish)
+===============================
+
+This directory was listed in robots.txt as "Disallow", which does NOT hide it -
+it just told you exactly where to look. robots.txt is a map, not a lock.
+
+FLAG2: SEC100{robots_txt_is_a_map_not_a_lock}
+
+(Reminder to self: migrate the old config backups off the web root. They live in
+a directory that isn't linked from any page and isn't in robots.txt either -
+but that is not protection.)
