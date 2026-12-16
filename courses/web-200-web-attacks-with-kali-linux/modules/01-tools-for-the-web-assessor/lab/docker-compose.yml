@@ -1,0 +1,26 @@
+# WEB-200 Module 01 - Tools for the Web Assessor
+# Fully local lab. Two intentionally-vulnerable / instrumented targets on localhost.
+# Nothing here talks to a remote host. Start with: docker compose up -d
+name: web200-m01-tools
+
+services:
+  # Realistic app to practise intercept, HTTP history and "send to Repeater".
+  # OWASP Juice Shop, pinned. Serves plain HTTP on localhost:3000.
+  juice:
+    image: bkimminich/juice-shop:v17.1.1
+    container_name: m01-juice
+    ports:
+      - "127.0.0.1:3000:3000"      # bound to loopback only - never exposed off-host
+    restart: unless-stopped
+
+  # Deterministic graded target: content-discovery, parameter/header tampering, decoding.
+  # Plain nginx serving a static site we fully control, plus two instrumented endpoints.
+  discovery:
+    image: nginx:1.27-alpine
+    container_name: m01-discovery
+    ports:
+      - "127.0.0.1:8081:80"        # bound to loopback only
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
