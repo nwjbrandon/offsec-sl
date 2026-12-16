@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      SJD-100 Module 05 lab. Tiny, self-contained, learner-owned web app.
+      Pinned toolchain:
+        * Temurin (Eclipse Adoptium) JDK 21 LTS
+        * Apache Maven 3.9.x
+        * Spring Boot 3.3.4 (Spring Framework 6.1.x, Jakarta Servlet 6.0)
+      Everything is pinned so the build is reproducible. It is insecure by
+      design (see SessionController), not broken: it compiles and runs.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.4</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>cookie-security-app</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Web + the embedded Tomcat server. Brings in the Jakarta Servlet
+             Cookie API (jakarta.servlet.http.Cookie) and Spring's
+             ResponseCookie, both used in this lab. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- MockMvc + JUnit 5 + AssertJ. The success condition is a test here
+             that inspects the Set-Cookie header contents. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+            <!--
+              SpotBugs + FindSecBugs: the SAST (Static Application Security
+              Testing) linter used in the "Detection and mitigation" exercise.
+              FindSecBugs flags cookies set via the Servlet API without the
+              Secure flag (INSECURE_COOKIE, CWE-614) or the HttpOnly flag
+              (HTTPONLY_COOKIE, CWE-1004). It does NOT detect a missing
+              SameSite attribute (CWE-1275) -- that one is on you and review.
+              Run it with:  mvn spotbugs:check   (fails the build on findings)
+                       or:  mvn spotbugs:gui     (opens the findings viewer)
+            -->
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+                <version>4.8.5.0</version>
+                <configuration>
+                    <effort>Max</effort>
+                    <threshold>Low</threshold>
+                    <includeTests>false</includeTests>
+                    <plugins>
+                        <plugin>
+                            <groupId>com.h3xstream.findsecbugs</groupId>
+                            <artifactId>findsecbugs-plugin</artifactId>
+                            <version>1.13.0</version>
+                        </plugin>
+                    </plugins>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
