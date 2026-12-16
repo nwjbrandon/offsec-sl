@@ -1,0 +1,18 @@
+# WEB-200 Module 13 - "Assembling the Pieces" capstone target.
+#
+#   http://localhost:8080   Meridian Outfitters (fictional deliberately-
+#                           vulnerable company web app)
+#
+# Single self-contained container: Flask + SQLite, rebuilt fresh each start.
+# Binds to 127.0.0.1 ONLY. This app is intentionally insecure -- never expose
+# it beyond localhost.
+
+services:
+  target:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: web200-m13-capstone:1.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
