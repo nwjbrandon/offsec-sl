@@ -1,0 +1,45 @@
+# PEN-200 Module 18 — Attacking Active Directory Authentication
+# Local, legal, self-contained AD lab: one Samba Active Directory Domain Controller
+# plus one Kali-based attacker box, on a private bridge network. Point your tools
+# ONLY at the `dc` container (10.13.37.10). Never at anything else.
+#
+#   docker compose up -d --build        # first run builds + provisions (takes a few minutes)
+#   docker compose exec attacker bash   # your attack shell
+#   docker compose down -v              # full teardown (removes the domain database)
+
+services:
+  dc:
+    build: ./dc
+    container_name: pen200-m18-dc
+    hostname: dc
+    # AD DC needs to manage its own hostname/UTS; this keeps provisioning stable.
+    networks:
+      corpnet:
+        ipv4_address: 10.13.37.10
+    # NTP/Kerberos are time sensitive; the host clock is inherited by default.
+    restart: unless-stopped
+
+  attacker:
+    build: ./attacker
+    container_name: pen200-m18-attacker
+    hostname: kali
+    depends_on:
+      - dc
+    networks:
+      corpnet:
+        ipv4_address: 10.13.37.20
+    extra_hosts:
+      - "dc.corp.local:10.13.37.10"
+      - "corp.local:10.13.37.10"
+    volumes:
+      - ./:/lab:ro          # this directory, including wordlist.txt, is read-only at /lab
+    command: ["sleep", "infinity"]
+    restart: unless-stopped
+
+networks:
+  corpnet:
+    name: pen200-m18-corpnet
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.13.37.0/24
