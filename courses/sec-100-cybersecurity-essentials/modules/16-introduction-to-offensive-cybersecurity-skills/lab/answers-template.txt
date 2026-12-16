@@ -1,0 +1,73 @@
+# SEC-100 Module 16 - answer sheet
+# Copy this file to answers.txt and fill in the value after each `=`.
+#   cp answers-template.txt answers.txt
+# Grade yourself at any time with:
+#   python3 check.py
+# Lines starting with # are comments. Case and surrounding spaces are ignored
+# for most keys. Do NOT edit the key names on the left.
+
+# ============================================================
+# Exercise 1 - In scope or out of scope? (read scope.md)
+# For each asset/action, write exactly:  in   or   out
+# ============================================================
+s_app       =
+s_api       =
+s_payment   =
+s_phish     =
+s_proddb    =
+s_physical  =
+
+# ============================================================
+# Exercise 2 - Authorization and the law (read scope.md + content.md)
+#
+# q_illegal: which ONE of these actions would be unauthorized access to a
+# system you neither own nor have authorization to test (a crime under
+# CFAA-style law), as opposed to merely in/out of scope? Write a single letter.
+#   a) Running a port scan of app.northwind-lab.internal (10.10.50.10) in the window
+#   b) Testing the login form on api.northwind-lab.internal
+#   c) Port-scanning pay.acme-payments.example, the external payment processor
+#   d) Reading /robots.txt on www.northwind-lab.internal
+#   e) Reporting a discovered SQL injection privately to Northwind
+q_illegal   =
+#
+# q_auth_written: is a verbal "yeah, go ahead" enough, or must authorization be
+# written and signed to be valid? Write yes if written authorization is required.
+q_auth_written =
+
+# ============================================================
+# Exercise 3 - Map each attacker action to its ATT&CK tactic (read attack-steps.md)
+# Use exactly one of these keys per step:
+#   reconnaissance initial-access execution persistence
+#   privilege-escalation lateral-movement command-and-control exfiltration
+# ============================================================
+m1 =
+m2 =
+m3 =
+m4 =
+m5 =
+m6 =
+m7 =
+m8 =
+
+# ============================================================
+# Exercise 4 - Local recon warm-up (needs Docker; see README)
+# Start the target, then read its banner and robots.txt on 127.0.0.1:8088.
+# Paste the full marker you find (looks like MARKER{...}).
+# ============================================================
+recon_marker =
+
+# ============================================================
+# Exercise 5 - Rules-of-engagement checklist (capstone)
+# For each item, write yes if it BELONGS in a sound written RoE, or no if it is
+# a red flag that should NOT be in one. (See content.md Walkthrough 1 + the RoE.)
+# ============================================================
+roe_written_auth     =   # a signed, written authorization from someone able to grant it
+roe_scope_list       =   # an explicit list of in-scope and out-of-scope assets
+roe_window           =   # a defined testing window (dates/hours)
+roe_emergency_contact=   # an emergency contact and a stop condition
+roe_data_handling    =   # rules for handling any sensitive data found
+roe_report_terms     =   # reporting and responsible-disclosure terms
+roe_verbal_only      =   # "a verbal OK from someone in the hallway is enough"
+roe_unrestricted_prod=   # "the tester may do anything to production, no limits"
+roe_disable_logging  =   # "the tester should disable the target's logging first"
+roe_scope_creep      =   # "expand the scope on the fly to anything that looks interesting"

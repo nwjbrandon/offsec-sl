@@ -1,0 +1,22 @@
+# SEC-100 Module 16 - Exercise 4 local recon target.
+#
+# Runs a tiny Python HTTP server (lab/recon-target/server.py) that serves a
+# banner and a robots.txt with a planted marker. It is bound to 127.0.0.1 ONLY,
+# so it is reachable only from your own machine and never exposed on the network.
+#
+#   docker compose up -d      # start (pulls python:3.12-alpine on first run)
+#   docker compose down       # stop and remove
+#
+# There are no volumes with write access and no host mounts other than the
+# read-only script directory. Teardown returns your host to its original state.
+services:
+  recon-target:
+    image: python:3.12-alpine
+    container_name: sec100-m16-recon
+    command: ["python", "-I", "/srv/server.py"]
+    working_dir: /srv
+    volumes:
+      - ./recon-target:/srv:ro
+    ports:
+      - "127.0.0.1:8088:8088"   # localhost only -- do not change to 0.0.0.0
+    restart: unless-stopped
