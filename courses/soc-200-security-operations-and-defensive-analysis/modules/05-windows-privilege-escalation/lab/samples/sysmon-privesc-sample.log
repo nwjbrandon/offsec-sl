@@ -1,0 +1,122 @@
+# SOC-200 Module 05 - SYNTHETIC Sysmon sample log (for triage without a VM).
+# Original, fabricated data. Host WIN10-WRK07 and WIN2019-WEB01 do not exist. Times are UTC.
+# Format: one event per block, key: value. Fields match the Sysmon schema used in content.md.
+# This file contains BOTH benign noise AND representative escalation telemetry. Find the escalations.
+# ---------------------------------------------------------------------------------------------
+
+EventID: 1  (ProcessCreate)
+UtcTime: 2026-11-18 09:14:02.113
+Computer: WIN2019-WEB01
+Image: C:\Windows\System32\inetsrv\w3wp.exe
+ParentImage: C:\Windows\System32\svchost.exe
+User: IIS APPPOOL\DefaultAppPool
+IntegrityLevel: Medium
+CommandLine: c:\windows\system32\inetsrv\w3wp.exe -ap "DefaultAppPool" -v "v4.0"
+# benign: the app pool worker starting normally.
+
+EventID: 1  (ProcessCreate)
+UtcTime: 2026-11-18 09:41:55.902
+Computer: WIN2019-WEB01
+Image: C:\Windows\System32\cmd.exe
+ParentImage: C:\Windows\System32\inetsrv\w3wp.exe
+User: IIS APPPOOL\DefaultAppPool
+IntegrityLevel: Medium
+CommandLine: cmd.exe /c whoami /priv
+# NOTE: a web worker spawning cmd is already abnormal (web-shell shape). whoami /priv enumerates privileges.
+
+EventID: 17  (PipeCreated)
+UtcTime: 2026-11-18 09:42:30.455
+Computer: WIN2019-WEB01
+PipeName: \RpcProxy\ab71f3
+Image: C:\Users\Public\svc-helper.exe
+User: IIS APPPOOL\DefaultAppPool
+# a low-priv service-account process creates an unusual named pipe.
+
+EventID: 18  (PipeConnected)
+UtcTime: 2026-11-18 09:42:30.788
+Computer: WIN2019-WEB01
+PipeName: \RpcProxy\ab71f3
+Image: C:\Windows\System32\services.exe
+User: NT AUTHORITY\SYSTEM
+# a SYSTEM service connects to that pipe - the coercion step of potato-style impersonation.
+
+EventID: 1  (ProcessCreate)
+UtcTime: 2026-11-18 09:42:31.204
+Computer: WIN2019-WEB01
+Image: C:\Windows\System32\cmd.exe
+ParentImage: C:\Users\Public\svc-helper.exe
+User: NT AUTHORITY\SYSTEM
+IntegrityLevel: System
+CommandLine: cmd.exe /c whoami
+# THE PAYOFF: a Medium service-account parent yields a SYSTEM/System-integrity child. Account+IL jump.
+
+EventID: 10  (ProcessAccess)
+UtcTime: 2026-11-18 09:43:10.661
+Computer: WIN2019-WEB01
+SourceImage: C:\Users\Public\svc-helper.exe
+TargetImage: C:\Windows\System32\lsass.exe
+GrantedAccess: 0x1410
+CallTrace: C:\WINDOWS\SYSTEM32\ntdll.dll+9d2b4|UNKNOWN(000001F2...)
+# high-mask LSASS access from an unknown, unsigned opener in \Users\Public. Credential-theft shape.
+
+EventID: 10  (ProcessAccess)
+UtcTime: 2026-11-18 10:02:44.009
+Computer: WIN10-WRK07
+SourceImage: C:\Program Files\Windows Defender\MsMpEng.exe
+TargetImage: C:\Windows\System32\lsass.exe
+GrantedAccess: 0x1000
+CallTrace: C:\WINDOWS\SYSTEM32\ntdll.dll+9d2b4|C:\Program Files\Windows Defender\...
+# benign: Defender touches LSASS constantly with a low mask. Baseline this out.
+
+EventID: 13  (RegistryValueSet)
+UtcTime: 2026-11-18 11:20:07.512
+Computer: WIN10-WRK07
+Image: C:\Users\jdoe\AppData\Local\Temp\update.exe
+TargetObject: HKU\S-1-5-21-...-1007\Software\Classes\ms-settings\shell\open\command\(Default)
+Details: cmd.exe /c C:\Users\jdoe\AppData\Local\Temp\run.ps1
+User: WIN10-WRK07\jdoe
+# UAC-bypass PLANT: write to the ms-settings hijack key by a temp binary.
+
+EventID: 13  (RegistryValueSet)
+UtcTime: 2026-11-18 11:20:07.544
+Computer: WIN10-WRK07
+Image: C:\Users\jdoe\AppData\Local\Temp\update.exe
+TargetObject: HKU\S-1-5-21-...-1007\Software\Classes\ms-settings\shell\open\command\DelegateExecute
+Details: (empty)
+User: WIN10-WRK07\jdoe
+# the paired DelegateExecute clear that makes the fodhelper variant fire.
+
+EventID: 1  (ProcessCreate)
+UtcTime: 2026-11-18 11:20:09.880
+Computer: WIN10-WRK07
+Image: C:\Windows\System32\cmd.exe
+ParentImage: C:\Windows\System32\fodhelper.exe
+User: WIN10-WRK07\jdoe
+IntegrityLevel: High
+CommandLine: cmd.exe /c C:\Users\jdoe\AppData\Local\Temp\run.ps1
+# THE PAYOFF: fodhelper (auto-elevate) spawns cmd at HIGH integrity, no consent.exe in lineage. UAC bypass.
+
+EventID: 1  (ProcessCreate)
+UtcTime: 2026-11-18 13:05:41.700
+Computer: WIN10-WRK07
+Image: C:\Windows\System32\cmd.exe
+ParentImage: C:\Windows\System32\consent.exe
+User: WIN10-WRK07\admin.helpdesk
+IntegrityLevel: High
+CommandLine: cmd.exe
+# benign CONTRAST: a real elevation - consent.exe IS in the lineage (the user clicked the UAC prompt).
+
+EventID: 6  (DriverLoad)
+UtcTime: 2026-11-18 14:48:12.330
+Computer: WIN2019-WEB01
+ImageLoaded: C:\Users\Public\RTCore64.sys
+Signed: true
+Signature: MICRO-STAR INTERNATIONAL
+# BYOVD shape: a known-vulnerable signed driver loaded from a user-writable path. [reasoned from samples]
+
+EventID: 11  (FileCreate)
+UtcTime: 2026-11-18 08:03:00.010
+Computer: WIN10-WRK07
+Image: C:\Windows\System32\svchost.exe
+TargetFilename: C:\Windows\System32\Tasks\Microsoft\Windows\UpdateOrchestrator\Reboot
+# benign: OS task file written by the scheduler.

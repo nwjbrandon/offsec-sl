@@ -1,0 +1,103 @@
+# SOC-200 Module 05 - SYNTHETIC Windows Security + System log sample (for triage without a VM).
+# Original, fabricated data. Correlates with sysmon-privesc-sample.log (same hosts/times, UTC).
+# Format: one event per block, key: value. Mix of benign and escalation events.
+# ---------------------------------------------------------------------------------------------
+
+Log: System
+EventID: 7045  (Service installed)
+TimeCreated: 2026-11-18 07:55:14
+Computer: WIN10-WRK07
+ServiceName: AdobeUpdateSvc
+ImagePath: C:\Program Files (x86)\Common Files\Adobe\svc\AdobeUpdate.exe
+ServiceType: user mode service
+StartType: auto
+# benign: quoted-equivalent single-token-safe vendor path, signed product, change window.
+
+Log: System
+EventID: 7045  (Service installed)
+TimeCreated: 2026-11-18 16:31:02
+Computer: WIN10-WRK07
+ServiceName: HelperSvc
+ImagePath: C:\Program Files\Helper Tools\run agent.exe
+ServiceType: user mode service
+StartType: auto
+AccountName: LocalSystem
+# NOTE: UNQUOTED path WITH SPACES running as LocalSystem. SCM would try C:\Program.exe first.
+
+Log: System
+EventID: 7040  (Service config changed)
+TimeCreated: 2026-11-18 16:40:55
+Computer: WIN2019-WEB01
+ServiceName: Spooler
+Change: start type auto -> demand
+# triage: a config change to a core service - confirm against a change ticket.
+
+Log: Security
+EventID: 4697  (Service installed)
+TimeCreated: 2026-11-18 14:48:05
+Computer: WIN2019-WEB01
+SubjectUserName: IIS APPPOOL\DefaultAppPool
+ServiceName: RTCore
+ServiceFileName: C:\Users\Public\RTCore64.sys
+ServiceType: kernel mode driver
+# kernel-driver service installed by a web app-pool account from \Users\Public - BYOVD precursor.
+
+Log: Security
+EventID: 4698  (Scheduled task created)
+TimeCreated: 2026-11-18 16:50:21
+Computer: WIN10-WRK07
+SubjectUserName: WIN10-WRK07\jdoe
+TaskName: \LabUpdater
+TaskContent (abridged XML):
+  <Principals><Principal><UserId>S-1-5-18</UserId><RunLevel>HighestAvailable</RunLevel></Principal></Principals>
+  <Actions><Exec><Command>powershell.exe</Command>
+    <Arguments>-nop -w hidden -enc SQBFAFgA...</Arguments></Exec></Actions>
+  <Triggers><LogonTrigger/></Triggers>
+# a non-admin creates a task that runs as SYSTEM (S-1-5-18), encoded PowerShell, logon trigger. Abuse.
+
+Log: Security
+EventID: 4698  (Scheduled task created)
+TimeCreated: 2026-11-18 03:00:11
+Computer: WIN10-WRK07
+SubjectUserName: NT AUTHORITY\SYSTEM
+TaskName: \Microsoft\Windows\Defrag\ScheduledDefrag
+TaskContent (abridged XML):
+  <Principals><Principal><UserId>S-1-5-18</UserId></Principal></Principals>
+  <Actions><Exec><Command>%windir%\system32\defrag.exe</Command><Arguments>-c -h -o</Arguments></Exec></Actions>
+# benign: OS maintenance task created by SYSTEM, signed OS binary.
+
+Log: Security
+EventID: 4672  (Special privileges assigned to new logon)
+TimeCreated: 2026-11-18 09:42:31
+Computer: WIN2019-WEB01
+SubjectUserName: WIN2019-WEB01$ / (impersonated SYSTEM)
+PrivilegeList: SeImpersonatePrivilege, SeAssignPrimaryTokenPrivilege, SeTcbPrivilege, SeDebugPrivilege
+# the SYSTEM logon that results from the potato impersonation - escalation-grade privileges.
+
+Log: Security
+EventID: 4672  (Special privileges assigned to new logon)
+TimeCreated: 2026-11-18 08:00:02
+Computer: WIN10-WRK07
+SubjectUserName: NT AUTHORITY\SYSTEM
+PrivilegeList: SeAssignPrimaryTokenPrivilege, SeTcbPrivilege, SeSecurityPrivilege, SeLoadDriverPrivilege, ...
+# benign: the normal SYSTEM boot logon. 4672 on its own is not an alert.
+
+Log: Security
+EventID: 4688  (Process created)
+TimeCreated: 2026-11-18 09:42:31
+Computer: WIN2019-WEB01
+SubjectUserName: IIS APPPOOL\DefaultAppPool
+NewProcessName: C:\Windows\System32\cmd.exe
+ParentProcessName: C:\Users\Public\svc-helper.exe
+TokenElevationType: %%1936 (full token / elevated)
+CommandLine: cmd.exe /c whoami
+# correlates with Sysmon EventID 1 at the same second - the SYSTEM payoff, now with 4688 token type.
+
+Log: Security
+EventID: 4624  (Logon)
+TimeCreated: 2026-11-18 13:05:40
+Computer: WIN10-WRK07
+TargetUserName: admin.helpdesk
+LogonType: 2 (interactive)
+ElevatedToken: Yes
+# benign: a human admin logs on and elevates - pairs with the consent.exe child in the Sysmon sample.

@@ -1,0 +1,61 @@
+<!--
+  sysmon-privesc.xml  -  SOC-200 Module 05 (Windows Privilege Escalation, detection).
+  A SMALL, readable Sysmon config tuned to the escalation artefacts taught in content.md.
+  Pinned to Sysmon schema 4.90 (ships with Sysmon v15.15). Install on a Windows VM YOU OWN:
+      sysmon64.exe -accepteula -i .\sysmon-privesc.xml
+  Update a running install:
+      sysmon64.exe -c .\sysmon-privesc.xml
+  This is a TEACHING config: deliberately narrow so the events are easy to read. It is NOT a
+  production baseline - for real deployments start from a maintained community config and tune.
+-->
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <EventFiltering>
+
+    <!-- Event 1: process creation. Keep all; the IntegrityLevel + Parent->Image chain is the
+         single most reusable escalation signal. (In a noisy lab you would exclude known-good.) -->
+    <RuleGroup name="proc-create" groupRelation="or">
+      <ProcessCreate onmatch="exclude">
+        <!-- exclude nothing by default so beginners see the full chain; add excludes to tune -->
+      </ProcessCreate>
+    </RuleGroup>
+
+    <!-- Event 6: driver loaded (BYOVD / vulnerable-driver escalation). Low volume, keep all. -->
+    <RuleGroup name="driver-load" groupRelation="or">
+      <DriverLoad onmatch="exclude"></DriverLoad>
+    </RuleGroup>
+
+    <!-- Event 10: process access. The LSASS-access tell for token/credential abuse. -->
+    <RuleGroup name="lsass-access" groupRelation="or">
+      <ProcessAccess onmatch="include">
+        <TargetImage condition="image">lsass.exe</TargetImage>
+      </ProcessAccess>
+    </RuleGroup>
+
+    <!-- Event 11: file create. New binaries in service/task-writable paths, new Tasks files. -->
+    <RuleGroup name="file-create" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="contains">\System32\Tasks\</TargetFilename>
+        <TargetFilename condition="end with">.exe</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+    <!-- Events 12/13/14: registry. Scope to the UAC-hijack keys so the plant stands out. -->
+    <RuleGroup name="uac-hijack-registry" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="contains">\ms-settings\shell\open\command</TargetObject>
+        <TargetObject condition="contains">\mscfile\shell\open\command</TargetObject>
+        <TargetObject condition="contains">\Folder\shell\open\command</TargetObject>
+        <TargetObject condition="end with">\DelegateExecute</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+
+    <!-- Events 17/18: named pipes. The potato-style impersonation tell; correlate with Event 1. -->
+    <RuleGroup name="named-pipe" groupRelation="or">
+      <PipeEvent onmatch="exclude">
+        <!-- keep all pipe events in the lab; in production exclude the chatty known-good pipes -->
+      </PipeEvent>
+    </RuleGroup>
+
+  </EventFiltering>
+</Sysmon>
