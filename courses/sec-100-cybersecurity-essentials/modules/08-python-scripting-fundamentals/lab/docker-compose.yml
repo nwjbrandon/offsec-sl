@@ -1,0 +1,25 @@
+# Pinned, reproducible Python environment for SEC-100 Module 08.
+#
+# This gives everyone the SAME Python version regardless of what is installed
+# on the host. The container has NO network access and only sees the lab files
+# you mount, so everything stays local and offline.
+#
+#   docker compose run --rm lab          # drop into a shell in /lab
+#   # inside the container:  python3 count_lines.py   etc.
+#   docker compose down                  # tidy up (nothing persists)
+#
+# You can also just use a local virtual environment instead -- see README.md.
+services:
+  lab:
+    image: python:3.12.8-slim-bookworm      # pinned tag => reproducible
+    container_name: sec100-m08-lab
+    working_dir: /lab
+    # Mount this lab directory read-only as /lab so your scripts and data are
+    # visible inside the container. Write your scripts on the host; run them here.
+    volumes:
+      - ./:/lab:ro
+    # No network: the lab makes no external calls. This enforces that.
+    network_mode: none
+    # Keep the container alive so you can `docker compose exec` into it, or use
+    # `docker compose run --rm lab bash` for a one-shot shell.
+    command: ["sleep", "infinity"]

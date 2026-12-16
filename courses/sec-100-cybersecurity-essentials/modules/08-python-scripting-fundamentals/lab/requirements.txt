@@ -1,0 +1,22 @@
+# Dependency manifest for this lab.
+#
+# Every exercise here uses ONLY the Python standard library, so this file has no
+# real dependencies to install. It exists to teach the habit: a project declares
+# its third-party packages here, each PINNED to an exact version, so that anyone
+# (and any CI machine) rebuilds the identical environment.
+#
+# Example of what a real security tool's requirements might look like -- note the
+# "==" exact pins, never a bare package name:
+#
+#   requests==2.32.3
+#   dnspython==2.6.1
+#
+# Install into an isolated virtual environment, never system-wide:
+#
+#   python3 -m venv .venv
+#   . .venv/bin/activate          # Windows: .venv\Scripts\activate
+#   pip install -r requirements.txt
+#
+# For this lab there is nothing to install -- the line below is intentionally
+# the only "dependency": the standard library, which ships with Python itself.
+# (No pip install required.)

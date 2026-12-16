@@ -1,0 +1,69 @@
+{
+  "host": "web01",
+  "collected": "2026-12-10T09:00:00Z",
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-12-10T08:00:01Z",
+      "user": "root",
+      "process": "cron",
+      "pid": 940,
+      "cmdline": "/usr/sbin/cron -f",
+      "suspicious": false
+    },
+    {
+      "id": 2,
+      "ts": "2026-12-10T08:00:02Z",
+      "user": "root",
+      "process": "sshd",
+      "pid": 1002,
+      "cmdline": "/usr/sbin/sshd -D",
+      "suspicious": false
+    },
+    {
+      "id": 3,
+      "ts": "2026-12-10T08:19:55Z",
+      "user": "analyst",
+      "process": "bash",
+      "pid": 2310,
+      "cmdline": "ls -la /var/log",
+      "suspicious": false
+    },
+    {
+      "id": 4,
+      "ts": "2026-12-10T08:22:10Z",
+      "user": "backupsvc",
+      "process": "bash",
+      "pid": 2520,
+      "cmdline": "id",
+      "suspicious": false
+    },
+    {
+      "id": 5,
+      "ts": "2026-12-10T08:22:48Z",
+      "user": "backupsvc",
+      "process": "bash",
+      "pid": 2544,
+      "cmdline": "echo ZWNobyBTRUMxMDB7YjY0X3BheWxvYWRfZGVjb2RlZH0gfCBsb2dnZXIgLXQgdXBkYXRl | base64 -d | sh",
+      "suspicious": true
+    },
+    {
+      "id": 6,
+      "ts": "2026-12-10T08:23:30Z",
+      "user": "backupsvc",
+      "process": "curl",
+      "pid": 2560,
+      "cmdline": "curl -s http://127.0.0.1:8080/stage2 -o /tmp/.s2",
+      "suspicious": true
+    },
+    {
+      "id": 7,
+      "ts": "2026-12-10T08:40:12Z",
+      "user": "analyst",
+      "process": "bash",
+      "pid": 2701,
+      "cmdline": "cat /etc/passwd",
+      "suspicious": false
+    }
+  ]
+}
