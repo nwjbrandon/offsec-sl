@@ -1,0 +1,34 @@
+# XXE lab — a pinned, intentionally vulnerable XML-importing app plus a learner-controlled
+# out-of-band listener. Everything is published on 127.0.0.1 ONLY. These containers are
+# deliberately insecure: never expose them to any other interface or network.
+#
+#   app (target)   http://localhost:8080   parses XML with external entities ENABLED
+#   oob (yours)    http://localhost:8000   hosts your malicious DTD + logs every callback
+#
+# Inside the compose network the two containers reach each other by service name. Your payloads
+# run INSIDE the app container, so any SYSTEM URL they fetch must use the service name `oob`:
+#       http://oob:8000/evil.dtd        <-- what the app fetches
+#       http://localhost:8000/          <-- how YOU read the listener from the host
+#
+# Bring up:   docker compose up -d --build
+# Tear down:  docker compose down -v
+
+services:
+  app:
+    build: ./app
+    image: xxe-lab-app:local
+    container_name: xxe-app
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
+
+  oob:
+    image: python:3.12.8-slim-bookworm
+    container_name: xxe-oob
+    command: ["python3", "/srv/listener.py", "8000", "/srv/www"]
+    volumes:
+      - ./listener/listener.py:/srv/listener.py:ro
+      - ./listener/www:/srv/www          # writable: drop your DTDs here from the host
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
