@@ -1,0 +1,30 @@
+# Pinned, reproducible local AWS emulator for SEC-100 Module 22
+# (Offensive Cloud Fundamentals).
+#
+# LocalStack speaks the real AWS S3 API on your own machine, so you can practise
+# cloud ENUMERATION and the public-bucket attack with the ordinary AWS CLI
+# WITHOUT a real AWS account, credentials, or any charges. Nothing here reaches
+# real AWS, and the port is bound to loopback only.
+#
+#   docker compose up -d        # start LocalStack on http://localhost:4566
+#   docker compose ps           # check it is healthy
+#   bash seed.sh                # plant the vulnerable buckets/objects (see README)
+#   docker compose down         # stop and remove it (no state is persisted)
+#
+# Point the AWS CLI at it with:  aws --endpoint-url=http://localhost:4566 ...
+# Anonymous (attacker) reads use: aws --no-sign-request ...
+#
+# If you cannot run Docker, use the OFFLINE simulator instead: s3sim.py
+# (see README.md). The secrets-hunt, IAM-policy and IMDS/SSRF exercises are
+# pure standard-library Python and need no Docker at all.
+services:
+  localstack:
+    image: localstack/localstack:3.8.1      # pinned tag => reproducible
+    container_name: sec100-m22-localstack
+    ports:
+      - "127.0.0.1:4566:4566"               # loopback ONLY - not exposed to the LAN
+    environment:
+      - SERVICES=s3                          # only the service this lab needs
+      - DEBUG=0
+      - AWS_DEFAULT_REGION=us-east-1
+    # No volumes are mounted and no state is persisted: `down` wipes everything.

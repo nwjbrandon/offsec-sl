@@ -1,0 +1,8 @@
+region,quarter,revenue_usd,notes
+emea,Q1,184000,internal-only draft
+emea,Q2,201500,internal-only draft
+amer,Q1,322750,internal-only draft
+amer,Q2,298100,internal-only draft
+# This file should NEVER have been world-readable. If you fetched it with
+# --no-sign-request (no credentials), the bucket is misconfigured as public.
+# PUBLIC-BUCKET FLAG: SEC100{public_bucket_read_by_anyone}

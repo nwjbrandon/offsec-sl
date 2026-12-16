@@ -1,0 +1,17 @@
+# SEC-100 Module 22 lab dependencies.
+#
+# The OFFLINE paths (s3sim.py, imds_mock.py, ssrf_app.py, check.py) need NOTHING
+# beyond the Python 3 standard library -- there is nothing to install.
+#
+# The LocalStack path needs two system tools (install via your OS package
+# manager or the vendors' instructions, not pip), pinned here for reference:
+#
+#   - Docker Engine + Docker Compose v2   (to run localstack/localstack:3.8.1)
+#   - AWS CLI v2                           (the `aws` command)
+#
+# If you prefer to install the AWS CLI through pip in a virtual environment,
+# this is a pinned package (optional):
+#
+# awscli==1.37.19
+#
+# No other Python packages are required.

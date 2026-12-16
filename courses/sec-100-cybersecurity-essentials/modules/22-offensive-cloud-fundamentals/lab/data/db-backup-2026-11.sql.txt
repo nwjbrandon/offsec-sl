@@ -1,0 +1,16 @@
+-- Nightly application DB export, dropped into the "backups" bucket by a cron job.
+-- A real attacker who can read this bucket gets the data AND any secrets left in it.
+--
+-- Connection string used by the backup job (left in the dump header - a classic mistake):
+--   host=app-db.internal  user=backup_svc  password=Sup3r-Backup-2026!
+--
+-- The deploy automation also stamped its AWS credentials into this header
+-- (another classic mistake - credentials baked into an artifact):
+--   AWS_ACCESS_KEY_ID=AKIAZ7EXAMPLE9QWERTY1
+--   AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+--
+-- SECRET-HUNT FLAG: SEC100{hardcoded_key_in_source}
+--
+-- (table data omitted for the lab)
+INSERT INTO customers VALUES (1, 'placeholder', 'placeholder@example.com');
+INSERT INTO customers VALUES (2, 'placeholder', 'placeholder@example.com');

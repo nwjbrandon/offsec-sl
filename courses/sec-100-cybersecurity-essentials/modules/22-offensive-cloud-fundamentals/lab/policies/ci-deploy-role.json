@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DeployPipeline",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "logs:CreateLogGroup",
+        "logs:PutLogEvents",
+        "lambda:CreateFunction",
+        "lambda:InvokeFunction",
+        "iam:PassRole",
+        "iam:CreatePolicyVersion"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
