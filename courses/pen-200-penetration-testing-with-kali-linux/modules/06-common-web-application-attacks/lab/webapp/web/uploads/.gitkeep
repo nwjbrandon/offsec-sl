@@ -1,0 +1,2 @@
+# Keeps the writable uploads directory in git. The upload exercise drops a web
+# shell here at runtime; nothing is committed. Teardown/rebuild resets it.

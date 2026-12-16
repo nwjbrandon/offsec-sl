@@ -1,0 +1,62 @@
+# PEN-200 Module 06 - Common Web Application Attacks lab
+#
+# A LOCAL, LEGAL, self-contained web range. Three containers on ONE private
+# bridge network:
+#   - kali   : pinned Kali attacker for curl/nc/ffuf and for HOSTING the RFI
+#              payload (python3 -m http.server) from a box you control
+#   - webapp : a small custom PHP/Apache app built locally; carries ALL flags
+#              and exposes traversal / LFI / RFI / upload / command injection
+#   - dvwa   : Damn Vulnerable Web Application (pinned), a realistic second
+#              target for practising each class at selectable security levels
+#
+# PUBLISHING: the two web targets are published to LOOPBACK ONLY (127.0.0.1),
+# so you can point a browser + intercepting proxy (Burp/ZAP) on YOUR OWN machine
+# at them. 127.0.0.1 is reachable only from this host - NOT from your LAN or the
+# internet. Do NOT change these to "0.0.0.0:" or a bare "PORT:PORT" mapping -
+# that would expose the deliberately vulnerable targets to your whole network.
+#
+# The webapp image builds FROM a DATE-PINNED Debian base (reproducible). DVWA is
+# pinned to a release tag; pin its digest for an exact run (see README.md
+# "Reproducibility / pinning"). Everything here is software you run against
+# yourself - never point these tools at a third-party site.
+services:
+  kali:
+    image: kalilinux/kali-rolling:latest
+    container_name: pen200-m06-kali
+    command: ["sleep", "infinity"]   # stay alive so you can `docker exec` in
+    init: true
+    tty: true
+    networks:
+      - web
+
+  webapp:
+    build:
+      context: ./webapp
+    image: pen200-m06-webapp:1.0
+    container_name: pen200-m06-webapp
+    hostname: support
+    init: true
+    ports:
+      - "127.0.0.1:8086:80"   # loopback only: browser+proxy reach http://127.0.0.1:8086
+    networks:
+      web:
+        aliases:
+          - support.acme.lab
+
+  dvwa:
+    # Damn Vulnerable Web Application - freely licensed (GPLv3), intentionally
+    # vulnerable. The reliably-published tag is "latest" (a rolling tag, like
+    # Kali's); pin its digest for an exact, reproducible run - see README.md
+    # "Reproducibility / pinning".
+    image: ghcr.io/digininja/dvwa:latest
+    container_name: pen200-m06-dvwa
+    init: true
+    ports:
+      - "127.0.0.1:8088:80"   # loopback only: browser+proxy reach http://127.0.0.1:8088
+    networks:
+      - web
+
+networks:
+  web:
+    name: pen200-m06-web
+    driver: bridge

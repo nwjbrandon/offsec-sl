@@ -1,0 +1,8 @@
+Acme Support Portal - Release notes (build 2.3.1)
+
+- Added avatar upload to the profile page.
+- Added the knowledge-base article viewer.
+- Added the connectivity check tool.
+
+These are legitimate files served by download.php. The download feature builds
+its path by joining /var/www/html/files/ with whatever you pass as ?file=.
