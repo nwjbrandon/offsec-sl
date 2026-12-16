@@ -1,0 +1,24 @@
+# PEN-300 Module 14 lab sshd config (used by every node).
+# Pubkey-only, VERBOSE logging so the auth log records the key FINGERPRINT and SOURCE used on each
+# hop - that is what the blue-team detection parses. Forwarding is left ON so the pivot techniques
+# (-J / -L / -R / -D / -A) work; the mitigation section is precisely about turning these OFF where a
+# host has no business being a relay.
+
+Port 22
+PermitRootLogin prohibit-password
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+
+# the detection handle: VERBOSE makes sshd log the authenticating key fingerprint
+LogLevel VERBOSE
+
+# left enabled so lateral-movement techniques are demonstrable (mitigations disable these):
+AllowTcpForwarding yes
+AllowAgentForwarding yes
+GatewayPorts no
+X11Forwarding no
+
+PrintMotd no
+AcceptEnv LANG LC_*
+Subsystem sftp /usr/lib/openssh/sftp-server

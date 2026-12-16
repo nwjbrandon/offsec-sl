@@ -1,0 +1,20 @@
+# Planted client config for the `deploy` account (lives at ~/.ssh/config on every node).
+# This IS the harvested network map: it names the hosts, the account, the key, and - crucially - that
+# db-internal is reached via the web-dmz jump host. Harvesting this file is most of Exercise 1.
+
+Host *
+    StrictHostKeyChecking accept-new
+    UserKnownHostsFile ~/.ssh/known_hosts
+    IdentitiesOnly yes
+
+Host web-dmz
+    HostName 172.28.0.20
+    User deploy
+    IdentityFile ~/.ssh/id_ed25519
+
+# the objective - only reachable THROUGH web-dmz (ProxyJump makes `ssh db-internal` just work)
+Host db-internal
+    HostName 172.29.0.30
+    User deploy
+    IdentityFile ~/.ssh/id_ed25519
+    ProxyJump web-dmz
