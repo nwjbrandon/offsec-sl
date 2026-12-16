@@ -1,0 +1,9 @@
+# Host-side dependency for client.py and (optionally) running server.py without
+# Docker. Pinned for reproducibility.
+#
+#   python3 -m venv .venv && . .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# The pcap analysis (Exercise) and check.py need NOTHING beyond the Python 3
+# standard library -- pcap_read.py and check.py are stdlib-only.
+pymodbus==3.6.9

@@ -1,0 +1,26 @@
+# Pinned, reproducible local Modbus/TCP PLC simulator for SEC-100 Module 32
+# (Industrial Control Systems and OT).
+#
+# This runs a BENIGN, in-memory Modbus server that pretends to be a tiny PLC.
+# It performs no real-world action. It is published to 127.0.0.1 ONLY, so it is
+# never reachable from your LAN, let alone the internet.
+#
+#   docker compose up -d --build     # build + start the simulator
+#   docker compose logs -f modbus-sim  # watch the PLC "scan" / alarm lines
+#   docker compose down              # stop and remove it (no state persists)
+#
+# Talk to it from the host with client.py (needs pymodbus, see requirements.txt)
+# or from inside the container:
+#   docker compose exec modbus-sim python /app/client.py read-holding 0 10
+#
+# !!! LAB ONLY. Point Modbus tools at 127.0.0.1:5020 and NOTHING ELSE. Never at
+# a real ICS/OT device, a plant network, or any address you do not own. !!!
+services:
+  modbus-sim:
+    build: .
+    image: sec100-m32-modbus:3.6.9
+    container_name: sec100-m32-modbus
+    ports:
+      - "127.0.0.1:5020:5020"   # loopback ONLY - not exposed to the LAN
+    restart: "no"
+    # No volumes, no persisted state: `down` wipes everything.
