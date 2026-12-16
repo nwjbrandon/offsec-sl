@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AssignedAccess-MultiApp.xml - a MINIMAL multi-app kiosk profile for the PEN-300 M11 lab.
+
+  Purpose: give the KioskUser a restricted Start menu with ONE allowed app (Edge) and nothing else,
+  so you can audit which breakout classes survive even a "proper" Assigned Access config.
+
+  Apply (admin, Pro/Enterprise/Education - NOT Home) via the AssignedAccess CSP, e.g.:
+    $xml = Get-Content .\AssignedAccess-MultiApp.xml -Raw
+    $ns  = 'root\cimv2\mdm\dmmap'
+    $obj = Get-CimInstance -Namespace $ns -ClassName MDM_AssignedAccess
+    $obj.Configuration = [System.Net.WebUtility]::HtmlEncode($xml)
+    Set-CimInstance -CimInstance $obj
+
+  Schema reference (pinned):
+    https://learn.microsoft.com/windows/configuration/lock-down-windows-10-to-specific-apps
+  AssignedAccess CSP:
+    https://learn.microsoft.com/windows/client-management/mdm/assignedaccess-csp
+
+  NOTE: multi-app kiosk is deprecated on Windows 11 24H2+; on those builds prefer a single-app
+  kiosk (Set-AssignedAccessKiosk.ps1) or the configuration-service kiosk. Honest limitation.
+-->
+<AssignedAccessConfiguration
+    xmlns="http://schemas.microsoft.com/AssignedAccess/2017/config"
+    xmlns:rs5="http://schemas.microsoft.com/AssignedAccess/201810/config">
+  <Profiles>
+    <Profile Id="{AF39CFB2-1A3C-4E25-8D2A-0000PEN300M11}">
+      <AllAppsList>
+        <AllowedApps>
+          <!-- The only allowed desktop app. Everything else is denied by the generated AppLocker rules. -->
+          <App DesktopAppPath="%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe"
+               rs5:AutoLaunch="true"
+               rs5:AutoLaunchArguments="--kiosk https://example.com --edge-kiosk-type=public-browsing" />
+        </AllowedApps>
+      </AllAppsList>
+      <StartLayout>
+        <![CDATA[
+        <LayoutModificationTemplate xmlns:defaultlayout="http://schemas.microsoft.com/Start/2014/FullDefaultLayout" xmlns:start="http://schemas.microsoft.com/Start/2014/StartLayout" Version="1" xmlns="http://schemas.microsoft.com/Start/2014/LayoutModification">
+          <LayoutOptions StartTileGroupCellWidth="6" />
+          <DefaultLayoutOverride>
+            <StartLayoutCollection>
+              <defaultlayout:StartLayout GroupCellWidth="6">
+                <start:Group Name="Kiosk">
+                  <start:DesktopApplicationTile Size="4x4" Row="0" Column="0"
+                    DesktopApplicationLinkPath="%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe" />
+                </start:Group>
+              </defaultlayout:StartLayout>
+            </StartLayoutCollection>
+          </DefaultLayoutOverride>
+        </LayoutModificationTemplate>
+        ]]>
+      </StartLayout>
+      <Taskbar ShowTaskbar="false" />
+    </Profile>
+  </Profiles>
+  <Configs>
+    <Config>
+      <Account>KioskUser</Account>
+      <DefaultProfile Id="{AF39CFB2-1A3C-4E25-8D2A-0000PEN300M11}" />
+    </Config>
+  </Configs>
+</AssignedAccessConfiguration>

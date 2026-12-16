@@ -1,0 +1,42 @@
+Windows Registry Editor Version 5.00
+
+; kiosk-hardening.reg - the per-user policy lockdown that closes breakout Classes 1 and 3 (partly).
+; This is the declarative equivalent of Harden-Kiosk.ps1. Import it WHILE LOGGED IN AS KioskUser
+; (HKCU here resolves to that account), or load the KioskUser hive and adjust the root.
+; Works on all editions including Home. Does NOT cover Classes 2/4/5 - those need AppLocker,
+; the Keyboard Filter, accessibility hardening and BitLocker (see lab/README.md).
+;
+; 67108863 (0x03FFFFFF) = all 26 drive letters A-Z. DisableCMD=2 blocks cmd.exe AND script execution.
+
+; ---- Class 1: common-dialog / file-browser ----
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\Comdlg32]
+"NoPlacesBar"=dword:00000001
+"NoBackButton"=dword:00000001
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer]
+"NoViewContextMenu"=dword:00000001
+"NoFileMenu"=dword:00000001
+"NoDrives"=dword:03ffffff
+"NoViewOnDrive"=dword:03ffffff
+"NoNetConnectDisconnect"=dword:00000001
+"NoRun"=dword:00000001
+"NoControlPanel"=dword:00000001
+"NoWinKeys"=dword:00000001
+
+[HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\System]
+"DisableCMD"=dword:00000002
+
+; ---- Class 3: shell hotkeys / task manager ----
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\System]
+"DisableTaskMgr"=dword:00000001
+"DisableRegistryTools"=dword:00000001
+
+; ---- Class 4: accessibility hotkeys off for this user ----
+[HKEY_CURRENT_USER\Control Panel\Accessibility\StickyKeys]
+"Flags"="506"
+
+[HKEY_CURRENT_USER\Control Panel\Accessibility\ToggleKeys]
+"Flags"="58"
+
+[HKEY_CURRENT_USER\Control Panel\Accessibility\Keyboard Response]
+"Flags"="122"
