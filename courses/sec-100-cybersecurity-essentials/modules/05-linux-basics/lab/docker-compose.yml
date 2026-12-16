@@ -1,0 +1,21 @@
+# SEC-100 Module 05 -- Linux Basics sandbox
+#
+# A single Debian 12 container the learner drives by hand. It does NOT publish
+# any ports and does not touch the network -- everything happens inside the
+# container. Build once, then attach as the unprivileged 'analyst' user:
+#
+#   docker compose up -d --build
+#   docker compose exec --user analyst sandbox bash
+#
+# Tear down with:  docker compose down
+services:
+  sandbox:
+    build: ./sandbox
+    image: sec100-m05-linux-sandbox:latest
+    container_name: m05-sandbox
+    hostname: sandbox
+    # No ports, no host mounts: fully self-contained and localhost-only.
+    restart: "no"
+    # Small footprint; tweak if your host is constrained.
+    mem_limit: 512m
+    pids_limit: 256
