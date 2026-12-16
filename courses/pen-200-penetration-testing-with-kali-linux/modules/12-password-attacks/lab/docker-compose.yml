@@ -1,0 +1,70 @@
+# PEN-200 Module 12 - Password Attacks lab
+#
+# A fully LOCAL, LEGAL, OFFLINE range for practising password attacks against
+# services and hashes you OWN. Three containers on ONE private bridge network:
+#
+#   - kali       : pinned Kali attacker. Mounts ./hashes and ./wordlists
+#                  read-only. You run hashcat / john / hydra from here. The
+#                  synthetic hash files and small wordlist are provided; every
+#                  password in them is fabricated for this lab.
+#   - sshtarget  : a local OpenSSH server (built from a pinned Debian image)
+#                  with ONE synthetic user `operator` whose weak password lives
+#                  in the lab wordlist. This is the ONLINE brute-force target.
+#   - webauth    : nginx serving an HTTP Basic-auth protected page (user
+#                  `admin`). The second ONLINE brute-force target.
+#
+# Everything here is software you run against YOURSELF. Never point hydra,
+# hashcat, john or any other tool at a third-party host, a public IP, a cloud
+# login, or any system you do not own. Online brute force is illegal and noisy
+# against anyone else's service - that is the whole reason the targets are local.
+#
+# PUBLISHING: both targets are bound to LOOPBACK ONLY (127.0.0.1). Do NOT change
+# these to "0.0.0.0:" or a bare "PORT:PORT" form. From the kali container the
+# targets are reachable by alias (sshtarget.lab:22, webauth.lab:80) with no
+# published port needed.
+services:
+  kali:
+    image: kalilinux/kali-rolling:latest
+    container_name: pen200-m12-kali
+    command: ["sleep", "infinity"]   # stay alive so you can `docker exec` in
+    init: true
+    tty: true
+    volumes:
+      - ./hashes:/opt/hashes:ro
+      - ./wordlists:/opt/wordlists:ro
+    networks:
+      - passwords
+
+  sshtarget:
+    build: ./targets/ssh
+    image: pen200-m12-sshtarget:local
+    container_name: pen200-m12-sshtarget
+    hostname: sshtarget
+    init: true
+    ports:
+      - "127.0.0.1:2222:22"   # loopback only: ssh operator@127.0.0.1 -p 2222
+    networks:
+      passwords:
+        aliases:
+          - sshtarget.lab
+
+  webauth:
+    image: nginx:1.27.3-alpine
+    container_name: pen200-m12-webauth
+    hostname: webauth
+    init: true
+    volumes:
+      - ./targets/webauth/html:/usr/share/nginx/html:ro
+      - ./targets/webauth/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./targets/webauth/htpasswd:/etc/nginx/htpasswd:ro
+    ports:
+      - "127.0.0.1:8088:80"   # loopback only: http://127.0.0.1:8088
+    networks:
+      passwords:
+        aliases:
+          - webauth.lab
+
+networks:
+  passwords:
+    name: pen200-m12-passwords
+    driver: bridge

@@ -1,0 +1,9 @@
+# Synthetic /etc/shadow extract - generated for this lab, not from any real host.
+# Three accounts. Two use weak passwords that live in wordlist.txt; one (svc) uses a
+# long random password that is NOT in any provided list - it is a deliberate dead end.
+#   dev    -> sha512crypt  ($6$)   crack with: hashcat -m 1800  /  john --format=sha512crypt
+#   legacy -> md5crypt     ($1$)   crack with: hashcat -m 500   /  john --format=md5crypt
+#   svc    -> sha512crypt  ($6$)   not crackable from the provided wordlist (by design)
+dev:$6$Kx8Zq2Lm$wH2A13JQtWUdkbgF5Jq6WH3HH9Rb3XQlZo.sod09DuNMgOPX88doWljX.wLmC2KqHTPjm8uo1yylwYlLNRraW1:19850:0:99999:7:::
+legacy:$1$9fXeQ2aL$aCVUkAegKqZI0cpqE.6BK.:19850:0:99999:7:::
+svc:$6$aB3dEf9h$.TzuNhYHJ17E6LdZFQ8xttHs74n3CRfWiQ6KeMvXuATVi2hIuQHOrB9N4A46B01CXPQ0/NFTmpKNbBiUDe10V0:19850:0:99999:7:::

@@ -1,0 +1,8 @@
+root
+admin
+operator
+user
+test
+svc
+dev
+guest

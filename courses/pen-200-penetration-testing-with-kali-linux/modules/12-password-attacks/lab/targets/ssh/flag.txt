@@ -1,0 +1,2 @@
+FLAG{ssh_online_brute_ok}
+Nice - you recovered operator's password and logged in over SSH.

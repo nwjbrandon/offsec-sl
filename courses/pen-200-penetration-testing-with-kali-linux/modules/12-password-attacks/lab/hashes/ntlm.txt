@@ -1,0 +1,7 @@
+# Synthetic NTLM hashes (pwdump format) - generated for this lab, not from any real system.
+# Format:  username:RID:LMhash:NThash:::
+# The LM half is the "empty" placeholder (aad3b4...) as on any modern Windows host.
+# Crack the NT (4th field) with: hashcat -m 1000.  All passwords are synthetic.
+alice:1001:aad3b435b51404eeaad3b435b51404ee:cf3a5525ee9414229e66279623ed5c58:::
+bob:1002:aad3b435b51404eeaad3b435b51404ee:5835048ce94ad0564e29a924a03510ef:::
+carol:1003:aad3b435b51404eeaad3b435b51404ee:96d3e89d052ee81604174875eb9de565:::
