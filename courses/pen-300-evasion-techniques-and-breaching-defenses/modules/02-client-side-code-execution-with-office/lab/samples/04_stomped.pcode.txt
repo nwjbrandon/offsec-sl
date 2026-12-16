@@ -1,0 +1,10 @@
+# Simulated p-code decompilation of 04_stomped.vba (what pcode2code / olevba --decode
+# would recover from the _VBA_PROJECT stream when the source has been stomped).
+#
+# This is the code that ACTUALLY executes, even though the .vba source looks empty.
+
+Sub Document_Open
+    Dim sh
+    Set sh = CreateObject("WScript.Shell")
+    sh.Run "calc.exe", 0, False
+End Sub

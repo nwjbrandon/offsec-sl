@@ -1,0 +1,23 @@
+{
+  "_note": "Copy this file to submission.json and fill in your answers. Then run: python3 detect.py grade",
+
+  "_ex2": "Classify each sample as 'benign' or 'malicious'. Use: python3 detect.py scan samples/<file>, plus your own reasoning about autoexec + execute/write/obfuscation.",
+  "classification": {
+    "01_hello.vba": "",
+    "02_calc.vba": "",
+    "03_obfuscated.vba": "",
+    "04_stomped.vba": ""
+  },
+
+  "_ex3": "Recover the hidden string that sample 03 builds at runtime (the Chr()/StrReverse marker). Paste the exact decoded text.",
+  "decoded_marker": "",
+
+  "_ex4": "Which sample hides a hostile payload behind blanked source (VBA stomping)? Give the filename, e.g. 0X_name.vba",
+  "stomped_sample": "",
+
+  "_ex4b": "Write your detections and point to them here (paths are relative to the lab/ directory). The YARA rule must match the malicious samples' container atoms; the Sigma rule must describe the Office-parent -> suspicious-child relationship.",
+  "detection": {
+    "yara_rule_file": "solution/office_macro.yar",
+    "sigma_rule_file": "solution/winword_child.yml"
+  }
+}
