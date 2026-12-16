@@ -1,0 +1,56 @@
+/*
+ * detect.yar.template - PEN-300 Module 04 detection exercise SKELETON.
+ *
+ * Fill in the TODO strings/conditions so the rule flags an injector binary that
+ * imports the classic injection quartet, but NOT a benign 64-bit binary (e.g. a
+ * copy of C:\Windows\System32\notepad.exe). The completed reference rule is in
+ * ../answers/detect.yar - try first.
+ *
+ * Run:  yara detect.yar.template inject.exe
+ *       yara detect.yar.template C:\Windows\System32\notepad.exe
+ *
+ * Idea: no single API import is damning (debuggers, profilers use them too).
+ * Require the COMBINATION that spells cross-process code execution, and/or pair
+ * it with an in-memory atom (the injected shellcode's PEB-walk / RWX request).
+ */
+
+import "pe"
+
+rule Module04_Injector_Indicators
+{
+    meta:
+        author = "pen300-student"
+        description = "Detect a cross-process injector by its API surface (lab)"
+
+    strings:
+        // TODO: name strings an injector imports. Hint - any of:
+        //   "VirtualAllocEx" "WriteProcessMemory" "CreateRemoteThread"
+        //   "QueueUserApc" "SetThreadContext" "NtUnmapViewOfSection"
+        $a1 = "VirtualAllocEx"     ascii
+        $a2 = "WriteProcessMemory" ascii
+        $a3 = /* TODO */ "CreateRemoteThread" ascii
+        // TODO: add APC / hollowing atoms
+        // $a4 = ...
+
+    condition:
+        // TODO: require the combination that means cross-process execution, e.g.
+        //   uint16(0) == 0x5A4D and 3 of ($a*)
+        // Optionally also test pe.imports("kernel32.dll","CreateRemoteThread").
+        uint16(0) == 0x5A4D and 2 of ($a*)
+}
+
+rule Module04_Shellcode_InMemory
+{
+    meta:
+        description = "PEB-walk / RWX indicators in an injected payload (lab)"
+
+    strings:
+        // TODO: x64 PEB access via gs:[0x60]  =  65 48 8B 04 25 60 00 00 00
+        $peb = { /* TODO bytes */ }
+        // TODO: ROR-13 hash step (if your msgbox stub hashes):
+        //   AC C1 C? 0D 01 ??   (lodsb ; ror r,0x0d ; add ...)
+        $ror13 = { /* TODO bytes */ }
+
+    condition:
+        any of them
+}

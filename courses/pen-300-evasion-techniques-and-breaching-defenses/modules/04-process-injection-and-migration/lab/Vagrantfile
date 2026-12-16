@@ -1,0 +1,82 @@
+# Vagrantfile - reproducible Windows VM for the PEN-300 "Process Injection and
+# Migration" lab (Module 04).
+#
+# It installs the free tooling the lab needs: VS 2022 Build Tools (Desktop C++,
+# for the 64-bit cl.exe that builds the injector/victim/DLL), nasm (benign
+# MessageBox shellcode), Python 3 (extract.py), YARA (static detection), Sysmon
+# (runtime telemetry), and the free Sysinternals Process Explorer / Process
+# Hacker for memory inspection.
+#
+# No malware, no C2, and no attacker framework is installed in the guest. The
+# only payloads are the benign ones YOU build here (benign.dll, msgbox.bin) and
+# the only targets are victim.exe processes YOU start. Everything stays in the
+# VM; no ports are forwarded.
+#
+# HONEST REPRODUCIBILITY NOTE
+# ---------------------------
+# The box below is a Microsoft *evaluation* image republished on Vagrant Cloud.
+# Evaluation Windows expires (~180 days) and Microsoft rotates published box
+# versions, so an exact pin can go stale. Pin whatever you actually download:
+#     vagrant box add gusztavvargadr/windows-11
+#     vagrant box list          # <- copy the exact version string you got
+# then set BOX_VERSION below. If the box is unavailable, use the manual free VM
+# recipe in lab/README.md (same end state): a Windows 10/11 Enterprise Evaluation
+# ISO from the Microsoft Evaluation Center.
+#
+# This is a 64-bit Windows box; build the injector/victim 64-bit so bitness
+# matches (the realistic OSEP case). WOW64 (32-bit into 64-bit) is called out in
+# content.md as an edge case, not the default.
+#
+# Requirements: Vagrant + VirtualBox (or Hyper-V). ~8 GB RAM / 60 GB disk free.
+
+BOX_NAME    = "gusztavvargadr/windows-11"
+BOX_VERSION = "2402.0.2404.0"   # <-- REPLACE with the version you downloaded
+
+Vagrant.configure("2") do |config|
+  config.vm.box          = BOX_NAME
+  config.vm.box_version  = BOX_VERSION
+  config.vm.hostname     = "pen300-inject"
+  config.vm.communicator = "winrm"
+  config.vm.boot_timeout = 900
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name   = "pen300-inject"
+    vb.memory = 4096
+    vb.cpus   = 2
+    vb.gui    = true
+  end
+
+  config.vm.provision "shell", privileged: true, inline: <<-'PS'
+    Write-Host "[*] Installing lab tooling..."
+    winget install --silent --accept-source-agreements --accept-package-agreements --id Python.Python.3.12  ; if ($LASTEXITCODE -ne 0) { Write-Host "Python install: check winget" }
+    winget install --silent --accept-source-agreements --accept-package-agreements --id NASM.NASM           ; if ($LASTEXITCODE -ne 0) { Write-Host "nasm install: check winget" }
+    winget install --silent --accept-source-agreements --accept-package-agreements --id VirusTotal.YARA     ; if ($LASTEXITCODE -ne 0) { Write-Host "YARA install: use the YARA releases page if winget lacks it" }
+    winget install --silent --accept-source-agreements --accept-package-agreements --id Microsoft.Sysinternals.ProcessExplorer ; if ($LASTEXITCODE -ne 0) { Write-Host "ProcExp: download from sysinternals if winget lacks it" }
+    winget install --silent --accept-source-agreements --accept-package-agreements --id Microsoft.VisualStudio.2022.BuildTools --override "--quiet --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+
+    Write-Host "[*] Installing Sysmon with a config that logs injection telemetry..."
+    $tmp = "C:\lab\tools"; New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+    try {
+      Invoke-WebRequest -UseBasicParsing -Uri "https://download.sysinternals.com/files/Sysmon.zip" -OutFile "$tmp\Sysmon.zip"
+      Expand-Archive -Force "$tmp\Sysmon.zip" "$tmp\Sysmon"
+      # Minimal config: capture EIDs 1 (ProcessCreate), 7 (ImageLoad),
+      # 8 (CreateRemoteThread), 10 (ProcessAccess), 25 (ProcessTampering).
+      @'
+<Sysmon schemaversion="4.90">
+  <EventFiltering>
+    <ProcessCreate onmatch="exclude"/>
+    <ImageLoad onmatch="exclude"/>
+    <CreateRemoteThread onmatch="exclude"/>
+    <ProcessAccess onmatch="exclude"/>
+    <ProcessTampering onmatch="exclude"/>
+  </EventFiltering>
+</Sysmon>
+'@ | Set-Content -Encoding ASCII "$tmp\sysmon.xml"
+      & "$tmp\Sysmon\Sysmon64.exe" -accepteula -i "$tmp\sysmon.xml"
+    } catch { Write-Host "[!] Sysmon auto-install failed; install it manually (see lab/README.md Exercise 6)." }
+
+    New-Item -ItemType Directory -Force -Path C:\lab | Out-Null
+    Write-Host "[+] Done. Copy this module's lab files into C:\lab, open an x64 Native"
+    Write-Host "[+] Tools Command Prompt, cd C:\lab, and run build.bat."
+  PS
+end
