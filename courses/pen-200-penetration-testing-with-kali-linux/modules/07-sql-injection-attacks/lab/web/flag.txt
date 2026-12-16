@@ -1,0 +1,4 @@
+FLAG-RCE-5d93b0a4
+If you can read this through a web request, you achieved command execution on
+the web container by writing a PHP webshell with MySQL's INTO OUTFILE and then
+calling it. This file is NOT in the webroot and is not served by Apache.

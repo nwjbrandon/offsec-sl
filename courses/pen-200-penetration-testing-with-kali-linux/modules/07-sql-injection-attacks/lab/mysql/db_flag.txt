@@ -1,0 +1,5 @@
+FLAG-FILEREAD-c41a7e92
+This file lives on the MySQL server's filesystem at /opt/db_flag.txt.
+You should never be able to read it from a web request - unless the database
+user holds the FILE privilege and secure_file_priv is unset. Both are true in
+this lab, on purpose. LOAD_FILE('/opt/db_flag.txt') returns these bytes.

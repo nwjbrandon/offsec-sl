@@ -1,0 +1,99 @@
+# PEN-200 Module 07 - SQL Injection Attacks lab
+#
+# A LOCAL, LEGAL, self-contained range. Four containers on ONE private bridge
+# network:
+#   - kali  : pinned Kali attacker for sqlmap / curl / manual injection
+#   - web   : a small custom PHP/Apache app "Acme Store" (source in ./web).
+#             Deliberately injectable; talks to BOTH a MySQL and a PostgreSQL
+#             backend so you practise two DBMS dialects.
+#   - db    : MySQL 8 (schema in ./mysql). The app's webuser holds the FILE
+#             privilege on purpose so you can practise LOAD_FILE / INTO OUTFILE.
+#   - pgdb  : PostgreSQL 16 (schema in ./postgres) for the "other DBMS" endpoint.
+#
+# PUBLISHING: the web app is published to LOOPBACK ONLY (127.0.0.1), reachable
+# from THIS host but NOT from your LAN or the internet. Do NOT change the port
+# mapping to "0.0.0.0:" or a bare "PORT:PORT" form - that would expose the
+# deliberately vulnerable target to your whole network. The databases are NOT
+# published to the host at all; reach them only through the app or from Kali.
+#
+# Everything here is software you run against YOURSELF. Never point these tools
+# at a third-party site, a public IP or any system you do not own.
+services:
+  kali:
+    image: kalilinux/kali-rolling:latest
+    container_name: pen200-m07-kali
+    command: ["sleep", "infinity"]   # stay alive so you can `docker exec` in
+    init: true
+    tty: true
+    networks:
+      - sqli
+
+  web:
+    build:
+      context: ./web
+    image: pen200-m07-web:1.0
+    container_name: pen200-m07-web
+    hostname: store
+    init: true
+    depends_on:
+      - db
+      - pgdb
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DB: acmestore
+      MYSQL_USER: webuser
+      MYSQL_PASS: webpass
+      PG_HOST: pgdb
+      PG_DB: acmereports
+      PG_USER: reportuser
+      PG_PASS: reportpass
+    ports:
+      - "127.0.0.1:8080:80"   # loopback only: browse http://127.0.0.1:8080
+    volumes:
+      # Shared "upload" directory. MySQL (in the db container) can write here
+      # via INTO OUTFILE, and Apache (here) serves it -> RCE-via-SQLi path.
+      - dropzone:/var/www/html/uploads
+    networks:
+      sqli:
+        aliases:
+          - store.acme.lab
+
+  db:
+    # MySQL 8, date/patch-pinned. secure_file_priv is emptied ON PURPOSE so the
+    # FILE privilege can read and write anywhere - this is the misconfiguration
+    # the file-read and RCE exercises depend on, and exactly what the mitigation
+    # section tells you to lock back down.
+    image: mysql:8.0.40
+    container_name: pen200-m07-db
+    command:
+      - --secure-file-priv=
+      - --local-infile=1
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpw-local-only
+      MYSQL_DATABASE: acmestore
+    volumes:
+      - ./mysql/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./mysql/db_flag.txt:/opt/db_flag.txt:ro
+      - dropzone:/var/www/html/uploads   # same volume the web app serves
+    networks:
+      - sqli
+
+  pgdb:
+    image: postgres:16.4
+    container_name: pen200-m07-pgdb
+    environment:
+      POSTGRES_DB: acmereports
+      POSTGRES_USER: reportuser
+      POSTGRES_PASSWORD: reportpass
+    volumes:
+      - ./postgres/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    networks:
+      - sqli
+
+volumes:
+  dropzone:
+
+networks:
+  sqli:
+    name: pen200-m07-sqli
+    driver: bridge
