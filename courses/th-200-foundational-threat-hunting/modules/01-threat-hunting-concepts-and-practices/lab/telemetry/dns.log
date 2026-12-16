@@ -1,0 +1,19 @@
+#separator \x09
+#path	dns
+#fields	ts	uid	orig_h	resp_h	query	qtype	answer
+2026-11-18T13:00:36Z	Cp2upz0xajrrz	10.10.20.60	10.10.20.10	cdn.example.net	A	198.51.100.33
+2026-11-18T13:00:46Z	Ceewn7a9cx88f	10.10.20.47	10.10.20.10	teams.example.com	A	198.51.100.150
+2026-11-18T13:00:50Z	Clqamc89tv9el	10.10.20.41	10.10.20.10	teams.example.com	A	198.51.100.33
+2026-11-18T13:00:50Z	Cnm6m9d6ql02r	10.10.20.52	10.10.20.10	www.example.com	A	198.51.100.33
+2026-11-18T13:00:56Z	Crmql7xdih8y7	10.10.20.41	10.10.20.10	www.example.com	A	198.51.100.33
+2026-11-18T13:01:12Z	C6s4h2s4k8s0l	10.10.20.60	10.10.20.10	mail.example.org	A	198.51.100.200
+2026-11-18T13:02:07Z	Cah3vhinhhk3r	10.10.20.60	10.10.20.10	update.example.com	A	198.51.100.200
+2026-11-18T13:02:27Z	C9x942msfh80t	10.10.20.60	10.10.20.10	update.example.com	A	198.51.100.200
+2026-11-18T13:06:43Z	Ch86k8mryq6ji	10.10.20.52	10.10.20.10	update.example.com	A	198.51.100.150
+2026-11-18T13:09:12Z	Ccr6au9liivjm	10.10.20.41	10.10.20.10	cdn.example.net	A	198.51.100.200
+2026-11-18T13:09:16Z	Cir2n7gspx4c9	10.10.20.52	10.10.20.10	mail.example.org	A	198.51.100.150
+2026-11-18T13:11:38Z	Ceewik7z0c1zm	10.10.20.47	10.10.20.10	cdn.example.net	A	198.51.100.33
+2026-11-18T13:12:16Z	Cy21v0qdesh8m	10.10.20.52	10.10.20.10	cdn-health-check.example	A	198.51.100.77
+2026-11-18T13:12:47Z	Cgjcx66p61m3h	10.10.20.47	10.10.20.10	mail.example.org	A	198.51.100.200
+2026-11-18T13:12:47Z	C6fa7hai9xpki	10.10.20.52	10.10.20.10	teams.example.com	A	198.51.100.150
+2026-11-18T13:15:12Z	Cirqaniu7n8i1	10.10.20.47	10.10.20.10	www.example.com	A	198.51.100.150
