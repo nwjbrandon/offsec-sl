@@ -1,0 +1,55 @@
+<!--
+  sysmon-cred-access.xml - a SMALL, focused Sysmon config for this module's credential-access
+  detections. It captures only the kernel-telemetry events the exercises use, so the Operational log
+  stays readable:
+     Event 1  ProcessCreate      - process trees + command lines (reg save, vssadmin, launchers)
+     Event 7  ImageLoad          - loads of specific credential-relevant DLLs (context only)
+     Event 10 ProcessAccess      - handle opens to lsass.exe  <-- THE headline credential detection
+     Event 12/13 RegistryEvent   - access to SAM / SECURITY (LSA secrets, DCC2) hives
+     Event 25 ProcessTampering   - hollowing / image replacement (injection-into-lsass shape)
+  Install:  sysmon -accepteula -i .\configs\sysmon-cred-access.xml
+  Update:   sysmon -c .\configs\sysmon-cred-access.xml      Uninstall: sysmon -u
+  Tested against Sysmon v15.15 (schema 4.90). This is a LAB config, not a production baseline.
+  NOTE: Event 10 is intentionally NOT filtered by GrantedAccess here - you learn to read the mask in
+  queries (Exercise 3). In production you would exclude known-good SourceImages, not drop the mask.
+-->
+<Sysmon schemaversion="4.90">
+  <EventFiltering>
+
+    <!-- Process creation: keep all; filter in queries (reg.exe, vssadmin, wmic, powershell). -->
+    <RuleGroup name="proc-create" groupRelation="or">
+      <ProcessCreate onmatch="exclude" />
+    </RuleGroup>
+
+    <!-- Image load: only credential-relevant DLLs, for context (not a detection on its own). -->
+    <RuleGroup name="image-load" groupRelation="or">
+      <ImageLoad onmatch="include">
+        <ImageLoaded condition="end with">\samlib.dll</ImageLoaded>
+        <ImageLoaded condition="end with">\vaultcli.dll</ImageLoaded>
+        <ImageLoaded condition="end with">\dpapi.dll</ImageLoaded>
+      </ImageLoad>
+    </RuleGroup>
+
+    <!-- Process access: ONLY handles opened to LSASS. This is the module's core signal. -->
+    <RuleGroup name="proc-access-lsass" groupRelation="or">
+      <ProcessAccess onmatch="include">
+        <TargetImage condition="end with">\lsass.exe</TargetImage>
+      </ProcessAccess>
+    </RuleGroup>
+
+    <!-- Registry: access to the on-disk credential hives (SAM, SECURITY/LSA secrets + DCC2). -->
+    <RuleGroup name="reg-cred-hives" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="begin with">HKLM\SAM\SAM\Domains\Account</TargetObject>
+        <TargetObject condition="begin with">HKLM\SECURITY\Policy\Secrets</TargetObject>
+        <TargetObject condition="begin with">HKLM\SECURITY\Cache</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+
+    <!-- Process tampering: image hollowing/replacement (e.g. injection into a signed host). -->
+    <RuleGroup name="proc-tamper" groupRelation="or">
+      <ProcessTampering onmatch="exclude" />
+    </RuleGroup>
+
+  </EventFiltering>
+</Sysmon>
