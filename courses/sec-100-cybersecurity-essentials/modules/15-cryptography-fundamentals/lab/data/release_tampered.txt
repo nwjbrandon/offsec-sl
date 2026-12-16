@@ -1,0 +1,4 @@
+SEC-100 Crypto Lab - release v1.0.0
+artifact: backdoor.tar.gz
+channel:  stable
+Published and signed by the lab maintainers.

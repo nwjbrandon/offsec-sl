@@ -1,0 +1,23 @@
+# SEC-100 Module 15 - Cryptography Fundamentals lab.
+#
+# A single container with Python 3.12, pyca/cryptography (pinned) and the openssl
+# CLI. The lab directory is bind-mounted at /lab so your edits and the generated
+# data/ files are visible on both sides. Nothing is published to the host network
+# and nothing outside Docker is contacted at runtime.
+#
+#   docker compose up -d --build                     # build + start
+#   docker compose exec lab python3 setup.py         # generate the lab data (once)
+#   docker compose exec lab bash                      # work inside the container
+#   docker compose down                               # stop and remove
+name: sec100-m15-crypto
+
+services:
+  lab:
+    build: .
+    image: sec100-m15-crypto:latest
+    container_name: m15-crypto
+    working_dir: /lab
+    volumes:
+      - ./:/lab
+    # Generate the lab data at startup, then stay up so you can exec into it.
+    command: sh -c "python3 setup.py && sleep infinity"

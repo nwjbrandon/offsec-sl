@@ -1,0 +1,4 @@
+FROM:   acct 100200300
+TO:     acct 555000111
+AMOUNT: 9500.00 USD
+MEMO:   invoice 2026-Q4

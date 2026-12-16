@@ -1,0 +1,4 @@
+# Pinned so the lab is reproducible. pyca/cryptography provides the vetted AES-GCM,
+# AES-ECB/CBC, RSA and X.509 primitives used by setup.py and ecb_leak.py.
+# Everything else (hashlib, hmac, secrets) is Python standard library.
+cryptography==44.0.0

@@ -1,0 +1,4 @@
+FROM:   acct 100200300
+TO:     acct 900900900
+AMOUNT: 250.00 USD
+MEMO:   invoice 2026-Q4

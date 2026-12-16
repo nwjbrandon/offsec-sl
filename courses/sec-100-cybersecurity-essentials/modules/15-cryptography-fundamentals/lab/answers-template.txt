@@ -1,0 +1,27 @@
+# SEC-100 Module 15 - answer sheet.
+# Copy this to answers.txt, fill in the values, then grade:  python3 check.py
+# Lines are "key = value". Comments (#) and blank lines are ignored.
+
+# --- Exercise 1: hashing & integrity ---
+q1_sha256    =
+q1_authentic =
+
+# --- Exercise 2: the ECB pattern leak ---
+q2_leak_mode =
+q2_marker    =
+
+# --- Exercise 3: HMAC authentication ---
+q3_authentic =
+q3_hmac      =
+
+# --- Exercise 4: password cracking ---
+q4_pw_fast   =
+q4_pw_salted =
+q4_pw_slow   =
+
+# --- Exercise 5: digital signatures ---
+q5_release   =
+q5_tampered  =
+
+# --- Exercise 6: capstone - authenticated vault ---
+q6_flag      =
