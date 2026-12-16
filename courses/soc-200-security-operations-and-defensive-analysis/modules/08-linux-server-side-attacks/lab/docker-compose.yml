@@ -1,0 +1,38 @@
+# SOC-200 Module 08 - local, disposable lab for generating BENIGN server-side telemetry.
+# Pinned images. Everything binds to 127.0.0.1 only - nothing is exposed off your host.
+#
+#   docker compose up -d        # start the lab
+#   docker compose logs web     # read the web server's access/error logs
+#   docker compose down -v      # tear down and remove volumes
+#
+# NOTE: auditd observes the HOST kernel's syscalls, not a container's in isolation. For the auditd
+# execve exercises, either (a) run auditd on a throwaty Linux VM/host you own and serve the site from
+# there, or (b) use the synthetic samples in samples/. The containers below reliably produce the
+# AUTH-log and WEB-log halves of the lab; the samples cover the auditd half. This is called out in
+# lab/README.md under "Honest limitations".
+services:
+  # Minimal nginx + PHP site to generate web access/error telemetry. Pinned tag.
+  web:
+    image: php:8.2.26-fpm-alpine3.21        # pinned; swap digest-pin in your own registry if desired
+    container_name: ssa-web
+    command: php -S 0.0.0.0:8080 -t /srv/www
+    working_dir: /srv/www
+    volumes:
+      - ./www:/srv/www:ro                   # your benign site root (read-only mount)
+    ports:
+      - "127.0.0.1:8080:8080"               # localhost only
+    restart: "no"
+
+  # A second disposable host to drive BENIGN SSH auth telemetry against (see gen-benign-telemetry.sh).
+  sshd:
+    image: debian:12.8-slim                 # pinned
+    container_name: ssa-sshd
+    command: >
+      sh -c "apt-get update &&
+             apt-get install -y --no-install-recommends openssh-server &&
+             mkdir -p /run/sshd &&
+             useradd -m labuser && echo 'labuser:labpass123' | chpasswd &&
+             /usr/sbin/sshd -D -e"
+    ports:
+      - "127.0.0.1:2222:22"                 # localhost only
+    restart: "no"

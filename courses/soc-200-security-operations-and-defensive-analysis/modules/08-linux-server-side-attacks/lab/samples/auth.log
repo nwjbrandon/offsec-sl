@@ -1,0 +1,31 @@
+# SOC-200 Module 08 - SYNTHETIC auth log (for triage without Docker).
+# Original, fabricated data. Hosts web01/db01 and all IPs/users below are invented. Times are UTC.
+# Format: standard rsyslog sshd lines. Contains BOTH internet background noise AND one real compromise.
+# Task: find the brute-force burst that ENDS IN A SUCCESS, and separate it from the lone scanner noise.
+# ------------------------------------------------------------------------------------------------
+Nov 20 02:10:04 web01 sshd[2011]: Connection closed by 203.0.113.44 port 51022 [preauth]
+Nov 20 02:14:51 web01 sshd[2039]: Invalid user admin from 198.51.100.23 port 40122
+Nov 20 02:14:51 web01 sshd[2039]: Failed password for invalid user admin from 198.51.100.23 port 40122 ssh2
+Nov 20 02:14:53 web01 sshd[2041]: Invalid user test from 198.51.100.23 port 40188
+Nov 20 02:14:53 web01 sshd[2041]: Failed password for invalid user test from 198.51.100.23 port 40188 ssh2
+Nov 20 02:14:55 web01 sshd[2043]: Invalid user oracle from 198.51.100.23 port 40255
+Nov 20 02:14:55 web01 sshd[2043]: Failed password for invalid user oracle from 198.51.100.23 port 40255 ssh2
+Nov 20 06:32:10 web01 sshd[3188]: Accepted publickey for deploy from 10.10.5.12 port 54410 ssh2: RSA SHA256:xP0...benign
+Nov 20 06:32:10 web01 sshd[3188]: pam_unix(sshd:session): session opened for user deploy by (uid=0)
+Nov 20 09:03:22 web01 sshd[4001]: Failed password for svc-backup from 192.0.2.77 port 44122 ssh2
+Nov 20 09:03:24 web01 sshd[4003]: Failed password for svc-backup from 192.0.2.77 port 44190 ssh2
+Nov 20 09:03:25 web01 sshd[4005]: Failed password for svc-backup from 192.0.2.77 port 44231 ssh2
+Nov 20 09:03:27 web01 sshd[4007]: Failed password for svc-backup from 192.0.2.77 port 44288 ssh2
+Nov 20 09:03:28 web01 sshd[4009]: Failed password for svc-backup from 192.0.2.77 port 44301 ssh2
+Nov 20 09:03:30 web01 sshd[4011]: Failed password for svc-backup from 192.0.2.77 port 44377 ssh2
+Nov 20 09:03:31 web01 sshd[4013]: Failed password for svc-backup from 192.0.2.77 port 44410 ssh2
+Nov 20 09:03:33 web01 sshd[4015]: Failed password for svc-backup from 192.0.2.77 port 44466 ssh2
+Nov 20 09:03:34 web01 sshd[4017]: Failed password for svc-backup from 192.0.2.77 port 44502 ssh2
+Nov 20 09:03:36 web01 sshd[4019]: Failed password for svc-backup from 192.0.2.77 port 44577 ssh2
+Nov 20 09:03:37 web01 sshd[4021]: Failed password for svc-backup from 192.0.2.77 port 44601 ssh2
+Nov 20 09:03:39 web01 sshd[4023]: Failed password for svc-backup from 192.0.2.77 port 44655 ssh2
+# *** the burst from 192.0.2.77 against svc-backup ENDS in a success below - this is the compromise ***
+Nov 20 09:03:41 web01 sshd[4025]: Accepted password for svc-backup from 192.0.2.77 port 44712 ssh2
+Nov 20 09:03:41 web01 sshd[4025]: pam_unix(sshd:session): session opened for user svc-backup by (uid=0)
+Nov 20 09:04:02 web01 sshd[4025]: subsystem request for sftp by user svc-backup
+Nov 20 11:47:50 web01 sshd[5120]: Connection closed by 203.0.113.9 port 39944 [preauth]

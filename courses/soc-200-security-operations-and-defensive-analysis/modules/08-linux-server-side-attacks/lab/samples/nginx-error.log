@@ -1,0 +1,6 @@
+# SOC-200 Module 08 - SYNTHETIC nginx/php-fpm error log. Fabricated data; web01 is invented. UTC.
+# The error log often shows the first sign that input reached code it should not have.
+# ------------------------------------------------------------------------------------------------
+2026/11/20 09:42:30 [error] 711#711: *4120 FastCGI sent in stderr: "PHP message: PHP Warning:  shell_exec(): called on tainted input in /var/www/html/search.php on line 27" while reading response header from upstream, client: 198.51.100.60, server: web01, request: "GET /search.php?q=test;id HTTP/1.1", upstream: "fastcgi://unix:/run/php/php8.2-fpm.sock:", host: "web01"
+2026/11/20 09:42:48 [notice] 711#711: *4121 PHP message: upload saved to /var/www/html/uploads/status.php, client: 198.51.100.60, request: "POST /upload.php HTTP/1.1"
+2026/11/20 09:43:11 [error] 711#711: *4122 FastCGI sent in stderr: "PHP message: PHP Notice:  passthru() executed with cmd=id in /var/www/html/uploads/status.php on line 2" while reading response header from upstream, client: 198.51.100.60, request: "GET /uploads/status.php?cmd=id HTTP/1.1"

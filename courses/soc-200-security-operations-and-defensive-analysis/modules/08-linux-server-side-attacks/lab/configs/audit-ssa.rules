@@ -1,0 +1,33 @@
+# SOC-200 Module 08 - auditd rule set tuned to the server-side-attack signals in content.md.
+# Load with:  auditctl -R audit-ssa.rules    (or copy to /etc/audit/rules.d/ and `augenrules --load`)
+# DEFENSIVE ONLY: these rules just RECORD syscalls. They exploit nothing.
+# Pinned against audit userspace 3.x (Debian 12 "bookworm").
+
+# Reset any existing rules so the lab starts from a known state.
+-D
+
+# Larger buffer for a busy web host; fail mode 1 = printk (do not panic in a lab).
+-b 8192
+-f 1
+
+## --- The primary signal: every command execution (execve), both arch widths. key=exec ---
+-a always,exit -F arch=b64 -S execve -k exec
+-a always,exit -F arch=b32 -S execve -k exec
+
+## --- Web-root writes: catches a webshell being dropped. key=webroot ---
+## -p wa = write + attribute change. Adjust the path to your web root if different.
+-w /var/www -p wa -k webroot
+
+## --- Outbound connections (optional, noisier): a reverse-shell callback. key=netconn ---
+## Comment out if too chatty; ss/netflow also covers this.
+-a always,exit -F arch=b64 -S connect -k netconn
+
+## --- Sensitive credential/key files read or written (post-foothold enumeration). key=idfiles ---
+-w /etc/passwd -p wa -k idfiles
+-w /etc/shadow -p wa -k idfiles
+-w /root/.ssh/authorized_keys -p wa -k idfiles
+-w /home -p wa -k idfiles
+
+# Tip: after loading, verify with `auditctl -l`. Query with:
+#   ausearch -k exec -i --start recent
+#   ausearch -k webroot -i --start recent

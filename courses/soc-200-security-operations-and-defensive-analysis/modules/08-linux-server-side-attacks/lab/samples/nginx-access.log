@@ -1,0 +1,21 @@
+# SOC-200 Module 08 - SYNTHETIC nginx access log (combined format). Fabricated data; web01 is invented.
+# Format: $remote_addr - $remote_user [$time_local] "$request" $status $bytes "$referer" "$user_agent"
+# Contains benign traffic, SCANNER probing (never executes), and the ONE exploit+webshell that landed.
+# Task: tell the scan noise from the request that actually ran (correlate with auditd-execve.log by time).
+# ------------------------------------------------------------------------------------------------
+10.10.5.30 - - [20/Nov/2026:09:40:01 +0000] "GET / HTTP/1.1" 200 1532 "-" "Mozilla/5.0 (Windows NT 10.0)"
+10.10.5.31 - - [20/Nov/2026:09:40:12 +0000] "GET /products.php?id=14 HTTP/1.1" 200 4821 "https://web01/" "Mozilla/5.0"
+203.0.113.77 - - [20/Nov/2026:09:41:02 +0000] "GET /.env HTTP/1.1" 404 153 "-" "python-requests/2.31.0"
+203.0.113.77 - - [20/Nov/2026:09:41:03 +0000] "GET /wp-login.php HTTP/1.1" 404 153 "-" "python-requests/2.31.0"
+203.0.113.77 - - [20/Nov/2026:09:41:04 +0000] "GET /phpmyadmin/ HTTP/1.1" 404 153 "-" "python-requests/2.31.0"
+203.0.113.77 - - [20/Nov/2026:09:41:05 +0000] "GET /admin/ HTTP/1.1" 404 153 "-" "python-requests/2.31.0"
+# ^ generic scanner from 203.0.113.77: all 404, nothing lands, no execve follows. Background noise.
+198.51.100.60 - - [20/Nov/2026:09:42:30 +0000] "GET /search.php?q=test;id HTTP/1.1" 200 622 "-" "curl/8.5.0"
+# ^ *** command-injection exploit via search.php q= parameter. 200. Correlates with the 09:42:30 execve. ***
+198.51.100.60 - - [20/Nov/2026:09:42:48 +0000] "POST /upload.php HTTP/1.1" 200 48 "-" "curl/8.5.0"
+# ^ *** attacker uploads a file. Correlates with the web-root FILE write in auditd-execve.log.          ***
+198.51.100.60 - - [20/Nov/2026:09:43:11 +0000] "GET /uploads/status.php?cmd=id HTTP/1.1" 200 54 "-" "curl/8.5.0"
+198.51.100.60 - - [20/Nov/2026:09:43:40 +0000] "GET /uploads/status.php?cmd=uname%20-a HTTP/1.1" 200 131 "-" "curl/8.5.0"
+198.51.100.60 - - [20/Nov/2026:09:44:05 +0000] "GET /uploads/status.php?cmd=cat%20/etc/passwd HTTP/1.1" 200 1788 "-" "curl/8.5.0"
+# ^ *** repeated hits to /uploads/status.php (NOT part of the app) carrying cmd= : the webshell in use. ***
+10.10.5.30 - - [20/Nov/2026:09:45:00 +0000] "GET /about.php HTTP/1.1" 200 2201 "https://web01/" "Mozilla/5.0"
