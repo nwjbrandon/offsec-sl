@@ -1,0 +1,78 @@
+# WEB-200 Module 05 - Database Enumeration lab
+# Brings up three relational engines seeded with an identical "webappdb" schema.
+# SQLite is a local file built separately (see lab/sqlite/ and the README) - it needs no server.
+#
+#   docker compose up -d        # start MySQL, PostgreSQL, MSSQL (+ one-shot MSSQL seeder)
+#   docker compose ps           # check health
+#   docker compose down -v      # stop and delete all data (teardown)
+#
+# All ports are published on 127.0.0.1 only - nothing is exposed off the host.
+
+services:
+  mysql:
+    image: mysql:8.0.40
+    container_name: m05-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "Str0ng!Passw0rd"
+      MYSQL_DATABASE: "webappdb"
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - ./init/mysql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pStr0ng!Passw0rd"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  postgres:
+    image: postgres:16.4
+    container_name: m05-postgres
+    environment:
+      POSTGRES_PASSWORD: "Str0ng!Passw0rd"
+      POSTGRES_DB: "webappdb"
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ./init/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d webappdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mssql:
+    # NOTE: SQL Server images are x86_64 only. On Apple Silicon / ARM hosts this
+    # runs under emulation (Docker Desktop + Rosetta); it is slower but works.
+    image: mcr.microsoft.com/mssql/server:2022-CU14-ubuntu-22.04
+    container_name: m05-mssql
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Str0ng!Passw0rd"
+      MSSQL_PID: "Developer"
+    ports:
+      - "127.0.0.1:1433:1433"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -No -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  # One-shot helper: waits for MSSQL to be healthy, then loads the seed schema
+  # (the official image has no /docker-entrypoint-initdb.d). Exits when done.
+  mssql-init:
+    image: mcr.microsoft.com/mssql/server:2022-CU14-ubuntu-22.04
+    container_name: m05-mssql-init
+    platform: linux/amd64
+    depends_on:
+      mssql:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: "Str0ng!Passw0rd"
+    volumes:
+      - ./init/mssql:/init:ro
+    entrypoint: >
+      /bin/bash -c "/opt/mssql-tools18/bin/sqlcmd -S mssql,1433 -U sa
+      -P \"$$MSSQL_SA_PASSWORD\" -No -i /init/setup.sql"
+    restart: "no"
