@@ -1,0 +1,91 @@
+# WEB-200 Module 06 - SQL Injection lab.
+# Everything binds to 127.0.0.1 only. These containers are deliberately
+# insecure: never expose them beyond localhost.
+#
+#   http://localhost:8080  DVWA               (graded SQLi + blind SQLi levels)
+#   http://localhost:8081  shop app -> MySQL  (error/UNION/blind/time/authbypass)
+#   http://localhost:8082  shop app -> PostgreSQL (same app, different dialect)
+#
+# The shop app at :8081 and :8082 is the SAME code (built from ./Dockerfile),
+# pointed at two different database backends by environment variables.
+
+services:
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+
+  shop-mysql:
+    build: .
+    image: web200-m06-sqli-app:1.0
+    restart: unless-stopped
+    environment:
+      DB_DRIVER: mysql
+      DB_HOST: db-mysql
+      DB_PORT: "3306"
+      DB_NAME: shopdb
+      DB_USER: webapp
+      DB_PASS: webapp_pw
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      db-mysql:
+        condition: service_healthy
+
+  db-mysql:
+    image: mysql:8.0.40
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pw
+      MYSQL_DATABASE: shopdb
+      MYSQL_USER: webapp
+      MYSQL_PASSWORD: webapp_pw
+    volumes:
+      - ./db/init-mysql.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      # Not :ro -- the MySQL entrypoint chowns /var/lib/mysql-files and a
+      # read-only mount makes it fail to start.
+      - ./db/mysql-files/planted_secret.txt:/var/lib/mysql-files/planted_secret.txt
+    ports:
+      - "127.0.0.1:3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uwebapp", "-pwebapp_pw"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  shop-pgsql:
+    # Reuses the image built by shop-mysql (same Dockerfile); do not add a
+    # second `build:` here or Compose races to write the same image tag.
+    image: web200-m06-sqli-app:1.0
+    restart: unless-stopped
+    environment:
+      DB_DRIVER: pgsql
+      DB_HOST: db-pgsql
+      DB_PORT: "5432"
+      DB_NAME: shopdb
+      DB_USER: webapp
+      DB_PASS: webapp_pw
+    ports:
+      - "127.0.0.1:8082:80"
+    depends_on:
+      db-pgsql:
+        condition: service_healthy
+
+  db-pgsql:
+    image: postgres:16.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shopdb
+      POSTGRES_USER: webapp
+      POSTGRES_PASSWORD: webapp_pw
+    volumes:
+      - ./db/init-pgsql.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./db/pg-files/planted_secret.txt:/planted_secret.txt:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U webapp -d shopdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
