@@ -1,0 +1,21 @@
+# PEN-200 Module 14 - Linux Privilege Escalation lab.
+# One self-contained, deliberately-misconfigured target. No --privileged needed.
+# SSH is published to LOOPBACK ONLY so nothing is exposed off your machine.
+services:
+  target:
+    build:
+      context: .
+    image: pen200-m14-target:1.0
+    container_name: pen200-m14-target
+    hostname: debian-fileserver
+    # SUID/setcap/cron all work without extra privileges; keep the container
+    # unprivileged. Added capabilities, host networking and --privileged are
+    # intentionally NOT used.
+    ports:
+      - "127.0.0.1:2222:22"   # host 127.0.0.1:2222 -> container 22 (loopback only)
+    networks:
+      - labnet
+
+networks:
+  labnet:
+    name: pen200-m14-net
