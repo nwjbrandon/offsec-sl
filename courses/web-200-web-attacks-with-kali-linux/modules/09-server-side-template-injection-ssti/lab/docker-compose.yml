@@ -1,0 +1,22 @@
+# WEB-200 Module 09 - Server-Side Template Injection lab.
+# Two tiny, intentionally vulnerable apps:
+#   - jinja  : Python/Flask + Jinja2 (primary worked example)  -> 127.0.0.1:8090
+#   - erb    : Ruby/ERB (contrast engine)                       -> 127.0.0.1:8091
+# Both are bound to 127.0.0.1 ONLY. Never expose these beyond localhost.
+
+services:
+  jinja:
+    build: ./jinja
+    image: ssti-lab-jinja:1.0
+    container_name: ssti-lab-jinja
+    ports:
+      - "127.0.0.1:8090:8080"
+    restart: unless-stopped
+
+  erb:
+    build: ./erb
+    image: ssti-lab-erb:1.0
+    container_name: ssti-lab-erb
+    ports:
+      - "127.0.0.1:8091:8080"
+    restart: unless-stopped
