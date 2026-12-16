@@ -1,0 +1,43 @@
+# SOC-200 Module 09 - Network Detections
+# Original teaching signatures for Suricata 7.0. Pin with: suricata --build-info
+# Load from suricata.yaml: rule-files: [ local.rules ]. SIDs use the local
+# 9000000+ range so they never clash with ET/Talos rules.
+#
+# $HOME_NET = 10.0.0.0/24 (RFC1918)   $EXTERNAL_NET = !$HOME_NET
+# These demonstrate signature vs. threshold/stateful detection. The behavioural
+# cases (beaconing, exfil volume) are better done in Zeek/analytics - the C2 rule
+# here keys on a static indicator, and the comment says so, on purpose.
+
+# --- D1 Horizontal/port scan: flood of SYNs to many hosts from one source -----
+alert tcp $HOME_NET any -> $HOME_NET any (msg:"LOCAL SCAN Horizontal TCP connection sweep"; \
+  flags:S; flow:to_server; \
+  threshold:type both, track by_src, count 30, seconds 60; \
+  classtype:attempted-recon; sid:9000001; rev:1;)
+
+# --- D2 SSH brute force: many new SSH sessions from one source ---------------
+alert tcp $HOME_NET any -> $HOME_NET 22 (msg:"LOCAL BRUTE SSH connection flood (possible brute force)"; \
+  flags:S; flow:to_server; \
+  threshold:type threshold, track by_src, count 12, seconds 60; \
+  classtype:attempted-admin; sid:9000002; rev:1;)
+
+# --- D3 C2 beacon: STATIC indicator only (SNI). Behaviour -> use Zeek/analytics
+alert tls $HOME_NET any -> $EXTERNAL_NET 443 (msg:"LOCAL C2 Suspicious TLS SNI (known-bad beacon domain)"; \
+  tls.sni; content:"sync.cdn-telemetry.example"; nocase; \
+  classtype:trojan-activity; sid:9000003; rev:1;)
+
+# --- D4 Exfil: large cleartext HTTP POST body outbound ------------------------
+# (TLS upload volume is not visible to a signature; detect that in conn.log.)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"LOCAL EXFIL Large outbound HTTP POST body"; \
+  http.method; content:"POST"; http.request_body; \
+  byte_test:0,>,10000000,0,relative; \
+  classtype:policy-violation; sid:9000004; rev:1;)
+
+# --- D5 DNS tunneling: oversized query name / TXT to one domain ---------------
+alert dns $HOME_NET any -> any 53 (msg:"LOCAL DNS Oversized query name (possible tunneling)"; \
+  dns.query; dsize:>80; \
+  threshold:type threshold, track by_src, count 15, seconds 120; \
+  classtype:bad-unknown; sid:9000005; rev:1;)
+
+alert dns $HOME_NET any -> any 53 (msg:"LOCAL DNS High-volume TXT queries to one label (possible tunneling)"; \
+  dns.query; content:"exfil-c2.example"; nocase; \
+  classtype:bad-unknown; sid:9000006; rev:1;)

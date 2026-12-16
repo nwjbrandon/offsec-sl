@@ -1,0 +1,42 @@
+# SOC-200 Module 09 - Network Detections -- Path B (optional, richer)
+# Pinned Zeek 6.0 LTS and Suricata 7.0 analysing a PCAP you provide in ./pcap/.
+# This path is OPTIONAL. Path A (synthetic logs + hunt.py) is the fully
+# reproducible core of the lab and needs none of this.
+#
+# Honesty note: this compose file replays whatever PCAP you drop in ./pcap/.
+# Use scripts/gen_benign_pcap.py to make a tiny BENIGN capture, or capture your
+# own lab traffic (`tcpdump -w pcap/lab.pcap` on a host you own). The planted
+# ATTACK shapes are NOT shipped as a PCAP - they live in the synthetic logs/,
+# because distributing attack captures is out of scope. Zeek/Suricata here let
+# you practise the *tooling* against benign traffic and confirm versions.
+#
+#   mkdir -p pcap out-zeek out-suricata
+#   python3 -I scripts/gen_benign_pcap.py pcap/benign.pcap
+#   docker compose run --rm zeek
+#   docker compose run --rm suricata
+#   # then run the detections over the Zeek output:
+#   python3 -I scripts/hunt.py --logdir out-zeek
+
+services:
+  zeek:
+    image: zeek/zeek:6.0            # Zeek 6.0 LTS (pinned)
+    working_dir: /logs
+    volumes:
+      - ./pcap:/pcap:ro
+      - ./out-zeek:/logs
+    command: >
+      zeek -C -r /pcap/benign.pcap
+      LogAscii::use_json=T
+    # -C ignores checksum errors (common in crafted/benign test pcaps)
+
+  suricata:
+    image: jasonish/suricata:7.0    # Suricata 7.0 (pinned)
+    volumes:
+      - ./pcap:/pcap:ro
+      - ./suricata:/etc/suricata/rules:ro
+      - ./out-suricata:/var/log/suricata
+    command: >
+      -r /pcap/benign.pcap
+      -S /etc/suricata/rules/local.rules
+      -l /var/log/suricata
+      --set classification-file=/etc/suricata/classification.config
