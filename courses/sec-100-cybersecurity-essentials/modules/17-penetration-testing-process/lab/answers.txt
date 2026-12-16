@@ -1,0 +1,50 @@
+# SEC-100 Module 17 — answer sheet
+# Fill in the value after each '='. Lines starting with # are ignored.
+# Grade yourself any time with:  python3 check.py
+# Nothing here is graded on prose except where noted; the finding write-up and
+# executive summary are checked for completeness in separate files (see below).
+
+# ---------------------------------------------------------------------------
+# Exercise 1 — Order the phases
+# For each activity letter (A..H) from the lab README, write the phase NUMBER (1-8)
+# it belongs to. Phases: 1 Pre-engagement, 2 Recon, 3 Scanning & enumeration,
+# 4 Vulnerability analysis, 5 Exploitation, 6 Post-exploitation, 7 Reporting,
+# 8 Remediation & retest.
+phase_A =
+phase_B =
+phase_C =
+phase_D =
+phase_E =
+phase_F =
+phase_G =
+phase_H =
+
+# ---------------------------------------------------------------------------
+# Exercise 2 — Triage the raw findings
+# For each raw finding in findings.md, assign a severity band:
+# one of: critical / high / medium / low / informational
+sev_rf1 =
+sev_rf2 =
+sev_rf3 =
+sev_rf4 =
+sev_rf5 =
+sev_rf6 =
+
+# ---------------------------------------------------------------------------
+# Exercise 3 — Spot the scope / authorization problem (multiple choice)
+# Read the scenario in the lab README. Write the single best letter.
+scope_q1 =
+scope_q2 =
+
+# ---------------------------------------------------------------------------
+# Exercise 4 — Write up one finding properly
+# Write your full finding for RF-1 (the SQL injection) in a NEW file named
+# finding-writeup.md in this directory, using report-template.md.
+# The checker confirms it exists and contains every required section.
+# (No value to fill in here.)
+
+# ---------------------------------------------------------------------------
+# Exercise 5 — Executive summary
+# Write your executive-summary paragraph in a NEW file named exec-summary.txt
+# in this directory. The checker confirms it exists and is of reasonable length.
+# (No value to fill in here.)
