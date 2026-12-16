@@ -1,0 +1,48 @@
+# SEC-100 Module 11 — segmentation demo.
+#
+# Two user-defined bridge networks stand in for two VLANs/zones:
+#   internal  -> the trusted server tier (where the "vault" lives)
+#   dmz       -> an isolated, less-trusted zone
+#
+# The vault serves a flag over HTTP. The "trusted" client sits on the internal
+# network and CAN reach it; the "dmzhost" client sits on the isolated dmz
+# network and CANNOT. Docker keeps the two networks separated by default, the
+# same way a correctly segmented enterprise keeps the DMZ away from internal
+# servers. See README.md Exercise 5.
+#
+# No host ports are published and no host directories are mounted.
+
+name: sec100-m11-segmentation
+
+services:
+  vault:
+    image: python:3.12-alpine
+    container_name: m11-vault
+    networks:
+      - internal
+    # Create the flag file, then serve the directory over HTTP on 8080.
+    command: >
+      sh -c "mkdir -p /srv &&
+             echo 'FLAG{internal_segment_reachable}' > /srv/flag &&
+             cd /srv &&
+             python -m http.server 8080"
+
+  trusted:
+    image: python:3.12-alpine
+    container_name: m11-trusted
+    networks:
+      - internal          # same segment as the vault -> reachable
+    command: sh -c "sleep infinity"
+
+  dmzhost:
+    image: python:3.12-alpine
+    container_name: m11-dmzhost
+    networks:
+      - dmz               # isolated segment -> the vault is unreachable
+    command: sh -c "sleep infinity"
+
+networks:
+  internal:
+    driver: bridge
+  dmz:
+    driver: bridge

@@ -1,0 +1,67 @@
+# SEC-100 Module 11 — your answer sheet.
+#
+# Fill in the value after each "=" sign, then check your work with:
+#     python3 check.py
+#
+# Rules:
+#   - IP / CIDR answers: write them exactly, e.g. 172.16.0.0 or 172.16.0.0/24
+#   - zone answers: use a zone KEY from network.md (edge, dmz, server, data,
+#     workstation, vpn, management, guest)
+#   - flow answers: write allow or deny
+#   - host answers: write the host name, e.g. WEB01 (case is ignored)
+#   - number answers: write just the number
+#   - leave the "FLAG{...}" answers exactly as retrieved
+# Blank answers are treated as "not yet attempted".
+
+### Exercise 1 — subnet math (see network.md "Zones and subnets")
+# Network address of the building-A workstation subnet (172.16.50.0/24):
+q1_net_vlan50 =
+# Broadcast address of the DMZ subnet (172.16.20.0/24):
+q2_broadcast_dmz =
+# How many USABLE host addresses in any /24?
+q3_usable_slash24 =
+# How many USABLE host addresses in the edge block 198.51.100.0/29?
+q4_usable_edge =
+# Which subnet (in CIDR) does DB02's address 172.16.40.11 belong to?
+q5_subnet_of_db02 =
+
+### Exercise 2 — zone assignment (which zone KEY does each host belong to?)
+z_mx01 =
+z_dhcp01 =
+z_db02 =
+z_idrac01 =
+z_vpn_user =
+z_guest =
+
+### Exercise 3 — flow classification (allow or deny, per the design principles)
+# Internet -> WEB01 tcp/443
+f_internet_web443 =
+# Internet -> DB01 tcp/3306
+f_internet_db3306 =
+# Workstation -> PROXY01 tcp/3128
+f_wks_proxy =
+# Workstation -> DB01 tcp/3306 (directly)
+f_wks_db_direct =
+# Guest Wi-Fi -> FILE01 tcp/445
+f_guest_file =
+# APP01 -> DB01 tcp/3306
+f_app_db =
+
+### Exercise 4 — the segmentation weakness
+# Which host bridges two trust zones and bypasses the firewall?
+weakness_host =
+# Which of that host's IP addresses is the one that should not exist
+# (the interface that lands it in the internal server tier)?
+weakness_bypass_ip =
+
+### Exercise 5 — container segmentation demo (see README Exercise 5)
+# The flag you retrieved from the vault using the "trusted" client:
+docker_flag =
+
+### Exercise 6 — capstone remediation
+# If WEB01 genuinely must call ONE internal service, you keep its DMZ
+# interface and remove the internal one, then add a single tightly-scoped
+# firewall rule for that one flow. Fill in that minimal rule:
+capstone_allowed_src =
+capstone_allowed_dst =
+capstone_allowed_port =
