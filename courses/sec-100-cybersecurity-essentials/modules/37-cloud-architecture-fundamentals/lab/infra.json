@@ -1,0 +1,79 @@
+{
+  "_comment": "Terraform-plan-style description of Northwind Retail's 'storefront' VPC. This is the design under review. It contains SEVERAL deliberate security misconfigurations. Do not treat it as a reference.",
+  "account": "northwind-storefront",
+  "region": "us-east-1",
+  "vpc": {
+    "name": "storefront-vpc",
+    "cidr": "10.0.0.0/16"
+  },
+  "subnets": [
+    { "name": "public-a",  "cidr": "10.0.1.0/24",  "az": "us-east-1a", "public": true },
+    { "name": "public-b",  "cidr": "10.0.2.0/24",  "az": "us-east-1b", "public": true },
+    { "name": "app-a",     "cidr": "10.0.11.0/24", "az": "us-east-1a", "public": false },
+    { "name": "app-b",     "cidr": "10.0.12.0/24", "az": "us-east-1b", "public": false }
+  ],
+  "security_groups": [
+    {
+      "name": "lb-sg",
+      "description": "public load balancer",
+      "ingress": [
+        { "port": 443, "protocol": "tcp", "cidr": "0.0.0.0/0" },
+        { "port": 80,  "protocol": "tcp", "cidr": "0.0.0.0/0" }
+      ]
+    },
+    {
+      "name": "web-sg",
+      "description": "application servers",
+      "ingress": [
+        { "port": 443, "protocol": "tcp", "source_sg": "lb-sg" },
+        { "port": 22,  "protocol": "tcp", "cidr": "0.0.0.0/0" }
+      ]
+    },
+    {
+      "name": "db-sg",
+      "description": "database",
+      "ingress": [
+        { "port": 5432, "protocol": "tcp", "cidr": "0.0.0.0/0" }
+      ]
+    }
+  ],
+  "load_balancers": [
+    { "name": "storefront-lb", "subnet": "public-a", "security_group": "lb-sg", "scheme": "internet-facing" }
+  ],
+  "instances": [
+    { "name": "web-1", "subnet": "app-a", "security_group": "web-sg", "type": "t3.small" },
+    { "name": "web-2", "subnet": "app-b", "security_group": "web-sg", "type": "t3.small" }
+  ],
+  "databases": [
+    {
+      "name": "app-db",
+      "engine": "postgres",
+      "subnet": "public-a",
+      "security_group": "db-sg",
+      "encrypted": false,
+      "publicly_accessible": true
+    }
+  ],
+  "buckets": [
+    {
+      "name": "northwind-storefront-assets",
+      "encryption": "none",
+      "block_public_access": false
+    }
+  ],
+  "iam_roles": [
+    {
+      "name": "app-role",
+      "assumed_by": "ec2",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          { "Sid": "DoEverything", "Effect": "Allow", "Action": "*", "Resource": "*" }
+        ]
+      }
+    }
+  ],
+  "logging": {
+    "cloudtrail_enabled": false
+  }
+}

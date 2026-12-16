@@ -1,0 +1,99 @@
+{
+  "_comment": "Reference SECURE redesign of Northwind Retail's 'storefront' VPC. Passes all seven check.py rules. Key changes: database moved to private data subnets (not public, not publicly accessible, encrypted); SSH scoped to the bastion SG; DB port reachable only from the app SG; bucket encrypted + block public access; IAM role scoped to least privilege; audit logging enabled.",
+  "account": "northwind-storefront",
+  "region": "us-east-1",
+  "vpc": {
+    "name": "storefront-vpc",
+    "cidr": "10.0.0.0/16"
+  },
+  "subnets": [
+    { "name": "public-a",  "cidr": "10.0.1.0/24",  "az": "us-east-1a", "public": true },
+    { "name": "public-b",  "cidr": "10.0.2.0/24",  "az": "us-east-1b", "public": true },
+    { "name": "app-a",     "cidr": "10.0.11.0/24", "az": "us-east-1a", "public": false },
+    { "name": "app-b",     "cidr": "10.0.12.0/24", "az": "us-east-1b", "public": false },
+    { "name": "data-a",    "cidr": "10.0.21.0/24", "az": "us-east-1a", "public": false },
+    { "name": "data-b",    "cidr": "10.0.22.0/24", "az": "us-east-1b", "public": false }
+  ],
+  "security_groups": [
+    {
+      "name": "lb-sg",
+      "description": "public load balancer",
+      "ingress": [
+        { "port": 443, "protocol": "tcp", "cidr": "0.0.0.0/0" }
+      ]
+    },
+    {
+      "name": "bastion-sg",
+      "description": "jump host, admin access from the corporate VPN only",
+      "ingress": [
+        { "port": 22, "protocol": "tcp", "cidr": "203.0.113.10/32" }
+      ]
+    },
+    {
+      "name": "web-sg",
+      "description": "application servers",
+      "ingress": [
+        { "port": 443, "protocol": "tcp", "source_sg": "lb-sg" },
+        { "port": 22,  "protocol": "tcp", "source_sg": "bastion-sg" }
+      ]
+    },
+    {
+      "name": "db-sg",
+      "description": "database",
+      "ingress": [
+        { "port": 5432, "protocol": "tcp", "source_sg": "web-sg" }
+      ]
+    }
+  ],
+  "load_balancers": [
+    { "name": "storefront-lb", "subnet": "public-a", "security_group": "lb-sg", "scheme": "internet-facing" }
+  ],
+  "instances": [
+    { "name": "bastion", "subnet": "public-a", "security_group": "bastion-sg", "type": "t3.micro" },
+    { "name": "web-1",   "subnet": "app-a",    "security_group": "web-sg",     "type": "t3.small" },
+    { "name": "web-2",   "subnet": "app-b",    "security_group": "web-sg",     "type": "t3.small" }
+  ],
+  "databases": [
+    {
+      "name": "app-db",
+      "engine": "postgres",
+      "subnet": "data-a",
+      "security_group": "db-sg",
+      "encrypted": true,
+      "publicly_accessible": false
+    }
+  ],
+  "buckets": [
+    {
+      "name": "northwind-storefront-assets",
+      "encryption": "aws:kms",
+      "block_public_access": true
+    }
+  ],
+  "iam_roles": [
+    {
+      "name": "app-role",
+      "assumed_by": "ec2",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "ReadAssetsBucket",
+            "Effect": "Allow",
+            "Action": ["s3:GetObject"],
+            "Resource": "arn:aws:s3:::northwind-storefront-assets/*"
+          },
+          {
+            "Sid": "ReadDbSecret",
+            "Effect": "Allow",
+            "Action": ["secretsmanager:GetSecretValue"],
+            "Resource": "arn:aws:secretsmanager:us-east-1:111122223333:secret:app-db-credentials-*"
+          }
+        ]
+      }
+    }
+  ],
+  "logging": {
+    "cloudtrail_enabled": true
+  }
+}
