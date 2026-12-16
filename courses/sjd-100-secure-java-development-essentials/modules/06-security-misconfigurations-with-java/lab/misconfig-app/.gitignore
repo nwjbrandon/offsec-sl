@@ -1,0 +1,8 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+# Never commit real secrets. The real APP_API_KEY is injected from the
+# environment at runtime; keep any local env file out of version control.
+.env

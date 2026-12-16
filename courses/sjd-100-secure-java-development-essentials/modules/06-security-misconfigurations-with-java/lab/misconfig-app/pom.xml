@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      SJD-100 Module 06 lab. Tiny, self-contained, learner-owned web app.
+      Pinned toolchain:  Temurin (Eclipse Adoptium) JDK 21 LTS  +  Maven 3.9.x
+                         Spring Boot 3.3.5  (Spring Framework 6.1.x + embedded
+                         Tomcat 10.1.x + JUnit 5.10.x via starter-test)
+                         Spring Boot Actuator (the management plane you harden)
+      Everything below is pinned so the build is reproducible.
+
+      This app ships DELIBERATELY MISCONFIGURED. Run it on YOUR OWN machine
+      only; there is no remote target. The lab is build-then-fix: you identify
+      each misconfiguration and harden the configuration until the tests pass.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.5</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>misconfig-app</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Spring MVC + an embedded Tomcat so you can run the app locally. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Actuator: production-ready management endpoints under /actuator.
+             As shipped (see application.properties) ALL of them are exposed
+             with no authentication. Exercise 2 locks them down. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Spring Boot test starter: JUnit 5 (Jupiter) + MockMvc + Hamcrest.
+             The hardening tests use MockMvc, so NO port is bound and NO browser
+             is needed; `mvn test` is fully offline-capable after the first
+             dependency download. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Lets you run the app with:  mvn spring-boot:run -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+            <!--
+              SpotBugs + FindSecBugs: the SAST (Static Application Security
+              Testing) linter used in the "Detection and mitigation" exercise.
+              FindSecBugs ships detectors for insecure patterns (XXE sinks,
+              deserialization, etc.). Run it with:
+                  mvn spotbugs:check   (fails the build on findings)
+                  mvn spotbugs:gui     (opens the findings viewer)
+              Be aware: SAST is ONE layer. Many misconfigurations in this lab
+              live in application.properties, which SAST does not read -- that
+              is the lesson (config review and runtime checks are needed too).
+            -->
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+                <version>4.8.5.0</version>
+                <configuration>
+                    <effort>Max</effort>
+                    <threshold>Low</threshold>
+                    <includeTests>false</includeTests>
+                    <plugins>
+                        <plugin>
+                            <groupId>com.h3xstream.findsecbugs</groupId>
+                            <artifactId>findsecbugs-plugin</artifactId>
+                            <version>1.13.0</version>
+                        </plugin>
+                    </plugins>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
