@@ -1,0 +1,75 @@
+# Fixture adapter: bravo
+# Captured reference: Kali Linux 2025.3, kernel 6.12.0-kali1-amd64.
+# CANNED, offline fixture. This is a PCIe card, so it appears under lspci, not
+# lsusb. Section markers (=== name ===) are read by fixtures.sh.
+
+=== lsusb ===
+# (no entry: this is a PCIe device, not USB)
+
+=== lspci ===
+00:14.3 Network controller [0280]: Intel Corporation Wi-Fi 6E AX210/AX211/AX411 160MHz [8086:2725] (rev 1a)
+	Subsystem: Intel Corporation Wi-Fi 6E AX210 160MHz [8086:0024]
+	Kernel driver in use: iwlwifi
+	Kernel modules: iwlwifi
+
+=== dmesg ===
+iwlwifi 0000:00:14.3: enabling device (0000 -> 0002)
+iwlwifi 0000:00:14.3: Detected crf-id 0x400410, cnv-id 0x80400 wfpm id 0x80000020
+iwlwifi 0000:00:14.3: PCI dev 2725/0024, rev=0x420, rfid=0x10d000
+iwlwifi 0000:00:14.3: loaded firmware version 83.e85e5cd6.0 ty-a0-gf-a0-83.ucode op_mode iwlmvm
+iwlwifi 0000:00:14.3: Detected Intel(R) Wi-Fi 6E AX210 160MHz
+iwlwifi 0000:00:14.3 wlp0s20f3: renamed from wlan0
+
+=== ethtool ===
+driver: iwlwifi
+version: 6.12.0-kali1-amd64
+firmware-version: 83.e85e5cd6.0 ty-a0-gf-a0-83.ucode
+expansion-rom-version:
+bus-info: 0000:00:14.3
+supports-statistics: yes
+supports-test: no
+supports-eeprom-access: no
+supports-register-dump: no
+supports-priv-flags: no
+
+=== sysfs ===
+# readlink -f /sys/class/net/wlp0s20f3/device/driver
+/sys/bus/pci/drivers/iwlwifi
+# cat /sys/class/net/wlp0s20f3/device/vendor
+0x8086
+# cat /sys/class/net/wlp0s20f3/device/device
+0x2725
+# cat /sys/class/net/wlp0s20f3/device/modalias
+pci:v00008086d00002725sv00008086sd00000024bc02sc80i00
+# grep -E 'DRIVER|PCI_ID' /sys/class/net/wlp0s20f3/device/uevent
+DRIVER=iwlwifi
+PCI_ID=8086:2725
+# cat /sys/class/net/wlp0s20f3/phy80211/name
+phy0
+
+=== iw-phy ===
+Wiphy phy0
+	wiphy index: 0
+	max # scan SSIDs: 20
+	Supported interface modes:
+		 * managed
+		 * monitor
+		 * P2P-client
+		 * P2P-GO
+	software interface modes (can always be added):
+		 * monitor
+	valid interface combinations:
+		 * #{ managed } <= 1, #{ AP, P2P-client, P2P-GO } <= 1,
+		   #{ monitor } <= 1, total <= 3, #channels <= 2
+	Supported extended features:
+		 * [ DFS_CONCURRENT ]: DFS channel concurrent
+
+=== modinfo ===
+filename:       /lib/modules/6.12.0-kali1-amd64/kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko.xz
+firmware:       iwlwifi-ty-a0-gf-a0-83.ucode
+license:        GPL
+description:    Intel(R) Wireless WiFi driver for Linux
+author:         Intel Corporation
+intree:         Y
+depends:        cfg80211
+vermagic:       6.12.0-kali1-amd64 SMP preempt mod_unload modversions

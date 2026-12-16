@@ -1,0 +1,89 @@
+# Fixture adapter: charlie
+# Captured reference: Kali Linux 2025.3, kernel 6.12.0-kali1-amd64.
+# CANNED, offline fixture. USB dual-band adapter running an OUT-OF-TREE DKMS
+# driver. Section markers (=== name ===) are read by fixtures.sh.
+
+=== lsusb ===
+Bus 001 Device 008: ID 0bda:8812 Realtek Semiconductor Corp. RTL8812AU 802.11a/b/g/n/ac 2T2R DB WLAN Adapter
+
+=== lsusb-t ===
+/:  Bus 01.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/8p, 480M
+    |__ Port 2: Dev 8, If 0, Class=Vendor Specific, Driver=8812au, 480M
+
+=== usb-devices ===
+T:  Bus=01 Lev=01 Prnt=01 Port=01 Cnt=01 Dev#=  8 Spd=480 MxCh= 0
+D:  Ver= 2.10 Cls=00(>ifc ) Sub=00 Prot=00 MxPS=64 #Cfgs=  1
+P:  Vendor=0bda ProdID=8812 Rev=02.00
+S:  Manufacturer=Realtek
+S:  Product=802.11n NIC
+C:  #Ifs= 1 Cfg#= 1 Atr=a0 MxPwr=500mA
+I:  If#=0x0 Alt= 0 #EPs= 7 Cls=ff(vend.) Sub=ff Prot=ff Driver=8812au
+
+=== dmesg ===
+usb 1-2: new high-speed USB device number 8 using xhci_hcd
+usb 1-2: New USB device found, idVendor=0bda, idProduct=8812, bcdDevice= 2.00
+usb 1-2: Product: 802.11n NIC
+usb 1-2: Manufacturer: Realtek
+8812au: module using GPL-only symbols uses symbols from proprietary module
+8812au: loading out-of-tree module taints kernel.
+8812au: module verification failed: signature and/or required key missing - tainting kernel
+8812au 1-2:1.0: rtw_sw_init
+8812au 1-2:1.0: Firmware: rtl8812au_fw built at driver compile time (no separate blob)
+8812au 1-2:1.0 wlx00c0ca987654: renamed from wlan0
+
+=== ethtool ===
+driver: 8812au
+version: 5.13.6
+firmware-version: N/A
+expansion-rom-version:
+bus-info: usb-0000:00:14.0-2
+supports-statistics: no
+supports-test: no
+supports-eeprom-access: no
+supports-register-dump: no
+supports-priv-flags: no
+
+=== sysfs ===
+# readlink -f /sys/class/net/wlx00c0ca987654/device/driver
+/sys/bus/usb/drivers/8812au
+# cat /sys/class/net/wlx00c0ca987654/device/modalias
+usb:v0BDAp8812d0200dc00dsc00dp00icFFiscFFipFFin00
+# grep -E 'DRIVER|PRODUCT' /sys/class/net/wlx00c0ca987654/device/uevent
+DRIVER=8812au
+PRODUCT=bda/8812/200
+# cat /sys/class/net/wlx00c0ca987654/phy80211/name
+phy0
+# cat /sys/class/net/wlx00c0ca987654/address
+00:c0:ca:98:76:54
+
+=== iw-phy ===
+Wiphy phy0
+	wiphy index: 0
+	max # scan SSIDs: 9
+	Supported interface modes:
+		 * managed
+		 * AP
+		 * monitor
+	software interface modes (can always be added):
+		 * monitor
+	valid interface combinations:
+		 * #{ managed, AP } <= 2, #{ monitor } <= 1, total <= 2,
+		   #channels <= 1
+	Band 1:
+		Frequencies:
+			* 2412 MHz [1]
+			* 2437 MHz [6]
+	Band 2:
+		Frequencies:
+			* 5180 MHz [36]
+			* 5745 MHz [149]
+
+=== modinfo ===
+filename:       /lib/modules/6.12.0-kali1-amd64/updates/dkms/8812au.ko
+version:        5.13.6
+license:        GPL
+description:    Realtek 802.11ac wireless network adapter (RTL8812AU/RTL8821AU)
+author:         Realtek Semiconductor Corp.
+depends:        cfg80211
+vermagic:       6.12.0-kali1-amd64 SMP preempt mod_unload modversions
+# NOTE: no "intree:" field is present for this module.

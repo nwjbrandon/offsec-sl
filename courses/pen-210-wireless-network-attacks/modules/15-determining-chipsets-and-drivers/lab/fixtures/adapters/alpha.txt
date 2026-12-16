@@ -1,0 +1,93 @@
+# Fixture adapter: alpha
+# Captured reference: Kali Linux 2025.3, kernel 6.12.0-kali1-amd64.
+# This is a CANNED, offline fixture. No hardware is present; the text below is
+# what the listed commands WOULD have printed for this adapter. Section markers
+# (=== name ===) are read by fixtures.sh; leave them in place.
+
+=== lsusb ===
+Bus 001 Device 006: ID 0cf3:9271 Qualcomm Atheros Communications, Inc. AR9271 802.11n
+
+=== lsusb-t ===
+/:  Bus 01.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/8p, 480M
+    |__ Port 4: Dev 6, If 0, Class=Vendor Specific, Driver=ath9k_htc, 480M
+
+=== usb-devices ===
+T:  Bus=01 Lev=01 Prnt=01 Port=03 Cnt=01 Dev#=  6 Spd=480 MxCh= 0
+D:  Ver= 2.00 Cls=ff(vend.) Sub=ff Prot=ff MxPS=64 #Cfgs=  1
+P:  Vendor=0cf3 ProdID=9271 Rev=01.08
+S:  Manufacturer=ATHEROS
+S:  Product=UB91C
+S:  SerialNumber=12345
+C:  #Ifs= 1 Cfg#= 1 Atr=80 MxPwr=500mA
+I:  If#=0x0 Alt= 0 #EPs= 6 Cls=ff(vend.) Sub=ff Prot=ff Driver=ath9k_htc
+
+=== dmesg ===
+usb 1-4: new high-speed USB device number 6 using xhci_hcd
+usb 1-4: New USB device found, idVendor=0cf3, idProduct=9271, bcdDevice= 1.08
+usb 1-4: New USB device strings: Mfr=16, Product=32, SerialNumber=48
+usb 1-4: Product: UB91C
+usb 1-4: Manufacturer: ATHEROS
+usb 1-4: SerialNumber: 12345
+usb 1-4: ath9k_htc: Firmware htc_9271-1.4.0.fw requested
+usb 1-4: ath9k_htc: Transferred FW: htc_9271-1.4.0.fw, size: 51272
+ath9k_htc 1-4:1.0: ath9k_htc: HTC initialized with 33 credits
+ieee80211 phy0: Atheros AR9271 Rev:1
+ath9k_htc 1-4:1.0 wlan0: renamed from wlan0
+
+=== ethtool ===
+driver: ath9k_htc
+version: 6.12.0-kali1-amd64
+firmware-version: 1.4
+expansion-rom-version:
+bus-info: 1-4:1.0
+supports-statistics: yes
+supports-test: no
+supports-eeprom-access: no
+supports-register-dump: no
+supports-priv-flags: no
+
+=== sysfs ===
+# readlink -f /sys/class/net/wlan0/device/driver
+/sys/bus/usb/drivers/ath9k_htc
+# cat /sys/class/net/wlan0/device/modalias
+usb:v0CF3p9271d0108dcFFdscFFdpFFicFFiscFFipFFin00
+# grep -E 'DRIVER|PRODUCT' /sys/class/net/wlan0/device/uevent
+DRIVER=ath9k_htc
+PRODUCT=cf3/9271/108
+# cat /sys/class/net/wlan0/phy80211/name
+phy0
+# cat /sys/class/net/wlan0/address
+00:c0:ca:11:22:33
+
+=== iw-phy ===
+Wiphy phy0
+	wiphy index: 0
+	max # scan SSIDs: 4
+	Supported interface modes:
+		 * IBSS
+		 * managed
+		 * AP
+		 * AP/VLAN
+		 * monitor
+		 * mesh point
+	software interface modes (can always be added):
+		 * monitor
+	valid interface combinations:
+		 * #{ managed } <= 2048, #{ AP, mesh point } <= 8,
+		   #{ monitor } <= 1, total <= 2048, #channels <= 1
+	Band 1:
+		Frequencies:
+			* 2412 MHz [1] (20.0 dBm)
+			* 2437 MHz [6] (20.0 dBm)
+			* 2462 MHz [11] (20.0 dBm)
+
+=== modinfo ===
+filename:       /lib/modules/6.12.0-kali1-amd64/kernel/drivers/net/wireless/ath/ath9k/ath9k_htc.ko.xz
+firmware:       ath9k_htc/htc_9271-1.4.0.fw
+firmware:       ath9k_htc/htc_7010-1.4.0.fw
+license:        Dual BSD/GPL
+description:    Atheros driver 802.11n HTC based wireless devices
+author:         Atheros Communications
+intree:         Y
+depends:        mac80211,ath9k_common,ath,cfg80211,ath9k_hw
+vermagic:       6.12.0-kali1-amd64 SMP preempt mod_unload modversions

@@ -1,0 +1,71 @@
+# Fixture adapter: delta
+# Captured reference: Raspberry Pi OS / Kali ARM, kernel 6.12 LTS.
+# CANNED, offline fixture. Onboard radio on the SDIO/MMC bus (NOT USB, NOT PCI),
+# so it appears under neither lsusb nor lspci. Section markers (=== name ===)
+# are read by fixtures.sh.
+
+=== lsusb ===
+# (no entry: this radio is on the SDIO/MMC bus, not USB)
+
+=== lspci ===
+# (no entry: this radio is on the SDIO/MMC bus, not PCI)
+
+=== dmesg ===
+brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43430-sdio for chip BCM43430/1
+brcmfmac mmc1:0001:1: Direct firmware load for brcm/brcmfmac43430-sdio.raspberrypi,3-model-b.bin failed with error -2
+brcmfmac mmc1:0001:1: Direct firmware load for brcm/brcmfmac43430-sdio.bin succeeded
+brcmfmac: brcmf_c_process_clm_blob: no clm_blob available (err=-2), device may have limited channels available
+brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM43430/1 wl0: Jan 30 2023 20:10:33 version 7.45.98.120 (test) FWID 01-abcd1234
+brcmfmac mmc1:0001:1 wlan0: renamed from wlan0
+
+=== ethtool ===
+driver: brcmfmac
+version: 6.12.0
+firmware-version: 01-abcd1234
+expansion-rom-version:
+bus-info: mmc1:0001:1
+supports-statistics: yes
+supports-test: no
+supports-eeprom-access: no
+supports-register-dump: no
+supports-priv-flags: no
+
+=== sysfs ===
+# readlink -f /sys/class/net/wlan0/device/driver
+/sys/bus/sdio/drivers/brcmfmac
+# cat /sys/class/net/wlan0/device/modalias
+sdio:c00v02D0d0000
+# grep -E 'DRIVER' /sys/class/net/wlan0/device/uevent
+DRIVER=brcmfmac
+# cat /sys/class/net/wlan0/phy80211/name
+phy0
+# cat /sys/class/net/wlan0/address
+b8:27:eb:aa:bb:cc
+
+=== iw-phy ===
+Wiphy phy0
+	wiphy index: 0
+	max # scan SSIDs: 10
+	Supported interface modes:
+		 * managed
+		 * AP
+		 * P2P-client
+		 * P2P-GO
+		 * P2P-device
+	software interface modes (can always be added):
+	valid interface combinations:
+		 * #{ managed } <= 1, #{ AP } <= 1, #{ P2P-client, P2P-GO } <= 1,
+		   total <= 3, #channels <= 1
+	Supported commands:
+		 * connect
+		 * disconnect
+
+=== modinfo ===
+filename:       /lib/modules/6.12.0/kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko.xz
+firmware:       brcm/brcmfmac43430-sdio.bin
+license:        Dual BSD/GPL
+description:    Broadcom 802.11 wireless LAN fullmac driver.
+author:         Broadcom Corporation
+intree:         Y
+depends:        cfg80211,brcmutil
+vermagic:       6.12.0 SMP preempt mod_unload modversions
