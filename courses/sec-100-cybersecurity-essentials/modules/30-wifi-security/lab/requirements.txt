@@ -1,0 +1,4 @@
+# Pinned dependency for generate_wifi_capture.py (the OFFLINE capture generator).
+# Install in a virtualenv:
+#   python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt
+scapy==2.6.1
