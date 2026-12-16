@@ -1,0 +1,25 @@
+# CoreDNS config for the Module 08 egress lab. This models the INTERNAL RECURSIVE RESOLVER:
+#   - it is the only thing the client is allowed to send DNS to,
+#   - it logs EVERY query (this log is where you detect DNS tunnelling),
+#   - it forwards the attacker-controlled zone upstream, exactly as a real recursive resolver
+#     would forward `*.t.evil.lab` to whatever name server is authoritative for it.
+#
+# There is no real internet: any name outside the tunnel zone returns NXDOMAIN.
+
+# The attacker's zone. A recursive resolver forwards these to the authoritative NS (the attacker
+# container on the "internet" network). This is the covert channel: the client never talks to the
+# attacker directly; the resolver relays every encoded label for it.
+t.evil.lab:53 {
+    log
+    errors
+    forward . 172.29.0.20:53
+}
+
+# Everything else: no upstream internet, so deny by returning NXDOMAIN. Still logged.
+.:53 {
+    log
+    errors
+    template IN ANY {
+        rcode NXDOMAIN
+    }
+}

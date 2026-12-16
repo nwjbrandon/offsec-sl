@@ -1,0 +1,79 @@
+# Self-contained model of an enterprise egress stack, for PEN-300 Module 08.
+#
+# Two private networks, BOTH internal:true => there is NO route to the real internet.
+#   corp  (172.28.0.0/24): the internal LAN. The `client` lives here and ONLY here.
+#   inet  (172.29.0.0/24): stands in for "the internet". The `attacker` (C2) lives here.
+#
+# The client shares no network with the attacker, so it CANNOT reach it directly (that is the
+# "perimeter firewall / default-deny egress"). The only bridges between the two networks are:
+#   proxy    (Squid)   -> the sanctioned web egress chokepoint (80/443)
+#   resolver (CoreDNS) -> the sanctioned DNS egress chokepoint (53)
+#
+# Pin by digest for true reproducibility: run `docker compose pull`, then `docker images --digests`
+# and replace each tag below with image@sha256:...  Tags on these repos move over time.
+#
+# One-time: `docker compose pull` needs internet. After that, `up` runs fully offline.
+
+services:
+  proxy:
+    image: ubuntu/squid:6.6-24.04_edge
+    container_name: nf-proxy
+    volumes:
+      - ./configs/squid.conf:/etc/squid/squid.conf:ro
+    # Squid resolves these lab hosts from /etc/hosts (hosts_file in squid.conf). All point at the
+    # attacker; the squid ACL policy, not DNS, decides allow/deny.
+    extra_hosts:
+      - "allowed-cdn.lab:172.29.0.20"
+      - "updates.lab:172.29.0.20"
+      - "c2.evil.lab:172.29.0.20"
+    networks:
+      corp:
+        ipv4_address: 172.28.0.2
+      inet:
+        ipv4_address: 172.29.0.2
+
+  resolver:
+    image: coredns/coredns:1.11.3
+    container_name: nf-resolver
+    command: ["-conf", "/etc/coredns/Corefile"]
+    volumes:
+      - ./configs/Corefile:/etc/coredns/Corefile:ro
+    networks:
+      corp:
+        ipv4_address: 172.28.0.3
+      inet:
+        ipv4_address: 172.29.0.3
+
+  attacker:
+    image: python:3.12-slim-bookworm
+    container_name: nf-attacker
+    command: ["python", "/opt/attacker/run.py"]
+    volumes:
+      - ./src/attacker:/opt/attacker:ro
+      - ./certs:/opt/attacker/certs:ro
+    networks:
+      inet:
+        ipv4_address: 172.29.0.20
+
+  client:
+    image: python:3.12-slim-bookworm
+    container_name: nf-client
+    command: ["sleep", "infinity"]
+    tty: true
+    volumes:
+      - ./src/client:/opt/client:ro
+    networks:
+      corp:
+        ipv4_address: 172.28.0.10
+
+networks:
+  corp:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+  inet:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.29.0.0/24
