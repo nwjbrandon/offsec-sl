@@ -1,0 +1,26 @@
+# Capstone flag manifest
+#
+# Five objective flags for the Module 17 engagement. You (as game master) run place-flags.ps1 /
+# place-flags.sh to drop these on YOUR OWN GOAD hosts during setup. Read this file so you know WHAT
+# you are retrieving and the access level each requires -- but do not read the flag *values* on the
+# hosts now; the point of the engagement is to reach them through the chain.
+#
+# The scripts generate each flag's value as a random token at plant time and write it to the path
+# below. Values are not stored here. A flag is "captured" when you read its file through the access
+# level named in min_access, from the attack chain -- not by reading it as the game master.
+#
+# Format: id | host(role) | path | min_access (who must you be to read it) | maps_to_stage
+#
+# --- GOAD v3 topology ---
+FLAG1 | castelblack (forest-A member)          | C:\Users\Public\flag1.txt                 | any domain user session on the host   | Stage 1
+FLAG2 | castelblack (forest-A member)          | C:\Windows\System32\config\flag2.txt      | local SYSTEM / administrator           | Stage 4
+FLAG3 | braavos or castelblack (SQL host)      | <SQL data dir>\flag3.txt                  | MSSQL service-account context          | Stage 5
+FLAG4 | kingslanding (forest-A root DC)        | C:\Windows\flag4.txt                      | Domain Admin (sevenkingdoms.local)     | Stage 6
+FLAG5 | meereen (forest-B DC)                  | C:\Windows\flag5.txt                      | privilege via forest trust (essos)     | Stage 7
+#
+# --- hand-built fallback (corp.local), used only if you cannot run GOAD ---
+# FLAG1 | WS (Win10)      | C:\Users\Public\flag1.txt            | any domain user       | Stage 1
+# FLAG2 | WS (Win10)      | C:\Windows\System32\config\flag2.txt | local SYSTEM          | Stage 4
+# FLAG3 | Ubuntu (MSSQL)  | /var/opt/mssql/flag3.txt             | mssql service context | Stage 5
+# FLAG4 | DC (Win2022)    | C:\Windows\flag4.txt                 | Domain Admin          | Stage 6
+# FLAG5 | (not reproducible on single-domain fallback -- Stage 7 is a stretch goal)
