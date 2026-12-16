@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Logback configuration for the SJD-100 Module 02 lab.
+
+  The console pattern is deliberately explicit so you can SEE what ends up in
+  a log line. Note what the pattern does and does NOT include:
+    - %d{...}  timestamp (always log WHEN)
+    - %-5level the severity (INFO / WARN / ERROR)
+    - %logger  which class emitted the event (the "where")
+    - %msg     your message (the "what") -- the one field attackers influence
+    - %n       a platform newline
+
+  Logback writes each event as ONE line ending in %n. If untrusted text inside
+  %msg contains its own newline, it will LOOK like a second, separate log line.
+  That is log injection (CWE-117), and the pattern alone cannot stop it: the
+  code that builds %msg must neutralize the input first.
+-->
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Default to INFO. Security events (auth success/failure, access denied)
+         are logged at INFO/WARN; unexpected failures at ERROR. -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" />
+    </root>
+</configuration>
