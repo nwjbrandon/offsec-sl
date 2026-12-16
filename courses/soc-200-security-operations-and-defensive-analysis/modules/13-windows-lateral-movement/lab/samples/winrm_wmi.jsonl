@@ -1,0 +1,6 @@
+{"Channel":"Microsoft-Windows-WinRM/Operational","EventID":91,"Host":"SRV-FILE01","UtcTime":"2026-12-15T09:30:11Z","Message":"WSMan session created","User":"CORP\\tadmin","SourceIp":"10.10.10.40"}
+{"Channel":"Microsoft-Windows-WMI-Activity/Operational","EventID":5857,"Host":"SRV-APP01","UtcTime":"2026-12-15T10:16:21Z","ProviderName":"CIMWin32","HostProcess":"wmiprvse.exe","ClientMachine":"WS-FIN02","User":"CORP\\svc-backup","Operation":"Provider::CreateInstanceEnum Win32_Process"}
+{"Channel":"Microsoft-Windows-WinRM/Operational","EventID":91,"Host":"SRV-DB01","UtcTime":"2026-12-15T10:18:46Z","Message":"WSMan session created","User":"CORP\\svc-backup","SourceIp":"10.10.10.52"}
+{"Channel":"Microsoft-Windows-WinRM/Operational","EventID":168,"Host":"SRV-DB01","UtcTime":"2026-12-15T10:18:47Z","Message":"Received remoting command","User":"CORP\\svc-backup","SourceIp":"10.10.10.52"}
+{"Channel":"Microsoft-Windows-PowerShell/Operational","EventID":4104,"Host":"SRV-DB01","UtcTime":"2026-12-15T10:18:47Z","ScriptBlockText":"net group \"Domain Admins\" /domain","User":"CORP\\svc-backup"}
+{"Channel":"Microsoft-Windows-TerminalServices-LocalSessionManager/Operational","EventID":21,"Host":"DC01","UtcTime":"2026-12-15T10:22:12Z","Message":"Session logon succeeded","User":"CORP\\svc-backup","SourceNetworkAddress":"10.10.10.52"}

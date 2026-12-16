@@ -1,0 +1,1 @@
+{"Channel":"System","EventID":7045,"Host":"SRV-FILE01","UtcTime":"2026-12-15T10:14:04Z","ServiceName":"PSEXESVC","ImagePath":"%SystemRoot%\\PSEXESVC.exe","ServiceType":"user mode service","StartType":"demand start","AccountName":"LocalSystem"}
