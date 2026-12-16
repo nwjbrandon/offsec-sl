@@ -1,0 +1,78 @@
+# PEN-200 Module 16 - The Metasploit Framework lab
+#
+# A fully LOCAL, LEGAL range for learning the Metasploit workflow end to end:
+# search/use modules, configure options, get a session, run a post module,
+# generate a payload with msfvenom and catch it with multi/handler, and pivot
+# with Metasploit routes. THREE containers on TWO private bridge networks:
+#
+#   - kali       : pinned Kali attacker. You install and run metasploit-framework
+#                  and nmap here. Mounts ./wordlists read-only. It sits ONLY on
+#                  the "frontend" network, so it can reach the app server but NOT
+#                  the internal host (that is the whole point of the pivot).
+#   - appserver  : an intentionally weak Apache Tomcat 9 with the Manager app
+#                  reachable remotely and weak manager credentials (admin:tomcat).
+#                  This is the box you exploit with a real Metasploit module. It
+#                  sits on BOTH networks and is your pivot point.
+#   - internal   : an nginx host that serves a flag and is reachable ONLY from the
+#                  "backend" network - i.e. only through a session on appserver.
+#
+# Everything here is software you run against YOURSELF. NEVER point msfconsole,
+# msfvenom, nmap or any Metasploit module at a third-party host, a public IP, a
+# cloud login or any system you do not own. Metasploit exploitation of someone
+# else's system is a crime; the targets are local precisely so you can practise
+# freely and safely.
+#
+# PUBLISHING: only the Tomcat Manager is published, to LOOPBACK ONLY
+# (127.0.0.1:8080), so you can browse it from the host. Do NOT change this to
+# "0.0.0.0:" or a bare "PORT:PORT" form. The internal host is deliberately NOT
+# published - you only ever reach it by pivoting through appserver.
+services:
+  kali:
+    image: kalilinux/kali-rolling:latest
+    container_name: pen200-m16-kali
+    command: ["sleep", "infinity"]   # stay alive so you can `docker exec` in
+    init: true
+    tty: true
+    volumes:
+      - ./wordlists:/opt/wordlists:ro
+    networks:
+      - frontend
+
+  appserver:
+    build: ./targets/appserver
+    image: pen200-m16-appserver:local
+    container_name: pen200-m16-appserver
+    hostname: appserver
+    init: true
+    ports:
+      - "127.0.0.1:8080:8080"   # loopback only: http://127.0.0.1:8080/manager/html
+    networks:
+      frontend:
+        aliases:
+          - appserver.lab
+      backend:
+        aliases:
+          - appserver.internal
+
+  internal:
+    image: nginx:1.27-alpine
+    container_name: pen200-m16-internal
+    hostname: internal
+    init: true
+    volumes:
+      - ./targets/internal/html:/usr/share/nginx/html:ro
+    networks:
+      backend:
+        aliases:
+          - internal.lab
+    # NOTE: no `ports:` on purpose. This host is unreachable from your machine
+    # and from kali. You can only read its flag by routing through appserver.
+
+networks:
+  frontend:
+    name: pen200-m16-frontend
+    driver: bridge
+  backend:
+    name: pen200-m16-backend
+    driver: bridge
+    internal: true    # no outbound; kali is not attached, so it is pivot-only

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PEN-200 Module 16 lab: Manager context WITHOUT the RemoteAddrValve.
+     Stock Tomcat ships a valve here that allows only 127.0.0.1/::1, which would
+     block remote Metasploit modules. Removing it (LAB ONLY) exposes the Manager
+     to the lab network so you can practise the tomcat_mgr_* workflow. Never do
+     this on a real server - it is exactly the misconfiguration this module
+     teaches you to find and report. -->
+<Context antiResourceLocking="false" privileged="true" >
+</Context>
