@@ -1,0 +1,44 @@
+# rules.v4 - starting edge-firewall ruleset for "Northwind" (iptables-save subset)
+#
+# Scenario: this host (10.0.0.1) is the company's internet-facing gateway. It
+# also runs the public web server (80/443), an SSH service for the admin team,
+# and a MySQL database (3306) used only by internal hosts on 10.0.0.0/24.
+#
+#   Trusted admin workstation ... 192.0.2.10
+#   Internal network ........... 10.0.0.0/24
+#   Noisy scanner network ...... 203.0.113.0/24   (should never reach us)
+#   Known C2 server ............ 198.51.100.66     (malware "phones home" here)
+#   Distro update mirror ....... 192.0.2.200        (legitimate outbound 443)
+#
+# This ruleset WORKS but is NOT secure. Three problems are planted in it. You
+# will find and fix them in the lab. Do not read the answers first.
+#
+# Evaluate it with:
+#   python3 -I fwsim.py --rules rules.v4 --packets packets.txt
+
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+
+# Always allow loopback traffic (service talking to itself).
+-A INPUT -i lo -j ACCEPT
+
+# Allow return traffic for connections we already established.
+-A INPUT -p tcp -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A INPUT -p udp -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# Public web service: anyone on the internet may reach HTTP/HTTPS.
+-A INPUT -p tcp --dport 80 -j ACCEPT
+-A INPUT -p tcp --dport 443 -j ACCEPT
+
+# Intended to block the noisy scanner network from everything on this host.
+-A INPUT -s 203.0.113.0/24 -j DROP
+
+# Admin SSH.
+-A INPUT -p tcp --dport 22 -j ACCEPT
+
+# Internal database.
+-A INPUT -p tcp --dport 3306 -j ACCEPT
+
+COMMIT

@@ -1,0 +1,28 @@
+# docker-compose.yml - OPTIONAL live path for the firewalls lab.
+#
+# The reproducible primary path needs none of this: it is just Python +
+# fwsim.py on your host. Use this container only if you want to apply the same
+# rules to a REAL Linux kernel firewall with iptables.
+#
+# NET_ADMIN is required to modify kernel firewall rules. The rules live only
+# inside this throwaway container; nothing on your host is changed, and
+# `docker compose down` removes it entirely. Do not add --net=host.
+#
+# Start it:   docker compose run --rm fwlab
+# Inside:     iptables -L -n -v     (list)   /   see lab/README.md "Optional live path"
+
+services:
+  fwlab:
+    image: debian:12.8-slim          # pinned tag for reproducibility
+    cap_add:
+      - NET_ADMIN                     # allows iptables to edit kernel rules
+    working_dir: /lab
+    volumes:
+      - ./:/lab:ro                    # your ruleset files, read-only
+    command: >
+      bash -c "apt-get update -qq &&
+               apt-get install -y -qq iptables >/dev/null &&
+               echo 'iptables ready. Try: iptables -L -n -v' &&
+               exec bash"
+    stdin_open: true
+    tty: true

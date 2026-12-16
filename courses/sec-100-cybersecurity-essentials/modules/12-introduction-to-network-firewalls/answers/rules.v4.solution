@@ -1,0 +1,55 @@
+# rules.v4.solution - one hardened version of the Northwind edge ruleset.
+#
+# This is A correct answer, not the only one. Any ruleset that makes check.py
+# print all PASS is acceptable. Copy this over lab/rules.v4 to confirm it
+# passes, but try to reach it yourself first.
+#
+# What changed vs the starting ruleset:
+#   - The scanner DROP (203.0.113.0/24) was moved ABOVE the web-accept rules so
+#     it actually fires (first-match-wins).            [Exercise 2]
+#   - Egress is now default-deny: OUTPUT policy is DROP, with explicit allows
+#     for DNS, established return traffic, and the update mirror. The C2 server
+#     198.51.100.66 is therefore blocked with no special rule needed; an extra
+#     explicit DROP is kept as defence-in-depth and for logging.   [Exercise 3]
+#   - SSH is restricted to the admin workstation 192.0.2.10.         [Exercise 4]
+#   - MySQL is restricted to the internal network 10.0.0.0/24.       [Exercise 4]
+
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT DROP [0:0]
+
+# --- INPUT -------------------------------------------------------------------
+# Loopback.
+-A INPUT -i lo -j ACCEPT
+
+# Block the noisy scanner network first, before any accept can match it.
+-A INPUT -s 203.0.113.0/24 -j DROP
+
+# Return traffic for connections we already have.
+-A INPUT -p tcp -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A INPUT -p udp -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# Public web service.
+-A INPUT -p tcp --dport 80 -j ACCEPT
+-A INPUT -p tcp --dport 443 -j ACCEPT
+
+# Admin SSH - only from the admin workstation.
+-A INPUT -s 192.0.2.10/32 -p tcp --dport 22 -j ACCEPT
+
+# Database - only from the internal network.
+-A INPUT -s 10.0.0.0/24 -p tcp --dport 3306 -j ACCEPT
+
+# --- OUTPUT (egress filtering) ----------------------------------------------
+-A OUTPUT -o lo -j ACCEPT
+-A OUTPUT -p tcp -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A OUTPUT -p udp -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+# Allow DNS lookups out.
+-A OUTPUT -p udp --dport 53 -j ACCEPT
+-A OUTPUT -p tcp --dport 53 -j ACCEPT
+# Explicitly deny the known C2 server (belt and braces + a clear log line).
+-A OUTPUT -d 198.51.100.66/32 -j DROP
+# Allow software updates to the approved mirror only.
+-A OUTPUT -d 192.0.2.200/32 -p tcp --dport 443 -j ACCEPT
+
+COMMIT

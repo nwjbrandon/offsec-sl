@@ -1,0 +1,24 @@
+# packets.txt - example packets for Exercise 1.
+#
+# Each line is one packet, written as whitespace-separated key=value tokens:
+#   id      a label so you can match verdicts to your predictions
+#   chain   INPUT (traffic arriving at the host) or OUTPUT (traffic leaving it)
+#   proto   tcp / udp / icmp
+#   src     source IP            dst     destination IP
+#   sport   source port          dport   destination port
+#   state   NEW / ESTABLISHED / RELATED  (connection-tracking state)
+#
+# For each packet, FIRST write down whether you think the STARTING rules.v4
+# will ACCEPT or DROP it and why. THEN run the simulator to check yourself:
+#   python3 -I fwsim.py --rules rules.v4 --packets packets.txt
+
+id=1  chain=INPUT  proto=tcp  src=192.0.2.50    dst=10.0.0.1  sport=40001 dport=443  state=NEW
+id=2  chain=INPUT  proto=tcp  src=203.0.113.7   dst=10.0.0.1  sport=51515 dport=80   state=NEW
+id=3  chain=INPUT  proto=tcp  src=45.33.21.9    dst=10.0.0.1  sport=49200 dport=22   state=NEW
+id=4  chain=INPUT  proto=tcp  src=192.0.2.10    dst=10.0.0.1  sport=49201 dport=22   state=NEW
+id=5  chain=INPUT  proto=tcp  src=198.51.100.200 dst=10.0.0.1 sport=52000 dport=3306 state=NEW
+id=6  chain=INPUT  proto=tcp  src=192.0.2.50    dst=10.0.0.1  sport=40002 dport=8080 state=NEW
+id=7  chain=INPUT  proto=tcp  src=192.0.2.50    dst=10.0.0.1  sport=443   dport=40001 state=ESTABLISHED
+id=8  chain=OUTPUT proto=tcp  src=10.0.0.1      dst=198.51.100.66 sport=55001 dport=443 state=NEW
+id=9  chain=OUTPUT proto=tcp  src=10.0.0.1      dst=192.0.2.200   sport=55002 dport=443 state=NEW
+id=10 chain=INPUT  proto=tcp  src=10.0.0.25     dst=10.0.0.1  sport=47000 dport=3306 state=NEW

@@ -1,0 +1,37 @@
+# answers-template.txt - record your work here before checking the answers.
+#
+# EXERCISE 1 - predict the verdicts for the STARTING rules.v4.
+# Fill ACCEPT or DROP for each packet and a few words of reasoning, THEN run
+# the simulator to compare:
+#   python3 -I fwsim.py --rules rules.v4 --packets packets.txt
+#
+#   id   prediction   reason / which rule you think decides it
+#   1    ______       __________________________________________
+#   2    ______       __________________________________________
+#   3    ______       __________________________________________
+#   4    ______       __________________________________________
+#   5    ______       __________________________________________
+#   6    ______       __________________________________________
+#   7    ______       __________________________________________
+#   8    ______       __________________________________________
+#   9    ______       __________________________________________
+#   10   ______       __________________________________________
+#
+# How many did you predict correctly? ____ / 10
+#
+#
+# EXERCISE 2 - the ordering bug.
+# Which packet id reaches a service it should not, and why does the DROP rule
+# that was meant to stop it never fire?
+#   Answer: ______________________________________________________
+#
+#
+# EXERCISE 4 - overly-permissive rules.
+# List every rule you consider too permissive and say why:
+#   - ____________________________________________________________
+#   - ____________________________________________________________
+#   - ____________________________________________________________
+#
+#
+# EXERCISES 2-6 result - the recovery marker printed by check.py:
+#   Marker: ______________________________________________________
