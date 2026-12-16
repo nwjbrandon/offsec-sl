@@ -1,0 +1,47 @@
+<!--
+  sysmon-amsi-mem.xml - a SMALL, focused Sysmon config for this module's detections. It captures only
+  the kernel-telemetry events the exercises use, so the Operational log stays readable:
+     Event 1  ProcessCreate      - process trees (benign calc launcher, PowerShell children)
+     Event 7  ImageLoad          - loads of amsi.dll / ntdll.dll (baseline + tamper context)
+     Event 8  CreateRemoteThread - remote thread injection primitive
+     Event 10 ProcessAccess      - handle opens to lsass.exe (credential-access shape)
+     Event 25 ProcessTampering   - hollowing / herpaderping / image replacement
+  Install:  sysmon -accepteula -i .\configs\sysmon-amsi-mem.xml
+  Update:   sysmon -c .\configs\sysmon-amsi-mem.xml      Uninstall: sysmon -u
+  Tested against Sysmon v15.15 (schema 4.90). This is a LAB config, not a production baseline.
+-->
+<Sysmon schemaversion="4.90">
+  <EventFiltering>
+
+    <!-- Process creation: keep all; you will filter in queries. -->
+    <RuleGroup name="proc-create" groupRelation="or">
+      <ProcessCreate onmatch="exclude" />
+    </RuleGroup>
+
+    <!-- Image load: only the two DLLs this module reasons about, to keep volume sane. -->
+    <RuleGroup name="image-load" groupRelation="or">
+      <ImageLoad onmatch="include">
+        <ImageLoaded condition="end with">\amsi.dll</ImageLoaded>
+        <ImageLoaded condition="end with">\ntdll.dll</ImageLoaded>
+      </ImageLoad>
+    </RuleGroup>
+
+    <!-- Remote thread creation: a core injection primitive. Keep all. -->
+    <RuleGroup name="remote-thread" groupRelation="or">
+      <CreateRemoteThread onmatch="exclude" />
+    </RuleGroup>
+
+    <!-- Process access: only handles opened to LSASS (credential-access shape). -->
+    <RuleGroup name="proc-access" groupRelation="or">
+      <ProcessAccess onmatch="include">
+        <TargetImage condition="end with">\lsass.exe</TargetImage>
+      </ProcessAccess>
+    </RuleGroup>
+
+    <!-- Process tampering: hollowing/herpaderping/image replacement. Keep all. -->
+    <RuleGroup name="proc-tamper" groupRelation="or">
+      <ProcessTampering onmatch="exclude" />
+    </RuleGroup>
+
+  </EventFiltering>
+</Sysmon>
