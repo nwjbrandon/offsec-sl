@@ -1,0 +1,59 @@
+{
+  "organisation": "Rivermark Community Clinic",
+  "assets": [
+    {
+      "asset_id": "A-EHR",
+      "name": "Electronic Health Record (EHR) database",
+      "description": "Primary store of patient medical records (PHI). Core of all clinical operations.",
+      "criticality": "high",
+      "internet_facing": false,
+      "holds_phi": true,
+      "replacement_and_impact_value_usd": 1200000
+    },
+    {
+      "asset_id": "A-PORTAL",
+      "name": "Appointment web portal",
+      "description": "Public website where patients book appointments. Reads a subset of patient data.",
+      "criticality": "medium",
+      "internet_facing": true,
+      "holds_phi": true,
+      "replacement_and_impact_value_usd": 500000
+    },
+    {
+      "asset_id": "A-LAPTOP",
+      "name": "Staff laptops",
+      "description": "About 40 clinical/admin laptops. No full-disk encryption. Leave the building daily.",
+      "criticality": "medium",
+      "internet_facing": false,
+      "holds_phi": true,
+      "replacement_and_impact_value_usd": 80000
+    },
+    {
+      "asset_id": "A-BILLING",
+      "name": "Billing server",
+      "description": "Runs the billing application on an end-of-life OS. Vendor is defunct; no patches exist.",
+      "criticality": "medium",
+      "internet_facing": false,
+      "holds_phi": true,
+      "replacement_and_impact_value_usd": 250000
+    },
+    {
+      "asset_id": "A-BACKUP",
+      "name": "On-site backup NAS",
+      "description": "Single network-attached storage box holding the only backups. No off-site/immutable copy.",
+      "criticality": "high",
+      "internet_facing": false,
+      "holds_phi": true,
+      "replacement_and_impact_value_usd": 900000
+    },
+    {
+      "asset_id": "A-KIOSK",
+      "name": "Waiting-room check-in kiosk",
+      "description": "A single tablet patients tap to confirm arrival. Shows name and appointment time only.",
+      "criticality": "low",
+      "internet_facing": false,
+      "holds_phi": false,
+      "replacement_and_impact_value_usd": 10000
+    }
+  ]
+}

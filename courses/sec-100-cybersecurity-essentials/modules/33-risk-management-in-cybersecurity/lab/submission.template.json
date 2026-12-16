@@ -1,0 +1,33 @@
+{
+  "_instructions": "Copy this file to submission.json and fill in your answers, then run: python3 check.py",
+
+  "_ale": "Exercise 3: for each quantitative scenario give SLE = AV x EF and ALE = SLE x ARO (plain numbers, no $ or commas).",
+  "ale": {
+    "Q-01": {"sle": null, "ale": null},
+    "Q-02": {"sle": null, "ale": null},
+    "Q-03": {"sle": null, "ale": null}
+  },
+
+  "_ratings": "Exercise 2: for each risk, your Likelihood (1-5), Impact (1-5) and rating (Low/Medium/High/Critical).",
+  "ratings": {
+    "R-01": {"likelihood": null, "impact": null, "rating": ""},
+    "R-02": {"likelihood": null, "impact": null, "rating": ""},
+    "R-03": {"likelihood": null, "impact": null, "rating": ""},
+    "R-04": {"likelihood": null, "impact": null, "rating": ""},
+    "R-05": {"likelihood": null, "impact": null, "rating": ""},
+    "R-06": {"likelihood": null, "impact": null, "rating": ""}
+  },
+
+  "_highest_priority_risk": "Exercise 5: the single risk id with the highest risk score.",
+  "highest_priority_risk": "",
+
+  "_treatments": "Exercise 4: for each risk, one of mitigate | transfer | avoid | accept.",
+  "treatments": {
+    "R-01": "",
+    "R-02": "",
+    "R-03": "",
+    "R-04": "",
+    "R-05": "",
+    "R-06": ""
+  }
+}

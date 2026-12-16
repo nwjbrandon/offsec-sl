@@ -1,0 +1,7 @@
+Risk ID,Risk statement (threat + vulnerability + asset + consequence),Asset,Owner,Likelihood (1-5),Impact (1-5),Risk score (LxI),Rating,Existing controls,Treatment (mitigate/transfer/avoid/accept),Treatment plan + due date,Residual rating,Status,Review date
+R-01,,A-EHR,,,,,,,,,,,
+R-02,,A-PORTAL,,,,,,,,,,,
+R-03,,A-LAPTOP,,,,,,,,,,,
+R-04,,A-BILLING,,,,,,,,,,,
+R-05,,A-EHR,,,,,,,,,,,
+R-06,,A-KIOSK,,,,,,,,,,,

@@ -1,0 +1,47 @@
+{
+  "_note": "Quantitative scenarios. For each, compute SLE = asset_value_usd * exposure_factor, then ALE = SLE * aro. The 'control' block (where present) is for the cost-benefit part of the exercise: it describes a proposed treatment and the asset_value/EF/ARO that would apply AFTER the control is in place.",
+  "scenarios": [
+    {
+      "scenario_id": "Q-01",
+      "asset_id": "A-EHR",
+      "description": "Ransomware takes out the EHR estate.",
+      "asset_value_usd": 1200000,
+      "exposure_factor": 0.60,
+      "aro": 0.5,
+      "control": {
+        "name": "Tested offline backups + EDR + network segmentation",
+        "annual_cost_usd": 40000,
+        "post_control_exposure_factor": 0.15,
+        "post_control_aro": 0.5
+      }
+    },
+    {
+      "scenario_id": "Q-02",
+      "asset_id": "A-LAPTOP",
+      "description": "An unencrypted staff laptop is lost or stolen.",
+      "asset_value_usd": 80000,
+      "exposure_factor": 0.75,
+      "aro": 2,
+      "control": {
+        "name": "Full-disk encryption on all laptops",
+        "annual_cost_usd": 15000,
+        "post_control_exposure_factor": 0.05,
+        "post_control_aro": 2
+      }
+    },
+    {
+      "scenario_id": "Q-03",
+      "asset_id": "A-PORTAL",
+      "description": "The appointment portal is breached via the injection flaw.",
+      "asset_value_usd": 500000,
+      "exposure_factor": 0.40,
+      "aro": 0.25,
+      "control": {
+        "name": "Patch and add server-side input validation",
+        "annual_cost_usd": 12000,
+        "post_control_exposure_factor": 0.10,
+        "post_control_aro": 0.25
+      }
+    }
+  ]
+}

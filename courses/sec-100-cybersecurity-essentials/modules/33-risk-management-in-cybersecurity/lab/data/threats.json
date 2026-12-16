@@ -1,0 +1,71 @@
+{
+  "_note": "Qualitative risk scenarios for the register. Derive Likelihood from 'frequency_phrase' and Impact from 'worst_case_cost_usd' plus the sensitivity flags, using the rubric in scenario.md. The frequency phrases map directly: rare=1, unlikely=2, possible=3, likely=4, almost_certain=5.",
+  "risks": [
+    {
+      "risk_id": "R-01",
+      "asset_id": "A-EHR",
+      "threat": "Ransomware",
+      "vulnerability": "Backups exist but have never been test-restored; no network segmentation around the EHR.",
+      "existing_controls": "Daily backup to the on-site NAS; endpoint antivirus.",
+      "frequency_phrase": "likely",
+      "worst_case_cost_usd": 750000,
+      "patient_safety": true,
+      "mass_phi": true
+    },
+    {
+      "risk_id": "R-02",
+      "asset_id": "A-PORTAL",
+      "threat": "SQL injection by an external attacker",
+      "vulnerability": "The portal application is two major versions behind and has a known injection flaw.",
+      "existing_controls": "A basic web application firewall (WAF) in front of the portal.",
+      "frequency_phrase": "possible",
+      "worst_case_cost_usd": 200000,
+      "patient_safety": false,
+      "mass_phi": false
+    },
+    {
+      "risk_id": "R-03",
+      "asset_id": "A-LAPTOP",
+      "threat": "Loss or theft of a staff laptop",
+      "vulnerability": "Laptops have no full-disk encryption; they leave the building every day.",
+      "existing_controls": "Screen-lock policy; one laptop was lost in a cafe last year.",
+      "frequency_phrase": "likely",
+      "worst_case_cost_usd": 60000,
+      "patient_safety": false,
+      "mass_phi": false
+    },
+    {
+      "risk_id": "R-04",
+      "asset_id": "A-BILLING",
+      "threat": "Exploitation of the billing server",
+      "vulnerability": "Runs an end-of-life operating system; the vendor is defunct, so no patch will ever exist.",
+      "existing_controls": "Server is on an internal VLAN; informal change control only.",
+      "frequency_phrase": "possible",
+      "worst_case_cost_usd": 250000,
+      "patient_safety": false,
+      "mass_phi": false
+    },
+    {
+      "risk_id": "R-05",
+      "asset_id": "A-EHR",
+      "threat": "Regulatory fines, breach-notification and legal costs after a large PHI breach",
+      "vulnerability": "Residual financial and legal exposure remains even after technical controls are in place.",
+      "existing_controls": "None; no cyber-insurance policy is currently held.",
+      "frequency_phrase": "unlikely",
+      "worst_case_cost_usd": 900000,
+      "patient_safety": false,
+      "mass_phi": true
+    },
+    {
+      "risk_id": "R-06",
+      "asset_id": "A-KIOSK",
+      "threat": "A passer-by reads another patient's name on the check-in kiosk",
+      "vulnerability": "The kiosk screen is angled toward the waiting area and shows name plus appointment time.",
+      "existing_controls": "Kiosk auto-clears after 20 seconds.",
+      "frequency_phrase": "unlikely",
+      "worst_case_cost_usd": 10000,
+      "patient_safety": false,
+      "mass_phi": false
+    }
+  ]
+}
