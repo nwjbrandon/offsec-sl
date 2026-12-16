@@ -1,0 +1,23 @@
+# SEC-100 Module 21 - Defense Evasion (detection lab)
+#
+# Brings up ONE analyst-workstation container with the telemetry samples and the
+# checker mounted READ-ONLY, so you always work against a pristine copy and
+# cannot accidentally alter the evidence.
+#
+# SAFETY: no ports are published, no outbound access is needed after build, and
+# the only host paths mounted are this lab's own sample files (read-only). The
+# samples are BENIGN simulations - there is no malware here. Run on a machine you
+# own. You do not even need Docker: every exercise also works by running the
+# tools directly on the files in ./telemetry/ (see lab/README.md).
+name: sec100-m21-defense-evasion
+
+services:
+  analyst:
+    build: .
+    image: sec100-m21-analyst:1.0
+    container_name: m21-analyst
+    working_dir: /lab
+    volumes:
+      - ./telemetry:/lab/telemetry:ro
+      - ./check.py:/lab/check.py:ro
+    command: ["sleep", "infinity"]

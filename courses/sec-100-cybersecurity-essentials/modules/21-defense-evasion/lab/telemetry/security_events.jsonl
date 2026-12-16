@@ -1,0 +1,5 @@
+{"UtcTime":"2026-11-03 08:59:40","EventID":4624,"Channel":"Security","Message":"An account was successfully logged on","TargetUserName":"jsmith","LogonType":2,"IpAddress":"-"}
+{"UtcTime":"2026-11-03 09:01:11","EventID":4688,"Channel":"Security","Message":"A new process has been created","NewProcessName":"C:\\Windows\\explorer.exe","SubjectUserName":"jsmith"}
+{"UtcTime":"2026-11-03 09:03:19","EventID":4688,"Channel":"Security","Message":"A new process has been created","NewProcessName":"C:\\Windows\\System32\\certutil.exe","SubjectUserName":"jsmith"}
+{"UtcTime":"2026-11-03 09:09:58","EventID":1102,"Channel":"Security","Message":"The audit log was cleared","SubjectUserName":"jsmith","SubjectDomainName":"ACME","SubjectLogonId":"0x3f2a1"}
+{"UtcTime":"2026-11-03 09:10:02","EventID":4624,"Channel":"Security","Message":"An account was successfully logged on","TargetUserName":"jsmith","LogonType":2,"IpAddress":"-"}
